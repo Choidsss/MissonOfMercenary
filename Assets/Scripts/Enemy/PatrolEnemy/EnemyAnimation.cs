@@ -6,6 +6,8 @@ namespace MIssionOfMercenary
 {
     public class EnemyAnimation : MonoBehaviour
     {
+        const float HIT_SPEED = 2.5f;
+
         Animator _anim;
 
         [SerializeField] NavMeshAgent _nav;
@@ -15,6 +17,7 @@ namespace MIssionOfMercenary
         bool _isShot = false;
         bool _aim = false;
         bool _isFinish = false;
+        bool _isHit = false;
 
         //Terror_Enemy
         bool _terroristIsShot = false;
@@ -158,5 +161,20 @@ namespace MIssionOfMercenary
                 _isFinish = false;
             }
         }
+
+        public void EnemyHitAnimation()
+        {
+            //_isHit = true;
+
+            _anim.SetFloat("Hit", HIT_SPEED);
+            _anim.SetTrigger("IsHit");
+        }
+
+        //public void EnemyHitCancelAnimation()
+        //{
+        //    _isHit = false;
+
+        //    _anim.SetTrigger("IsHit");
+        //}
     }
 }

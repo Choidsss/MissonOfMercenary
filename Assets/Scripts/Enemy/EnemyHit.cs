@@ -9,6 +9,7 @@ namespace MIssionOfMercenary
         [SerializeField] Rigidbody _pelivisRb;
         EnemyBodyPart _part;
         EnemyHealth  _health;
+        EnemyAnimation _enemyAnimation;
         Rigidbody[] _rigidbodies;
 
         Animator _anim;
@@ -30,6 +31,7 @@ namespace MIssionOfMercenary
             _part = GetComponent<EnemyBodyPart>();
             _health = GetComponent<EnemyHealth>();
             _rigidbodies = GetComponentsInChildren<Rigidbody>();
+            _enemyAnimation = GetComponent<EnemyAnimation>();
 
             _anim = GetComponentInChildren<Animator>();
             _nav = GetComponent<NavMeshAgent>();
@@ -41,26 +43,6 @@ namespace MIssionOfMercenary
 
         public void SetRagdoll(bool active)
         {
-            //foreach(Rigidbody rb in _rigidbodies)
-            //{
-            //    if (_anim != null) { /*Debug.Log("Animator Component is Not Exist!");*/ _anim.enabled = false; }
-            //    if (_bt != null) { /*Debug.Log("EnemyBT Component is Not Exist!");*/ _bt.enabled = false;}
-            //    if (_nav != null) { /*Debug.Log("NavMeshAgent Component is Not Exist!");*/ _nav.enabled = false; }
-            //    if (_area != null) { /*Debug.Log("EnemyFindArea Component is Not Exist!");*/ _area.enabled = false; }
-
-            //    _anim.enabled = !active;
-            //    _bt.enabled = !active;
-            //    _nav.enabled = !active;
-            //    _area.enabled = !active;
-
-            //    rb.isKinematic = !active;
-
-            //    if (active)
-            //    {
-            //        rb.WakeUp();
-            //    }
-            //}
-
             if (active)
             {
                 if (_anim != null) _anim.enabled = false;
@@ -116,8 +98,11 @@ namespace MIssionOfMercenary
                         _totalDamage = damage;
                         break;
                 }
+
                 Debug.Log($"준 데미지 : {_totalDamage}");
                 _health.TakeDamege(_totalDamage);
+                _enemyAnimation.EnemyHitAnimation();
+
                 _pelivisRb.constraints = RigidbodyConstraints.FreezeRotationY;//Y만 체크(시선은 고정이되, 팔다리는 움직임)
             }
         }
