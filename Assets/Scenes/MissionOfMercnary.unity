@@ -105380,6 +105380,10 @@ PrefabInstance:
       propertyPath: _enemyAttack
       value: 
       objectReference: {fileID: 100443740}
+    - target: {fileID: 5665385604745818946, guid: 6272897784f2eab4490ad8d3eef945f9, type: 3}
+      propertyPath: _cameraShaker
+      value: 
+      objectReference: {fileID: 946757081343618498}
     - target: {fileID: 6757284830440564949, guid: 6272897784f2eab4490ad8d3eef945f9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 443.04315
@@ -105420,6 +105424,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8102788630235844814, guid: 6272897784f2eab4490ad8d3eef945f9, type: 3}
+      propertyPath: _profile
+      value: 
+      objectReference: {fileID: 11400000, guid: 0e583f0886f2de14c9c046e6b4388af4, type: 2}
+    - target: {fileID: 8102788630235844814, guid: 6272897784f2eab4490ad8d3eef945f9, type: 3}
+      propertyPath: _shakePivot
+      value: 
+      objectReference: {fileID: 946757081343618497}
     - target: {fileID: 8316585890996079863, guid: 6272897784f2eab4490ad8d3eef945f9, type: 3}
       propertyPath: _weaponUI
       value: 
@@ -105429,6 +105441,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6272897784f2eab4490ad8d3eef945f9, type: 3}
+--- !u!4 &946757081343618497 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2543910628095086680, guid: 6272897784f2eab4490ad8d3eef945f9, type: 3}
+  m_PrefabInstance: {fileID: 946757081343618496}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &946757081343618498 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8102788630235844814, guid: 6272897784f2eab4490ad8d3eef945f9, type: 3}
+  m_PrefabInstance: {fileID: 946757081343618496}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634569297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e36cfd053782acd43ae96edc1a340470, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &6721634270390668392
 PrefabInstance:
   m_ObjectHideFlags: 0

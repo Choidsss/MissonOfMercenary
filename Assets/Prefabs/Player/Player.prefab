@@ -462,6 +462,7 @@ GameObject:
   - component: {fileID: 3443904060707994260}
   - component: {fileID: 4885160571674813399}
   - component: {fileID: 4717399142600061360}
+  - component: {fileID: 8102788630235844814}
   m_Layer: 20
   m_Name: Player
   m_TagString: Untagged
@@ -851,7 +852,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 296f06125c7faee44ae3e02b76d97d66, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _mainCamera: {fileID: 5024758830442866966}
   _cameraShaker: {fileID: 11400000, guid: 0e583f0886f2de14c9c046e6b4388af4, type: 2}
+--- !u!114 &8102788630235844814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5289674846794416690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e36cfd053782acd43ae96edc1a340470, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _profile: {fileID: 0}
+  _shakePivot: {fileID: 0}
 --- !u!1 &5338264220929754393
 GameObject:
   m_ObjectHideFlags: 0

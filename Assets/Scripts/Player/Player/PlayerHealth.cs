@@ -6,6 +6,7 @@ namespace MIssionOfMercenary
 {
     public class PlayerHealth : MonoBehaviour
     {
+        [SerializeField] CameraShaker _cameraShaker;
         [SerializeField] EnemyAttack _enemyAttack;
 
         [Header("Player Health Recovery Option")]
@@ -65,7 +66,10 @@ namespace MIssionOfMercenary
             //LayerName == EnemyAmmo(22)
             if(collision.gameObject.layer == 22)
             {
+                Debug.Log("Player Hit");
                 PlayerChangeHealth(_enemyAttack.Damage);
+
+                _cameraShaker?.StartShake();
                 // EnemyBullet returns pooled bullets; do not destroy them here.
             }
         }

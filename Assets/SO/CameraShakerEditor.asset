@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9d9562a150771b4da28e84c998a8596, type: 3}
   m_Name: CameraShakerEditor
   m_EditorClassIdentifier: 
-  _horizontalVibration: 1
-  _verticalVibration: 1
-  _frequency: 1
+  _horizontalVibration: 10
+  _verticalVibration: 10
+  _frequency: 10
+  _duration: 2

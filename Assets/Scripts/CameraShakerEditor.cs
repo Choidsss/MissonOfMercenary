@@ -15,8 +15,12 @@ namespace MIssionOfMercenary
         [Header("Frequency")]
         [SerializeField] float _frequency;
 
+        [Header("Duration")]
+        [SerializeField] float _duration;
+
         public float HorizontalVibration { get { return _horizontalVibration; } }
         public float VerticalVibration { get { return _verticalVibration; } }
         public float Frequency { get { return _frequency; } }
+        public float Duration { get { return _duration; } }
     }
 }
