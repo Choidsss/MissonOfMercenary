@@ -172,10 +172,10 @@ MonoBehaviour:
   _delayAttack: 1.5
   _delayReload: 2
   _ammoSpeed: 500
-  _nearDistance: 1
-  _farDistance: 2
-  _nearSpreadRadius: 40
-  _farSpreadRadius: 45
+  _nearDistance: 10
+  _farDistance: 50
+  _nearSpreadRadius: 0.05
+  _farSpreadRadius: 0.5
 --- !u!114 &-2545718845163875716
 MonoBehaviour:
   m_ObjectHideFlags: 0

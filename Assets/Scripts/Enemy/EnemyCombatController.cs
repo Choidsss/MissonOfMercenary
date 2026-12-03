@@ -52,7 +52,8 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            _agent.updatePosition = false;
+            // 수정: 엄폐 도착 후 위치 갱신 대신 Agent의 자동 회전만 끄고 전투 코드가 회전 제어.
+            _agent.updateRotation = false;
 
             FacePlayer(); //Player�� �ٶ�
             TryAttackPlayer(); //�� ���¿��� ���ݿ�û
@@ -82,6 +83,8 @@ namespace MIssionOfMercenary
             }
 
             Vector3 direction = _player.position - transform.position;
+            // 수정: 근거리 높이 차이로 발사가 차단되지 않도록 회전과 같은 수평 각도로 판정.
+            direction.y = 0f;
 
             if (direction.sqrMagnitude < 0.001f)
             {
