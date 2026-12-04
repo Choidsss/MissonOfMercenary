@@ -463,6 +463,7 @@ GameObject:
   - component: {fileID: 4885160571674813399}
   - component: {fileID: 4717399142600061360}
   - component: {fileID: 8102788630235844814}
+  - component: {fileID: 3507606294237057009}
   m_Layer: 20
   m_Name: Player
   m_TagString: Untagged
@@ -583,6 +584,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ebfef5b7792e43d4eb3beee06c9370d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _cameraShaker: {fileID: 8102788630235844814}
   _enemyAttack: {fileID: 0}
   _recoveryAmount: 30
   _maxHealth: 200
@@ -616,10 +618,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ac470900e996e147934a04f2d2c1ea1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _mouseSensitivity: {fileID: 3507606294237057009}
   _inputReader: {fileID: 11400000, guid: 9cb87594dcc63a54f8541ec5c009a2be, type: 2}
   _cameraTransform: {fileID: 2543910628095086680}
   _cameraSpeed: 0.4
   _cameraPitchSpeed: 0.3
+  _upperMovement: -80
+  _lowerMovement: 90
 --- !u!114 &4032807633238968760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -866,8 +871,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e36cfd053782acd43ae96edc1a340470, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _profile: {fileID: 0}
-  _shakePivot: {fileID: 0}
+  _profile: {fileID: 11400000, guid: 0e583f0886f2de14c9c046e6b4388af4, type: 2}
+  _shakePivot: {fileID: 2543910628095086680}
+--- !u!114 &3507606294237057009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5289674846794416690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a97f4d8acb25d8419d3fd6da3cdd22f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _sensitivity: 0.5
 --- !u!1 &5338264220929754393
 GameObject:
   m_ObjectHideFlags: 0

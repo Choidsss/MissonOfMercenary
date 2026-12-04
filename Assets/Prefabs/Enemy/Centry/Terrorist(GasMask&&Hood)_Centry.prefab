@@ -38,7 +38,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
+  m_LocalScale: {x: 1.6, y: 1.6, z: 1.6}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 243093322320310011}
@@ -206,6 +206,13 @@ MonoBehaviour:
   _attack: {fileID: 8595058170392017034}
   _turnSpeed: 180
   _fireAngle: 1
+  _engageDistance: 15
+  _engageHalfAngle: 70
+  _sightOffset: {x: 0, y: 1.5, z: 0}
+  _playerSightOffset: {x: 0, y: 1, z: 0}
+  _sightObstacleMask:
+    serializedVersion: 2
+    m_Bits: 16777203
 --- !u!114 &8899199047245375907
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293,6 +300,42 @@ PrefabInstance:
     - target: {fileID: 4253575948039695637, guid: 82107492143f45646b6f3890422441ce, type: 3}
       propertyPath: m_Name
       value: Apocalyptic character (Gas Mask +hood) Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876919681844484226, guid: 82107492143f45646b6f3890422441ce, type: 3}
+      propertyPath: m_Height
+      value: 0.0050986465
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876919681844484226, guid: 82107492143f45646b6f3890422441ce, type: 3}
+      propertyPath: m_Radius
+      value: 0.0009757182
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876919681844484226, guid: 82107492143f45646b6f3890422441ce, type: 3}
+      propertyPath: m_Center.x
+      value: -0.000055080818
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876919681844484226, guid: 82107492143f45646b6f3890422441ce, type: 3}
+      propertyPath: m_Center.y
+      value: 0.0025493286
+      objectReference: {fileID: 0}
+    - target: {fileID: 8876919681844484226, guid: 82107492143f45646b6f3890422441ce, type: 3}
+      propertyPath: m_Center.z
+      value: -4.0269513e-10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977205551876446133, guid: 82107492143f45646b6f3890422441ce, type: 3}
+      propertyPath: m_Radius
+      value: 0.0009354861
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977205551876446133, guid: 82107492143f45646b6f3890422441ce, type: 3}
+      propertyPath: m_Center.x
+      value: 0.00012633977
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977205551876446133, guid: 82107492143f45646b6f3890422441ce, type: 3}
+      propertyPath: m_Center.y
+      value: 0.0025493219
+      objectReference: {fileID: 0}
+    - target: {fileID: 8977205551876446133, guid: 82107492143f45646b6f3890422441ce, type: 3}
+      propertyPath: m_Center.z
+      value: -9.236056e-13
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -16,6 +16,9 @@ namespace MIssionOfMercenary
         bool _moving;
 
         public bool HasArrived { get; private set; }
+        // 추가: 이동 중 교전 정지를 실제 엄폐 도착과 구분.
+        public bool IsPaused { get; private set; }
+        public bool IsMoving => _moving && !IsPaused;
 
         private void Awake()
         {
@@ -26,6 +29,7 @@ namespace MIssionOfMercenary
         {
             _agent = GetComponent<NavMeshAgent>();
             HasArrived = false;
+            IsPaused = false;
             _moving = false;
 
             // 수정: 이동 시작 실패의 원인을 Grid, Agent 활성 상태, NavMesh 배치로 구분.
@@ -86,14 +90,15 @@ namespace MIssionOfMercenary
             }
 
             //이동 중 달리는 애니메이션
-            _enemyAnimation.PlayTerroristRunAnimation();
+            if (_moving && _enemyAnimation != null)
+                _enemyAnimation.PlayTerroristRunAnimation();
 
             return _moving;
         }
 
         void Update()
         {
-            if (!_moving) return;
+            if (!_moving || IsPaused) return;
             if (_grid == null || !_agent.isActiveAndEnabled || !_agent.isOnNavMesh)
             {
                 StopMovement("이동 중 격자 또는 NavMeshAgent가 유효하지 않습니다.");
@@ -114,7 +119,6 @@ namespace MIssionOfMercenary
             //지정 엄폐물 위치 도착
             if (_index >= _path.Count)
             {
-                _enemyAnimation.PlayTerroristStopRunAnimation();
 
                 HasArrived = true;
                 StopMovement();
@@ -123,9 +127,27 @@ namespace MIssionOfMercenary
             SetNextDestination();
         }
 
+        // 추가: 경로/인덱스/엄폐 예약을 유지하며 멈추고 회전 제어를 Combat에 넘김.
+        public bool PauseMovement()
+        {
+            if (!_moving || _agent == null || !_agent.isActiveAndEnabled || !_agent.isOnNavMesh)
+                return false;
+            IsPaused = true;
+            _agent.isStopped = true;
+            _agent.updateRotation = false;
+            if (_enemyAnimation != null)
+                _enemyAnimation.PlayTerroristStopRunAnimation();
+            return true;
+        }
+
         void StopMovement(string reason = null)
         {
             _moving = false;
+            IsPaused = false;
+            // 수정: 도착뿐 아니라 실패/비활성화 시에도 달리기 해제.
+            if (_enemyAnimation != null)
+                _enemyAnimation.PlayTerroristStopRunAnimation();
+
             if (_agent != null && _agent.isActiveAndEnabled && _agent.isOnNavMesh)
             {
                 _agent.isStopped = true;

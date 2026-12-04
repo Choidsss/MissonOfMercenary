@@ -1,0 +1,111 @@
+using System.Collections.Generic;
+using UnityEngine;
+using System;
+
+namespace MIssionOfMercenary
+{
+    public class DialoguePlayer : MonoBehaviour
+    {
+        [SerializeField] AudioSource _voiceSource;
+
+        Coroutine _playRoutine;
+
+        public event Action<DialogueLine> LineStarted;
+        public event Action LineEnabled;
+
+        private void OnDisable()
+        {
+            
+        }
+
+        void Start()
+        {
+        
+        }
+
+        // Update is called once per frame
+        void Update()
+        {
+        
+        }
+
+        public void Play(DialogueSequence sequence)
+        {
+            if(sequence == null)
+            {
+                return;
+            }
+
+            PlayLines(sequence.Lines);
+        }
+
+        public void PlayLines(IReadOnlyList<DialogueLine> lines)
+        {
+            if(lines == null || lines.Count == 0)
+            {
+                return;
+            }
+
+            _playRoutine = StartCoroutine(PlayRoutine(lines));
+        }
+
+        public void Stop()
+        {
+            if(_playRoutine != null)
+            {
+                StopCoroutine(_playRoutine);
+                _playRoutine = null;
+            }
+
+            if (_voiceSource != null)
+            {
+                _voiceSource.Stop();
+                _voiceSource.clip = null;
+            }
+
+            LineEnabled?.Invoke();
+        }
+
+        IEnumerator PlayRoutine(IReadOnlyList<DialogueLine> lines)
+        {
+            foreach (DialogueLine line in lines)
+            {
+                if (line == null)
+                {
+                    continue;
+                }
+
+                float duration = Mathf.Max(0.1f, line.DisplayDuration);
+
+                if (_voiceSource != null && line.VoiceClip != null)
+                {
+                    _voiceSource.clip = line.VoiceClip;
+                    _voiceSource.pitch = 1f;
+                    _voiceSource.Play();
+
+                    duration = Mathf.Max(duration, line.VoiceClip.length);
+                }
+
+                Debug.Log($"{line.Speaker} : {line.Meassage}", this);
+                LineStarted?.Invoke(line);
+
+                yield return new WaitForSeconds(duration);
+
+                if(_voiceSource != null)
+                {
+                    _voiceSource.Stop();
+                    _voiceSource.clip = null;
+                }
+
+                //LineEded?.
+
+                if(line.DelayAfter > 0f)
+                {
+                    yield return new WaitForSeconds(line.DelayAfter);
+                }
+            }
+
+            _playRoutine = null;
+        }
+    }
+}

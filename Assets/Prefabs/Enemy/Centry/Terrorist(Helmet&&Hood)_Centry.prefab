@@ -37,7 +37,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
+  m_LocalScale: {x: 1.6, y: 1.6, z: 1.6}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5778511218845972687}
@@ -205,6 +205,13 @@ MonoBehaviour:
   _attack: {fileID: 5764369317431949947}
   _turnSpeed: 180
   _fireAngle: 10
+  _engageDistance: 15
+  _engageHalfAngle: 70
+  _sightOffset: {x: 0, y: 1.5, z: 0}
+  _playerSightOffset: {x: 0, y: 1, z: 0}
+  _sightObstacleMask:
+    serializedVersion: 2
+    m_Bits: 16777203
 --- !u!114 &7440200813315942559
 MonoBehaviour:
   m_ObjectHideFlags: 0

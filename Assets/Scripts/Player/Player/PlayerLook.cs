@@ -7,6 +7,8 @@ namespace MIssionOfMercenary
     {
         Rigidbody _rigidBody;
 
+        [SerializeField] PlayerMouseSensitivity _mouseSensitivity;
+
         [SerializeField] InputReader _inputReader;
 
         [Header("Camera Component")]
@@ -19,11 +21,24 @@ namespace MIssionOfMercenary
         [Header("Mouse Inverty")]
         [SerializeField] public bool IsInverty { get; set; } = false;
 
+        [Header("Set Moving Area")]
+        [SerializeField] float _upperMovement = -80f;
+        [SerializeField] float _lowerMovement = 90f; //양수가 얼만큼 아래로 내려도 되는가
+
         Vector2 _lookAngle; //이번 프레임에 얼마나 움직였는가
         float _currentPitch; //상하 각도 누적
         float _yRotation;
 
         public Vector3 LookDirection { get; set; }
+
+        private void Awake()
+        {
+            // Added: use the settings on the same player unless explicitly assigned.
+            if (_mouseSensitivity == null)
+            {
+                _mouseSensitivity = GetComponent<PlayerMouseSensitivity>();
+            }
+        }
 
         private void Start()
         {
@@ -63,11 +78,14 @@ namespace MIssionOfMercenary
 
         void DoLook()
         {
-            _currentPitch += IsInverty ? _lookAngle.y : -_lookAngle.y;
+            // Added: apply the user multiplier to input, not the accumulated pitch.
+            float sensitivity = _mouseSensitivity != null ? _mouseSensitivity.Sensitivity : 1f;
+            float pitchDelta = _lookAngle.y * sensitivity;
+            _currentPitch += IsInverty ? pitchDelta : -pitchDelta;
 
-            _currentPitch = Mathf.Clamp(_currentPitch, -80, 80); //상하 회전의 누적 움직임 값
+            _currentPitch = Mathf.Clamp(_currentPitch, _upperMovement, _lowerMovement); //상하 회전의 누적 움직임 값
 
-            _yRotation = _lookAngle.x * _cameraSpeed;
+            _yRotation = _lookAngle.x * _cameraSpeed * sensitivity;
 
             _cameraTransform.localEulerAngles = new Vector3(_currentPitch * _cameraPitchSpeed, 0, 0);
         }
