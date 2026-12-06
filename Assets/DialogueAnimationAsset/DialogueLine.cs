@@ -15,7 +15,7 @@ namespace MIssionOfMercenary
         [SerializeField, Min(0f)] float _delayAfter;
 
         public string Speaker { get { return _speaker; } }
-        public string Meassage { get { return _message; } }
+        public string Message { get { return _message; } }
         public AudioClip VoiceClip { get { return _voiceClip; } }
         public float DisplayDuration { get { return _displayDuration; } }
         public float DelayAfter { get { return _delayAfter; } }

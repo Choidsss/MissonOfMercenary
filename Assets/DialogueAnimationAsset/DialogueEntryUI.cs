@@ -1,0 +1,101 @@
+using System.Collections;
+using TMPro;
+using UnityEngine;
+
+namespace MIssionOfMercenary
+{
+    [RequireComponent(typeof(CanvasGroup))]
+    public class DialogueEntryUI : MonoBehaviour
+    {
+        [Header("Dialogue Text")]
+        [SerializeField] TextMeshProUGUI _speakerText;
+        [SerializeField] TextMeshProUGUI _messageText;
+
+        CanvasGroup _canvasGroup;
+        RectTransform _rectTransform;
+        Coroutine _animationRoutine;
+
+        void Awake()
+        {
+            _canvasGroup = GetComponent<CanvasGroup>();
+            _rectTransform = GetComponent<RectTransform>();
+        }
+
+        public void Initialize(DialogueLine line, float fadeDuration)
+        {
+            if (line == null)
+            {
+                return;
+            }
+
+            _speakerText.text = line.Speaker;
+            _messageText.text = line.Message;
+            _canvasGroup.alpha = 0f;
+
+            if(_animationRoutine != null)
+            {
+                StopCoroutine( _animationRoutine );
+            }
+
+            _animationRoutine = StartCoroutine(FadeInRoutine(fadeDuration));
+        }
+
+        public void MoveUpAndFadeOut(float moveDistance, float duration)
+        {
+            if(_animationRoutine != null)
+            {
+                StopCoroutine(_animationRoutine);
+            }
+
+            _animationRoutine = StartCoroutine(MoveUpAndFadeOutRoutine(moveDistance, duration));
+        }
+
+        IEnumerator FadeInRoutine(float duration)
+        {
+            duration = Mathf.Max(0.01f, duration);
+            float elapsedTime = 0f;
+
+            while (elapsedTime < duration)
+            {
+                elapsedTime += Time.deltaTime;
+
+                float ratio = Mathf.Clamp01(elapsedTime / duration);
+                ratio = Mathf.SmoothStep(0f, 1f, ratio);
+
+                yield return null;
+            }
+
+            _canvasGroup.alpha = 1f;
+            _animationRoutine = null;
+        }
+
+        IEnumerator MoveUpAndFadeOutRoutine(float moveDistance, float duration)
+        {
+            duration = Mathf.Max(0.01f, duration);
+            float elapsedTime = 0f;
+
+            Vector2 startPosition = _rectTransform.anchoredPosition;
+            Vector2 endPosition = startPosition + Vector2.up * moveDistance;
+            float startAlpha = _canvasGroup.alpha;
+
+            while (elapsedTime < duration)
+            {
+                elapsedTime += Time.deltaTime;
+
+                float ratio = Mathf.Clamp01(elapsedTime / duration);
+                ratio = Mathf.SmoothStep(0f, 1f, ratio);
+
+                _rectTransform.anchoredPosition = Vector2.Lerp(startPosition, endPosition, ratio);
+                _canvasGroup.alpha = Mathf.Lerp(startAlpha, 0f, ratio);
+
+                yield return null;
+            }
+
+            _rectTransform.anchoredPosition = endPosition;
+            _canvasGroup.alpha = 0f;
+            _animationRoutine = null;
+
+            Destroy(gameObject);
+        }
+    }
+}

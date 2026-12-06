@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 using System;
 
@@ -11,23 +12,14 @@ namespace MIssionOfMercenary
         Coroutine _playRoutine;
 
         public event Action<DialogueLine> LineStarted;
-        public event Action LineEnabled;
+        public event Action<DialogueLine> LineEnded;
+        public event Action DialogueCompleted;
 
         private void OnDisable()
         {
-            
+            Stop();
         }
 
-        void Start()
-        {
-        
-        }
-
-        // Update is called once per frame
-        void Update()
-        {
-        
-        }
 
         public void Play(DialogueSequence sequence)
         {
@@ -46,6 +38,7 @@ namespace MIssionOfMercenary
                 return;
             }
 
+            Stop();
             _playRoutine = StartCoroutine(PlayRoutine(lines));
         }
 
@@ -63,7 +56,11 @@ namespace MIssionOfMercenary
                 _voiceSource.clip = null;
             }
 
-            LineEnabled?.Invoke();
+            //_playRoutine = null;
+
+            //DialogueCompleted?.Invoke();
+
+            //LineEnded?.Invoke();
         }
 
         IEnumerator PlayRoutine(IReadOnlyList<DialogueLine> lines)
@@ -86,7 +83,7 @@ namespace MIssionOfMercenary
                     duration = Mathf.Max(duration, line.VoiceClip.length);
                 }
 
-                Debug.Log($"{line.Speaker} : {line.Meassage}", this);
+                Debug.Log($"{line.Speaker} : {line.Message}", this);
                 LineStarted?.Invoke(line);
 
                 yield return new WaitForSeconds(duration);
@@ -97,6 +94,7 @@ namespace MIssionOfMercenary
                     _voiceSource.clip = null;
                 }
 
+                LineEnded?.Invoke(line);
                 //LineEded?.
 
                 if(line.DelayAfter > 0f)
@@ -106,6 +104,8 @@ namespace MIssionOfMercenary
             }
 
             _playRoutine = null;
+
+            DialogueCompleted?.Invoke();
         }
     }
 }
