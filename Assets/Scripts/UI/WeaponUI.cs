@@ -12,6 +12,19 @@ namespace MIssionOfMercenary
 
         void Update()
         {
+            if (_weaponType == null)
+            {
+                Debug.Log("asdasdsad@!#@!#@!#!@#!@#!@#!@#!@#");
+                return;
+            }
+
+            if (_ammo == null)
+            {
+                Debug.Log("ammo##@!#@!#!@#!@#!@#!@#!@#\"");
+                return;
+            }
+
+
             ShowAmmoAndType();
         }
 
@@ -29,6 +42,10 @@ namespace MIssionOfMercenary
                 _weaponType.text = "None";
                 return;
             }
+
+            Debug.Log($"원인 1 : {_weaponType.text}");
+            Debug.Log($" 원인 2 : {_currentWeapon.WeaponType.ToString()}");
+
             _weaponType.text = _currentWeapon.WeaponType.ToString();
             if(_currentWeapon is IFirearm firearm)
             {

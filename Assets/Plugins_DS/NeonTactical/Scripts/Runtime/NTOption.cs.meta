@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: bfe1a5d2b1dc330825206c978e9a0cc0
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411100
+  packageName: "Neon Tactical \u2014 Cyberpunk HUD & Menu Kit"
+  packageVersion: 1.1
+  assetPath: Assets/NeonTactical/Scripts/Runtime/NTOption.cs
+  uploadId: 1021902

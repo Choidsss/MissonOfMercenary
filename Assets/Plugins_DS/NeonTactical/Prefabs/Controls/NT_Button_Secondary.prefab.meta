@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: e3d988ff42d1b8c48bcc25bf65e9e58e
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411100
+  packageName: "Neon Tactical \u2014 Cyberpunk HUD & Menu Kit"
+  packageVersion: 1.1
+  assetPath: Assets/NeonTactical/Prefabs/Controls/NT_Button_Secondary.prefab
+  uploadId: 1021902

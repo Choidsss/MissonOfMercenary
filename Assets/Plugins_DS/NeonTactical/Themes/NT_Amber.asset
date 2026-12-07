@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61ac770330074d278530b02256f28e9c, type: 3}
+  m_Name: NT_Amber
+  m_EditorClassIdentifier:
+  accent: {r: 1.0000, g: 0.6902, b: 0.0000, a: 1}
+  danger: {r: 1.0000, g: 0.3020, b: 0.1804, a: 1}
+  warn: {r: 1.0000, g: 0.8784, b: 0.4000, a: 1}
+  positive: {r: 0.6078, g: 0.8824, b: 0.3647, a: 1}
+  rare: {r: 0.7529, g: 0.5451, b: 1.0000, a: 1}
+  text: {r: 1.0000, g: 0.9529, b: 0.8627, a: 1}
+  muted: {r: 0.5412, g: 0.4784, b: 0.3608, a: 1}
+  surface: {r: 0.0784, g: 0.0627, b: 0.0392, a: 1}

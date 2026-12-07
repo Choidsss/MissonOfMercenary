@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 3a6c35ebedc6c715738f6b159b80dd32
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411100
+  packageName: "Neon Tactical \u2014 Cyberpunk HUD & Menu Kit"
+  packageVersion: 1.1
+  assetPath: Assets/NeonTactical/Themes/NT_Tritan.asset
+  uploadId: 1021902

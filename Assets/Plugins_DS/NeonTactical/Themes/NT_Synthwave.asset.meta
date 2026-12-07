@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: e298ca4066b1609b5a7f16cc7f72677a
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411100
+  packageName: "Neon Tactical \u2014 Cyberpunk HUD & Menu Kit"
+  packageVersion: 1.1
+  assetPath: Assets/NeonTactical/Themes/NT_Synthwave.asset
+  uploadId: 1021902

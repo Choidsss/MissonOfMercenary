@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: f877b4d4c3076d045ac5ecc894ab27b2
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411100
+  packageName: "Neon Tactical \u2014 Cyberpunk HUD & Menu Kit"
+  packageVersion: 1.1
+  assetPath: Assets/NeonTactical/Prefabs/Controls/NT_Button_Danger.prefab
+  uploadId: 1021902

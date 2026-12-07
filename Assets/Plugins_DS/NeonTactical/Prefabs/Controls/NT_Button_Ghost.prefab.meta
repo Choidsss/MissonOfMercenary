@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 5f7fe949106ef024cad092b6a3b8bbdd
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411100
+  packageName: "Neon Tactical \u2014 Cyberpunk HUD & Menu Kit"
+  packageVersion: 1.1
+  assetPath: Assets/NeonTactical/Prefabs/Controls/NT_Button_Ghost.prefab
+  uploadId: 1021902

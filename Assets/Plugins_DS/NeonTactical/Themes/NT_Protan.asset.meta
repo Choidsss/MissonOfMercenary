@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 11f86e1bb716de2556eab84378d67fcf
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411100
+  packageName: "Neon Tactical \u2014 Cyberpunk HUD & Menu Kit"
+  packageVersion: 1.1
+  assetPath: Assets/NeonTactical/Themes/NT_Protan.asset
+  uploadId: 1021902

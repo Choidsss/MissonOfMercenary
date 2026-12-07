@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 81204041b085694d9ba8d76b9a7f96db
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411100
+  packageName: "Neon Tactical \u2014 Cyberpunk HUD & Menu Kit"
+  packageVersion: 1.1
+  assetPath: Assets/NeonTactical/Themes/NT_Amber.asset
+  uploadId: 1021902

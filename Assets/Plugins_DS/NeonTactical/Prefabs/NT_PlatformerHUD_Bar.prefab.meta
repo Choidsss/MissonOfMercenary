@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 26730005a694609429ad2f43fa2e340d
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411100
+  packageName: "Neon Tactical \u2014 Cyberpunk HUD & Menu Kit"
+  packageVersion: 1.1
+  assetPath: Assets/NeonTactical/Prefabs/NT_PlatformerHUD_Bar.prefab
+  uploadId: 1021902

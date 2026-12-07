@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4ac32b7854d7dcd438e0a4221ec76bf9
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411100
+  packageName: "Neon Tactical \u2014 Cyberpunk HUD & Menu Kit"
+  packageVersion: 1.1
+  assetPath: Assets/NeonTactical/Prefabs/Controls/NT_Option_Switch.prefab
+  uploadId: 1021902

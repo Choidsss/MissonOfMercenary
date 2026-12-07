@@ -1,0 +1,19 @@
+Neon Tactical — Third-Party Notices
+===================================
+
+This asset uses the following third-party components. Full licence texts are included next to
+the components (Assets/NeonTactical/Fonts/).
+
+1. Chakra Petch (ChakraPetch-Bold.ttf, ChakraPetch-SemiBold.ttf)
+   Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch)
+   Licence: SIL Open Font License, Version 1.1 — see Fonts/OFL-ChakraPetch.txt
+
+2. Martian Mono (MartianMono-ExtraBold.ttf, MartianMono-SemiBold.ttf)
+   Copyright 2021 The Martian Mono Project Authors (https://github.com/evilmartians/mono)
+   Licence: SIL Open Font License, Version 1.1 — see Fonts/OFL-MartianMono.txt
+   Static instances were generated from the variable font; the fonts were not otherwise modified.
+
+The SIL Open Font License lets you use, embed and bundle these fonts in games and applications,
+including commercial ones. The fonts may not be sold on their own.
+
+All other content (sprites, icons, scripts, themes, demo scenes) is original to this package.

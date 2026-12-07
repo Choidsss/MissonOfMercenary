@@ -1,0 +1,222 @@
+# section|sprite|label  (read by Tools > Neon Tactical > Create Icon Gallery Scene)
+firearms|pulse_rifle|Pulse Rifle
+firearms|smart_smg|Smart Smg
+firearms|hand_cannon|Hand Cannon
+firearms|scattergun|Scattergun
+firearms|rail_sniper|Rail Sniper
+firearms|mono_katana|Mono Katana
+firearms|emp_grenade|Emp Grenade
+firearms|attack_drone|Attack Drone
+firearms|assault_rifle|Assault Rifle
+firearms|burst_pistol|Burst Pistol
+firearms|lmg|LMG
+firearms|minigun|Minigun
+firearms|rocket_launcher|Rocket Launcher
+firearms|grenade_launcher|Grenade Launcher
+firearms|flamethrower|Flamethrower
+firearms|beam_rifle|Beam Rifle
+firearms|compound_bow|Compound Bow
+firearms|crossbow|Crossbow
+firearms|focus_emitter|Focus Emitter
+firearms|tech_staff|Tech Staff
+melee|fists|Fists
+melee|shock_knuckles|Shock Knuckles
+melee|combat_knife|Combat Knife
+melee|machete|Machete
+melee|thermal_axe|Thermal Axe
+melee|sledgehammer|Sledgehammer
+melee|stun_baton|Stun Baton
+melee|chain_blade|Chain Blade
+melee|arm_blades|Arm Blades
+melee|mono_wire|Mono Wire
+melee|greatsword|Greatsword
+melee|spear|Spear
+melee|shock_mace|Shock Mace
+melee|dual_daggers|Dual Daggers
+melee|riot_shield|Riot Shield
+melee|scythe|Scythe
+melee|power_fist|Power Fist
+throwables|grenade_frag|Grenade Frag
+throwables|grenade_incendiary|Grenade Incendiary
+throwables|grenade_smoke|Grenade Smoke
+throwables|grenade_flashbang|Grenade Flashbang
+throwables|grenade_cryo|Grenade Cryo
+throwables|grenade_toxic|Grenade Toxic
+throwables|sticky_charge|Sticky Charge
+throwables|grenade_cluster|Grenade Cluster
+throwables|holo_decoy|Holo Decoy
+throwables|prox_mine|Prox Mine
+throwables|shuriken|Shuriken
+throwables|throwing_axe|Throwing Axe
+throwables|satchel_charge|Satchel Charge
+throwables|trip_mine|Trip Mine
+throwables|healing_grenade|Healing Grenade
+throwables|pipe_bomb|Pipe Bomb
+ammo|ammo_light|Light Rounds
+ammo|ammo_heavy|Heavy Rounds
+ammo|ammo_shells|Shotgun Shells
+ammo|ammo_sniper|Sniper Rounds
+ammo|ammo_ap|Armor-Piercing
+ammo|ammo_incendiary|Incendiary Rounds
+ammo|ammo_explosive|Explosive Rounds
+ammo|ammo_rockets|Rockets
+ammo|ammo_arrows|Arrows
+ammo|ammo_fire_arrows|Fire Arrows
+ammo|ammo_frost_arrows|Frost Arrows
+ammo|ammo_bolts|Bolts
+ammo|fuel_canister|Fuel Canister
+consumables|medkit|Medkit
+consumables|bandage|Bandage
+consumables|shield_cell|Shield Cell
+consumables|health_vial|Health Vial
+consumables|energy_vial|Energy Vial
+consumables|stamina_vial|Stamina Vial
+consumables|antidote|Antidote
+consumables|food_ration|Food Ration
+consumables|drink|Drink
+consumables|buff_elixir|Buff Elixir
+consumables|data_slate|Data Slate
+consumables|revive_token|Revive Token
+consumables|repair_kit|Repair Kit
+equipment|stim_injector|Stim Injector
+equipment|armor_plate|Armor Plate
+equipment|mag_pack|Mag Pack
+equipment|cred_chip|Cred Chip
+equipment|keycard|Keycard
+equipment|data_shard|Data Shard
+equipment|power_cell|Power Cell
+equipment|cyberdeck|Cyberdeck
+equipment|helmet|Helmet
+equipment|gloves|Gloves
+equipment|legs|Legs
+equipment|boots|Boots
+equipment|cloak|Cloak / Back
+equipment|belt|Belt
+equipment|ring|Ring
+equipment|amulet|Amulet
+equipment|trinket|Trinket
+equipment|implant|Implant
+equipment|backpack|Backpack
+equipment|off_hand|Off-Hand
+equipment|vehicle|Vehicle / Mount
+loot|coin|Coin
+loot|premium_gem|Premium Gem
+loot|key|Key
+loot|lockpick|Lockpick
+loot|scrap|Scrap
+loot|circuit|Circuit
+loot|wire|Wire
+loot|cloth|Cloth
+loot|leather|Leather
+loot|wood|Wood
+loot|ingot|Ore / Ingot
+loot|herb|Herb
+loot|crystal|Crystal
+loot|map_item|Map
+loot|blueprint|Blueprint
+loot|crate|Crate
+loot|ticket|Token / Ticket
+abilities|phase_dash|Phase Dash
+abilities|optic_cloak|Optic Cloak
+abilities|overclock|Overclock
+abilities|sonar_ping|Sonar Ping
+abilities|hex_barrier|Hex Barrier
+abilities|target_lock|Target Lock
+abilities|sentry_turret|Sentry Turret
+abilities|nano_heal|Nano Heal
+abilities|grapple|Grapple
+abilities|double_jump|Double Jump
+abilities|ground_slam|Ground Slam
+abilities|dodge_roll|Dodge Roll
+abilities|parry|Parry / Block
+abilities|taunt|Taunt
+abilities|berserk|Berserk
+abilities|time_slow|Time Slow
+abilities|teleport|Teleport
+abilities|summon_drone|Summon Drone
+abilities|hack|Hack
+abilities|emp_pulse|EMP Pulse
+abilities|takedown|Takedown
+abilities|rally|Rally
+abilities|fireball|Fireball
+abilities|frost_nova|Frost Nova
+abilities|chain_lightning|Chain Lightning
+abilities|earth|Earth
+abilities|light|Light
+abilities|shadow|Shadow
+abilities|poison|Poison
+abilities|arcane|Arcane
+status|burning|Burning
+status|shocked|Shocked
+status|toxin|Toxin
+status|bleeding|Bleeding
+status|slowed|Slowed
+status|glitched|Glitched
+status|marked|Marked
+status|regenerating|Regenerating
+status|frozen|Frozen
+status|stunned|Stunned
+status|blinded|Blinded
+status|silenced|Silenced
+status|weakened|Weakened
+status|vulnerable|Vulnerable
+status|invisible|Invisible
+status|hasted|Hasted
+status|fortified|Fortified
+status|damage_up|Damage Up
+status|crit_up|Crit Up
+status|rooted|Rooted
+status|confused|Confused
+status|cursed|Cursed
+status|blessed|Blessed
+status|overheated|Overheated
+status|wet|Wet
+status|exhausted|Exhausted
+interface|objective|Objective
+interface|warning|Warning
+interface|settings|Settings
+interface|waypoint|Waypoint
+interface|extraction|Extraction
+interface|loot_crate|Loot Crate
+interface|squad|Squad
+interface|comms|Comms
+interface|ui_map|Map
+interface|ui_inventory|Inventory
+interface|ui_quest_log|Quest Log
+interface|ui_skills|Skills
+interface|ui_crafting|Crafting
+interface|ui_shop|Shop
+interface|ui_mail|Mail
+interface|ui_friends|Friends
+interface|ui_achievements|Achievements
+interface|ui_pause|Pause
+interface|ui_play|Play
+interface|ui_close|Close
+interface|ui_back|Back
+interface|ui_confirm|Confirm
+interface|ui_cancel|Cancel
+interface|ui_info|Info
+interface|ui_lock|Lock
+interface|ui_unlock|Unlock
+interface|ui_search|Search
+interface|ui_filter|Filter
+interface|ui_sort|Sort
+interface|ui_delete|Delete
+interface|ui_favorite|Favorite
+interface|ui_notification|Notification
+interface|ui_chat|Chat
+interface|ui_voice|Voice
+interface|ui_volume|Volume
+interface|ui_mute|Mute
+interface|ui_controller|Controller
+interface|ui_keyboard|Keyboard
+interface|ui_save|Save
+interface|ui_load|Load
+interface|ui_medal|Medal / Rank
+interface|ui_timer|Timer
+interface|ui_xp|XP
+interface|ui_level_up|Level Up
+interface|ping_enemy|Ping: Enemy
+interface|ping_loot|Ping: Loot
+interface|ping_go|Ping: Go Here
+interface|ping_danger|Ping: Danger

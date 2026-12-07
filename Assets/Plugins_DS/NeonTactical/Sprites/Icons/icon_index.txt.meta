@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 6000a2bd467815de4d5d9b9e4ae1476f
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 411100
+  packageName: "Neon Tactical \u2014 Cyberpunk HUD & Menu Kit"
+  packageVersion: 1.1
+  assetPath: Assets/NeonTactical/Sprites/Icons/icon_index.txt
+  uploadId: 1021902
