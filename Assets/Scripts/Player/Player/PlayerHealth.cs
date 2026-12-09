@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -6,6 +7,8 @@ namespace MIssionOfMercenary
 {
     public class PlayerHealth : MonoBehaviour
     {
+        public event Action<int, int> HealthChanged;
+
         [SerializeField] CameraShaker _cameraShaker;
         [SerializeField] EnemyAttack _enemyAttack;
 
@@ -18,10 +21,15 @@ namespace MIssionOfMercenary
         int _currentHealth;//현재 체력
         float _nextRecoveryTime;//맞고 났을때의 시간 저장
 
+        public int CurrentHealth { get { return _currentHealth; } }
+        public int MaxHealth { get { return _maxHealth; } }
+
 
         private void Start()
         {
             _currentHealth = _maxHealth;
+
+            HealthChanged?.Invoke(_currentHealth, _maxHealth);
         }
 
         private void Update()
@@ -38,6 +46,7 @@ namespace MIssionOfMercenary
             }
 
             _currentHealth = Mathf.Clamp(_currentHealth - damaged, 0, _maxHealth);//여기서 바로 체력까고, Clamp까지
+            HealthChanged?.Invoke(_currentHealth, _maxHealth);
 
             _nextRecoveryTime = Time.time + _delay;//현재맞은시간 + Delay 해서 총 몇초뒤에 다시 회복시킬것인지 결정
         }
@@ -55,6 +64,7 @@ namespace MIssionOfMercenary
             }
 
             _currentHealth = Mathf.Min(_currentHealth + _recoveryAmount, _maxHealth);
+            HealthChanged?.Invoke(_currentHealth, _maxHealth);
 
             _nextRecoveryTime = Time.time + _recoveryInterval;//다음 회복시간 갱신
         }

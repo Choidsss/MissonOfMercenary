@@ -1,10 +1,15 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace MIssionOfMercenary
 {
     public class WeaponUI : MonoBehaviour
     {
+        //[SerializeField] IWeapons _currentWeapon;
+        //[SerializeField] TextMeshProUGUI _tmp;
+
+        [SerializeField] Image _weaponImage;
         [SerializeField] TextMeshProUGUI _ammo;
         [SerializeField] TextMeshProUGUI _weaponType;
 
@@ -12,19 +17,6 @@ namespace MIssionOfMercenary
 
         void Update()
         {
-            if (_weaponType == null)
-            {
-                Debug.Log("asdasdsad@!#@!#@!#!@#!@#!@#!@#!@#");
-                return;
-            }
-
-            if (_ammo == null)
-            {
-                Debug.Log("ammo##@!#@!#!@#!@#!@#!@#!@#\"");
-                return;
-            }
-
-
             ShowAmmoAndType();
         }
 
