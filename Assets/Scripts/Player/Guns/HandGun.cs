@@ -96,10 +96,19 @@ namespace MIssionOfMercenary
                 _bulletTrailPooling.PlayTrail(shot.Origin, shot.Direction, shot.Distance, _trailSpeeds);
             }
 
+            PlayerWeaponContext context = this.GetComponentInParent<PlayerWeaponContext>();
+            context?.OpenUpCrossHair?.OnShot();
+
             if (!shot.IsHit) { return; }
 
             RaycastHit hit = shot.Hit;
             IHitReceiver hitReceive = hit.collider.GetComponentInParent<IHitReceiver>();
+
+            if (hit.collider.GetComponentInParent<EnemyHealth>() != null)
+            {
+                //PlayerWeaponContext context = this.GetComponentInParent<PlayerWeaponContext>();
+                context?.ShowHitMarker?.ShowHit();
+            }
 
             if (hitReceive != null) { hitReceive.ReceiveHit(hit, Damage); }
             else { _bulletMarkPooling.GetBulletMark(hit.point + hit.normal * 0.01f, Quaternion.LookRotation(hit.normal)); }

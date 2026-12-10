@@ -1,3 +1,4 @@
+using MIssionOfMercenary;
 using UnityEngine;
 using UnityEngine.ProBuilder.Shapes;
 
@@ -6,6 +7,7 @@ namespace MissionOfMercenary
     public class PlayerMove : MonoBehaviour
     {
         Rigidbody _rigidBody;
+        //PlayerWeaponContext _context;
 
         [SerializeField] InputReader _inputReader;
         [SerializeField] GameObject _camera;
@@ -20,7 +22,7 @@ namespace MissionOfMercenary
         Vector2 _move;
 
         // Start is called once before the first execution of Update after the MonoBehaviour is created
-        void Start()
+        void Awake()
         {
             _rigidBody = GetComponent<Rigidbody>();
         }
@@ -61,9 +63,13 @@ namespace MissionOfMercenary
             walkSpeed = Mathf.MoveTowards(walkSpeed, moveAnim, accel);
 
             float currentSpeed = DoRun ? _speed * _runMultiply : _speed;
-            
+
+            //_context?.OpenUpCrossHair?.SetMoving(true);
+
             if (DoRun && walkSpeed < 0.1) { DoRun = false; }
-            
+
+           // _context?.OpenUpCrossHair?.SetMoving(true);
+
             Vector3 forward = _camera.transform.forward;
             Vector3 right = _camera.transform.right;
 

@@ -63,6 +63,7 @@ namespace MIssionOfMercenary
         [Header("Muzzle")]
         [SerializeField] Transform _muzzle;
 
+
         float _nextFireTime;
 
         private void Awake()
@@ -117,6 +118,9 @@ namespace MIssionOfMercenary
                 _bulletTrailPooling.PlayTrail(shot.Origin, shot.Direction, shot.Distance, _trailRendererSpeed);
             }
 
+            PlayerWeaponContext context = this.GetComponentInParent<PlayerWeaponContext>();
+            context?.OpenUpCrossHair?.OnShot();
+
             if (!shot.IsHit) { return; }
 
             RaycastHit hit = shot.Hit;
@@ -125,14 +129,15 @@ namespace MIssionOfMercenary
             if (hitReceiver != null)
             {
                 hitReceiver.ReceiveHit(hit, Damage);
+
+                if(hit.collider.GetComponentInParent<EnemyHealth>() != null)
+                {
+                    //PlayerWeaponContext context = this.GetComponentInParent<PlayerWeaponContext>();
+                    context?.ShowHitMarker?.ShowHit();
+                }
             }
             else
             {
-    //            Debug.Log(
-    //$"총알 충돌: {hit.collider.name}, " +
-    //$"레이어: {LayerMask.LayerToName(hit.collider.gameObject.layer)}, " +
-    //$"위치: {hit.point}, 거리: {hit.distance}",
-    //hit.collider);
                 _bulletMarkPooling.GetBulletMark(hit.point + hit.normal * 0.01f, Quaternion.LookRotation(-hit.normal));
             }
 
@@ -147,7 +152,6 @@ namespace MIssionOfMercenary
 
                 yield return null;
             }
-
             _autoFireCoroutine = null;
         }
 
