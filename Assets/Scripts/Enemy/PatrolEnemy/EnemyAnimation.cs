@@ -44,12 +44,9 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            _speed = _nav.velocity.magnitude / _nav.speed;
-
-            if(_nav.speed > 0.1f)
-            {
-                _anim.SetFloat("Speed", _speed);
-            }
+            _speed = _nav.isActiveAndEnabled && _nav.isOnNavMesh && _nav.speed > 0.1f
+                ? _nav.velocity.magnitude / _nav.speed : 0f;
+            _anim.SetFloat("Speed", _speed);
         }
 
         public void PlayRobotEnemyShotAnim()

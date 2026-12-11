@@ -8,15 +8,17 @@ namespace MIssionOfMercenary
         readonly float _speed;
         readonly NavMeshAgent _nav;
         EnemyChase _enemyChase;
+        readonly AStarRouteFollower _route;
 
         Vector3 _lastSoundPosition;
         bool _hasDestinaiton;
 
-        public ChaseSoundPositionNode(float speed, NavMeshAgent nav, EnemyChase enemyChase)
+        public ChaseSoundPositionNode(float speed, NavMeshAgent nav, EnemyChase enemyChase, AStarRouteFollower route = null)
         {
             _speed = speed;
             _nav = nav;
             _enemyChase = enemyChase;
+            _route = route;
         }
 
         public override State Evaluate()
@@ -28,7 +30,20 @@ namespace MIssionOfMercenary
             if (!_enemyChase.HasSoundTarget) { Debug.Log("Can't heard the gunSound"); return State.Failure; }
 
             Vector3 newTarget = _enemyChase.SoundTargetPosition;
+            // 추가: 조사 위치를 A*로 탐색하고 도착 또는 실패 시 조사를 끝냄.
+            if (_route != null)
+            {
+                AStarRouteState state = _route.Tick("investigate", newTarget, _speed);
+                if (state != AStarRouteState.Moving)
+                {
+                    _enemyChase.ClearSoundTarget();
+                    return state == AStarRouteState.Arrived ? State.Success : State.Failure;
+                }
+                return State.Running;
+            }
             _nav.isStopped = false;
+            // 수정: 전투 이후 조사 이동 시 Agent가 이동 방향으로 다시 회전.
+            _nav.updateRotation = true;
             _nav.speed = _speed;
             
             if(!_hasDestinaiton || _lastSoundPosition != newTarget)
@@ -36,11 +51,25 @@ namespace MIssionOfMercenary
                 _lastSoundPosition = newTarget;
                 _hasDestinaiton = true;
 
-                _nav.SetDestination(newTarget);
+                // 수정: 도달 불가능한 조사 지점은 비우고 순찰로 복귀.
+                if (!_nav.SetDestination(newTarget))
+                {
+                    _hasDestinaiton = false;
+                    _enemyChase.ClearSoundTarget();
+                    return State.Failure;
+                }
                 return State.Running;
             }
 
             if(_nav.pathPending) { return State.Running; }
+
+            if (_nav.pathStatus != NavMeshPathStatus.PathComplete)
+            {
+                _hasDestinaiton = false;
+                _enemyChase.ClearSoundTarget();
+                _nav.ResetPath();
+                return State.Failure;
+            }
 
             float arriveDistance = Mathf.Max(_nav.stoppingDistance, 0.2f);
 

@@ -23,6 +23,14 @@ namespace MIssionOfMercenary
             {
                 GameObject bullet = Instantiate(_bulletEnemy, transform);
 
+                // Disable visual trails only; keep the projectile and its collisions.
+                foreach (TrailRenderer trailRenderer in bullet.GetComponentsInChildren<TrailRenderer>(true))
+                {
+                    trailRenderer.emitting = false;
+                    trailRenderer.Clear();
+                    trailRenderer.enabled = false;
+                }
+
                 EnemyBullet enemyBullet = bullet.GetComponent<EnemyBullet>();
                 enemyBullet.SetPool(this);
 

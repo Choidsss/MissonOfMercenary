@@ -33,7 +33,19 @@ namespace MIssionOfMercenary
 
         public void OnFire()
         {
-            if (_ammo == null || _muzzle == null) { return; }
+            if (_findArea == null || !_findArea.IsDetectedPlayer || !isActiveAndEnabled)
+            {
+                return;
+            }
+            EnemyHealth health = GetComponent<EnemyHealth>();
+            if (health != null && health.IsDeath)
+            {
+                return;
+            }
+            if (_ammo == null || _muzzle == null)
+            {
+                return;
+            }
 
             Vector3 target = _findArea.DetectedTarget + Vector3.up;
             Vector3 direction = (target - _muzzle.transform.position).normalized;

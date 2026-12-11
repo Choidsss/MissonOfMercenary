@@ -113,10 +113,11 @@ namespace MIssionOfMercenary
 
             _weaponMuzzleFlashEffect?.PlayMuzzleFlash();
 
-            if(shot.Distance >= 0.01f)
-            {
-                _bulletTrailPooling.PlayTrail(shot.Origin, shot.Direction, shot.Distance, _trailRendererSpeed);
-            }
+            // Trail is visual only; hitscan still resolves the shot.
+            // if(shot.Distance >= 0.01f)
+            // {
+            // _bulletTrailPooling.PlayTrail(shot.Origin, shot.Direction, shot.Distance, _trailRendererSpeed);
+            // }
 
             PlayerWeaponContext context = this.GetComponentInParent<PlayerWeaponContext>();
             context?.OpenUpCrossHair?.OnShot();
@@ -163,6 +164,13 @@ namespace MIssionOfMercenary
             if (Time.time < _nextFireTime) { return false; } //시간이 지나야만 다음 입력을 받음
 
             _nextFireTime = Time.time + _firearmDefinition.FireInterval;
+
+            // Notify nearby enemies when a shot succeeds.
+            SoundPositionGiveToEnemy sound = GetComponentInParent<SoundPositionGiveToEnemy>();
+            if (sound != null)
+            {
+                sound.NotifyShot();
+            }
 
             ExecuteShot();
 
@@ -240,7 +248,7 @@ namespace MIssionOfMercenary
 
         public bool BindPlayer(PlayerWeaponContext weaponContext)
         {
-            if (weaponContext == null || weaponContext.AimHit == null || weaponContext.BulletTrailPooling == null || weaponContext.BulletMarkPooling == null || weaponContext.PlayerAimController == null)
+            if (weaponContext == null || weaponContext.AimHit == null || weaponContext.BulletMarkPooling == null || weaponContext.PlayerAimController == null)
             {
                 Debug.Log("Player의 사격 참조가 부족합니다.");
                 return false;

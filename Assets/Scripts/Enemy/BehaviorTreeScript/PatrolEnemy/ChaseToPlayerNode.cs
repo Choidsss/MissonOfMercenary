@@ -9,13 +9,17 @@ namespace MIssionOfMercenary
         EnemyAnimation _enemyAnimation;
         EnemyFindArea _findArea;
         NavMeshAgent _nav;
+        readonly AStarRouteFollower _route;
+        readonly float _speed;
 
-        public ChaseToPlayerNode(EnemyAttack enemyAttack,EnemyAnimation enemyAnimation, EnemyFindArea findArea, NavMeshAgent nav)
+        public ChaseToPlayerNode(EnemyAttack enemyAttack,EnemyAnimation enemyAnimation, EnemyFindArea findArea, NavMeshAgent nav, AStarRouteFollower route = null, float chaseSpeed = 6f)
         {
             _enemyAttack = enemyAttack;
             _enemyAnimation = enemyAnimation;
             _findArea = findArea;
             _nav = nav;
+            _route = route;
+            _speed = Mathf.Max(0f, chaseSpeed);
         }
 
         /*
@@ -29,10 +33,22 @@ namespace MIssionOfMercenary
             //DetectedTarget의 위치를 계속 갱신되게 하는건 안되는건가???이렇게 되야 되는디????????
             _nav.isStopped = false;
             _nav.updateRotation = true;
+            _nav.speed = _speed;
 
             _enemyAnimation.StopRobotEnemyShotAnim();
-            _enemyAnimation.PlayRobotEnemyChaseAnimation();
-            _nav.SetDestination(_findArea.DetectedTarget);
+
+            // Use A* for chasing and limit path recalculation.
+            if (_route != null)
+            {
+                AStarRouteState state = _route.Tick("chase", _findArea.DetectedTarget, _nav.speed);
+                return state == AStarRouteState.Failed ? State.Failure : State.Running;
+            }
+            if (!_nav.SetDestination(_findArea.DetectedTarget))
+            {
+
+                return State.Failure;
+            }
+
 
             float remainDistance = Vector3.Distance(_findArea.DetectedTarget, _findArea.transform.position);
 

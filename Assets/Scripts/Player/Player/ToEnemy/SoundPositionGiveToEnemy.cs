@@ -12,16 +12,8 @@ namespace MIssionOfMercenary
         [SerializeField] float _radius;
         [SerializeField] LayerMask _enemyLayer;
 
-        private void OnEnable()
-        {
-            _inputReader.OnshotEvent += PositionGiveToEnemy;
-        }
-
-        private void OnDisable()
-        {
-            _inputReader.OnshotEvent -= PositionGiveToEnemy;
-        }
-        public void PositionGiveToEnemy(float shot)
+        // 수정: 실제 발사가 성공했을 때 무기가 소리 전파를 호출한다.
+        public void NotifyShot()
         {
             Collider[] cols = Physics.OverlapSphere(transform.position, _radius, _enemyLayer, QueryTriggerInteraction.Ignore);
             HashSet<EnemyChase> foundEnemies = new HashSet<EnemyChase>();

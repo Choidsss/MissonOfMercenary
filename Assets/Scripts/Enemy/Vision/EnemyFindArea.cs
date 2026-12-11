@@ -35,6 +35,13 @@ namespace MIssionOfMercenary
 
         void Update()
         {
+            // 수정: 플레이어 참조가 없는 경우 감지와 암살 판정을 중단.
+            if (_player == null)
+            {
+                _isDetected = false;
+                _canAssasin = false;
+                return;
+            }
             DetectPlayer();
             AssasinBackside();
         }
@@ -42,7 +49,8 @@ namespace MIssionOfMercenary
         void DetectPlayer()
         {
             //Player가 이미 한번 발견 된 상태라면 계속해서 위치 갱신
-            if (_isDetected) { _playerPosition = _player.transform.position; return; }
+            // 수정: 매번 시야를 확인하고 놓치면 마지막으로 본 위치를 조사한다.
+            bool wasDetected = _isDetected;
             Vector3 playerPosition = _player.transform.position;
             Vector3 direction = playerPosition - transform.position;
             direction.y = 0;
@@ -63,6 +71,14 @@ namespace MIssionOfMercenary
             }
 
             _isDetected = false;
+            if (wasDetected)
+            {
+                EnemyChase chase = GetComponent<EnemyChase>();
+                if (chase != null)
+                {
+                    chase.SetSoundTarget(_playerPosition);
+                }
+            }
             return;
         }
 

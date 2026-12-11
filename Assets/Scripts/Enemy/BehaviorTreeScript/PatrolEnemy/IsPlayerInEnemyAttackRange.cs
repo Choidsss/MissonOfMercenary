@@ -9,13 +9,15 @@ namespace MIssionOfMercenary
         EnemyAnimation _enemyAnimation;
         EnemyFindArea _findArea;
         NavMeshAgent _nav;
+        readonly AStarRouteFollower _route;
 
-        public IsPlayerInEnemyAttackRange(EnemyAttack enemyAttackScript, EnemyAnimation enemyAnimation,EnemyFindArea findArea, NavMeshAgent nav)
+        public IsPlayerInEnemyAttackRange(EnemyAttack enemyAttackScript, EnemyAnimation enemyAnimation,EnemyFindArea findArea, NavMeshAgent nav, AStarRouteFollower route = null)
         {
             _enemyAttack = enemyAttackScript;
             _enemyAnimation = enemyAnimation;
             _findArea = findArea;
             _nav = nav;
+            _route = route;
         }
 
         public override State Evaluate()
@@ -27,6 +29,8 @@ namespace MIssionOfMercenary
 
             if(distanceToPlayer <= attackRange)
             {
+                // 추가: 사격 중 이동 경로를 중단.
+                _route?.Stop();
                 _nav.isStopped = true;
                 _nav.updateRotation = true;
                 _enemyAnimation.StopRobotEnemyChaseAnimationReset();
