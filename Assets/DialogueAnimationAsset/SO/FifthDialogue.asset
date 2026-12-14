@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f3e15f0c72f40945b8c3eaab61c6898, type: 3}
+  m_Name: FifthDialogue
+  m_EditorClassIdentifier: 
+  _lines:
+  - _speaker: Sgt.H
+    _message: "\uC7A0\uAE50"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Sgt.H
+    _message: "xx, \uC800\uAC8C \uBB50\uC57C?"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Player
+    _message: "\uCD1D\uC744 \uC0AC\uC6A9\uD558\uB294 \uB85C\uBD07...?"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Sgt.H
+    _message: "\uD5C8....\uBC00\uB9B0 \uC774\uC720\uB97C \uC54C\uACA0\uB124."
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Player
+    _message: "\uC774\uC81C \uC5B4\uB5A1\uD569\uB2C8\uAE4C?"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Sgt.H
+    _message: "\uC788\uB2E4\uAC00 \uAC74\uBB3C\uC5D0\uC11C \uB098\uC624\uB294 \uB3C4\uC911
+      \uBC1C\uAC01\uB420 \uC6B0\uB824\uAC00 \uC788\uB2E4."
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Sgt.H
+    _message: "\uAC00\uB2A5\uD558\uBA74 \uCC98\uB9AC\uD558\uB294\uAC8C \uB9DE\uC544"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Sgt.H
+    _message: "\uC218\uAC00 \uB9CE\uC9C0\uB294 \uC54A\uC740\uAC78 \uBCF4\uB2C8 \uAD70\uB300\uAC00
+      \uC644\uC804\uD788 \uBC00\uB9B0\uAC74 \uC544\uB2C8\uC5C8\uB098 \uBCF4\uB124"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Sgt.H
+    _message: "\uD0C4\uC744 \uB9CE\uC774 \uC4F0\uAE34 \uD558\uACA0\uB2E4\uB9CC, \uD55C
+      \uD0C4\uCC3D \uB2E4\uC4F0\uBA74 \uC4F0\uB7EC\uC9C0\uACA0"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Sgt.H
+    _message: "\uC544\uB2C8\uBA74 \uB4A4\uC5D0 \uBAB0\uB798 \uC811\uADFC\uD574\uC11C
+      \uC804\uC6D0\uBD80\uB97C \uB178\uB824"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Player
+    _message: "\uB77C\uC838 "
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1

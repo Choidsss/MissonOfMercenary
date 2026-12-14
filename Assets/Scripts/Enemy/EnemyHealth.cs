@@ -25,7 +25,8 @@ namespace MIssionOfMercenary
         {
             if (_isDeath) { return; }
             _enemyHealth = _enemyHealth - damaged;
-            _enemyHealth = Mathf.Clamp(_enemyHealth, 0, 100);
+            // *** Keep each enemy's configured health; only prevent negative health.
+            _enemyHealth = Mathf.Max(_enemyHealth, 0);
 
             Debug.Log($"현재 남아있는 적의 체력은 {_enemyHealth} 입니다.");
 

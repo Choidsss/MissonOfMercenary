@@ -110,6 +110,13 @@ namespace MIssionOfMercenary
 
             if (bullet == null) {  return; }
 
+            // *** 추가: 이 적의 공격력을 발사한 탄환에 전달한다.
+            EnemyBullet enemyBullet = bullet.GetComponent<EnemyBullet>();
+            if (enemyBullet != null)
+            {
+                enemyBullet.Initialize(_damage);
+            }
+
             Rigidbody bulletRigidbody = bullet.GetComponent<Rigidbody>();
             if (bulletRigidbody == null)
             {

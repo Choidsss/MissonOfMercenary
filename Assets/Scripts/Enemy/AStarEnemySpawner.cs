@@ -54,6 +54,11 @@ namespace MIssionOfMercenary
         [SerializeField, Min(0.01f)] float _spawnSampleDistance = 1f;
         [SerializeField] bool _spawnOnStart = true;
 
+        // *** 추가: 이 스포너의 적을 전부 처치하면 지정한 대사를 재생한다.
+        [Header("Dialogue After Clear")]
+        [SerializeField] DialoguePlayer _clearDialoguePlayer;
+        [SerializeField] DialogueSequence _clearDialogue;
+
         [Header("Spawn Position List")]
         [SerializeField] Transform[] _spawnPositionList;
 
@@ -61,6 +66,7 @@ namespace MIssionOfMercenary
 
         int _currentSpawnCount;
         bool _isSpawning;
+        bool _isCleared;
 
         private void Awake()
         {
@@ -72,6 +78,27 @@ namespace MIssionOfMercenary
         {
             StopAllCoroutines();
             _isSpawning = false;
+        }
+
+        // *** 추가: 마지막 적의 사망을 스폰 간격이나 사체 제거 지연 없이 확인한다.
+        private void Update()
+        {
+            if (_isCleared || _currentSpawnCount < _totalCount)
+            {
+                return;
+            }
+
+            ReleaseDeadEnemies();
+            if (_spawnedEnemies.Count != 0)
+            {
+                return;
+            }
+
+            _isCleared = true;
+            if (_clearDialoguePlayer != null && _clearDialogue != null)
+            {
+                _clearDialoguePlayer.Play(_clearDialogue);
+            }
         }
 
         public void StartSpawning()
@@ -326,9 +353,10 @@ namespace MIssionOfMercenary
                 //}
                 yield return new WaitForSeconds(Mathf.Max(0.1f, _spawnInterval));
 
-                _isSpawning = false;
             }
 
+            // *** 변경: 코루틴이 완전히 끝났을 때 중복 실행 방지를 해제한다.
+            _isSpawning = false;
         }
     }
 }

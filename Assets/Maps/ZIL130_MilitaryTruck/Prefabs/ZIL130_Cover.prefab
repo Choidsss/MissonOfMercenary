@@ -947,7 +947,7 @@ GameObject:
   - component: {fileID: 7066738055900061832}
   - component: {fileID: 6178308974885433133}
   - component: {fileID: 8239674231117814759}
-  - component: {fileID: -4788977226560841042}
+  - component: {fileID: 4566496190700123671}
   m_Layer: 23
   m_Name: ZIL130_Cover
   m_TagString: Untagged
@@ -1033,8 +1033,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &-4788977226560841042
-BoxCollider:
+--- !u!64 &4566496190700123671
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1051,6 +1051,7 @@ BoxCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.6025634, y: 2.3465836, z: 6.5945406}
-  m_Center: {x: 0, y: 1.4571637, z: -0.5031637}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2321325415177049998, guid: 1a1fe86c58af1d04c920423a27078044, type: 3}

@@ -50,7 +50,22 @@ namespace MIssionOfMercenary
             Vector3 target = _findArea.DetectedTarget + Vector3.up;
             Vector3 direction = (target - _muzzle.transform.position).normalized;
 
-            GameObject ammo = _enemyBulletPooling.GetBullet(_muzzle.transform.position, _muzzle.transform.rotation);
+            if (_enemyBulletPooling == null || direction.sqrMagnitude < 0.0001f)
+            {
+                return;
+            }
+
+            // *** Align the projectile with its actual direction and pass this enemy's damage.
+            GameObject ammo = _enemyBulletPooling.GetBullet(_muzzle.transform.position, Quaternion.LookRotation(direction));
+            if (ammo == null)
+            {
+                return;
+            }
+            EnemyBullet enemyBullet = ammo.GetComponent<EnemyBullet>();
+            if (enemyBullet != null)
+            {
+                enemyBullet.Initialize(Damage);
+            }
             Rigidbody ammoRb = ammo.GetComponent<Rigidbody>();
 
             if(ammoRb == null)

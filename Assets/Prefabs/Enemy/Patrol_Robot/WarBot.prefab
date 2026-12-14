@@ -239,12 +239,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89c1515554b12524dab6b14a3a143e0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _runBehaviorTree: 1
+  _patrolGrid: {fileID: 0}
+  _repathDistance: 1
+  _repathInterval: 0.5
+  _aimYaw: 0
   _behaviorType: 0
   _wayPointManager: {fileID: 0}
+  _patrolPoints:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   _turnSpeed: 5
   _nav: {fileID: 4680511968600166622}
   _routeID: 
   _patrolSpeed: 3
+  _chaseSpeed: 6
   _moveSoundPositionSpeed: 6
 --- !u!114 &2921699445961997115
 MonoBehaviour:
@@ -319,7 +329,6 @@ MonoBehaviour:
   _bonusDamageArms: 5
   _bonusDamageLegs: 5
   _bonusDamageHead: 20
-  _bonusDamageBody: 10
 --- !u!114 &6732519933495941861
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -332,8 +341,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3a4218c7d1a0864883261ebd1e785da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _enemyHealth: 100
-  _deathDelay: 3
+  _enemyHealth: 1200
+  _deathDelay: 1.5
 --- !u!114 &6228981446649428413
 MonoBehaviour:
   m_ObjectHideFlags: 0

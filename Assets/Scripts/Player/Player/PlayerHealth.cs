@@ -69,19 +69,11 @@ namespace MIssionOfMercenary
             _nextRecoveryTime = Time.time + _recoveryInterval;//다음 회복시간 갱신
         }
 
-        private void OnCollisionEnter(Collision collision)
+        // *** The projectile supplies the damage before it returns to its pool.
+        public void ReceiveEnemyBulletHit(int damage)
         {
-            if(collision == null) { return; }
-
-            //LayerName == EnemyAmmo(22)
-            if(collision.gameObject.layer == 22)
-            {
-                Debug.Log("Player Hit");
-                PlayerChangeHealth(_enemyAttack.Damage);
-
-                _cameraShaker?.StartShake();
-                // EnemyBullet returns pooled bullets; do not destroy them here.
-            }
+            PlayerChangeHealth(damage);
+            _cameraShaker?.StartShake();
         }
     }
 }

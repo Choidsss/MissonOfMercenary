@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f3e15f0c72f40945b8c3eaab61c6898, type: 3}
+  m_Name: SecondDialogue
+  m_EditorClassIdentifier: 
+  _lines:
+  - _speaker: Terrorist
+    _message: "\uC7E4\uB4E4\uC740 \uB204\uAD6C\uC57C?"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Terrorist
+    _message: "\uC820\uC7A5! \uC801\uC774\uB2E4!"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Player
+    _message: "\uC804\uBC29 \uB2E4\uC218 \uC801 \uBC1C\uACAC"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Sgt.H
+    _message: "\uC5BC\uB9C8 \uC548\uB418\uB124"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Sgt.H
+    _message: "\uC804\uBD80 \uCC98\uB9AC\uD558\uACE0 \uAC04\uB2E4"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1

@@ -14,6 +14,8 @@ namespace MIssionOfMercenary
         public event Action<DialogueLine> LineStarted;
         public event Action<DialogueLine> LineEnded;
         public event Action DialogueCompleted;
+        // *** Notify the UI when playback is interrupted.
+        public event Action DialogueStopped;
 
         private void OnDisable()
         {
@@ -44,6 +46,7 @@ namespace MIssionOfMercenary
 
         public void Stop()
         {
+            bool wasPlaying = _playRoutine != null;
             if(_playRoutine != null)
             {
                 StopCoroutine(_playRoutine);
@@ -54,6 +57,11 @@ namespace MIssionOfMercenary
             {
                 _voiceSource.Stop();
                 _voiceSource.clip = null;
+            }
+
+            if (wasPlaying)
+            {
+                DialogueStopped?.Invoke();
             }
 
             //_playRoutine = null;

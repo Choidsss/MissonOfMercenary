@@ -37,6 +37,7 @@ namespace MIssionOfMercenary
             }
 
             _dialoguePlayer.LineStarted += HandleLineStared;
+            _dialoguePlayer.DialogueStopped += HandleDialogueStopped;
             //_dialoguePlayer.LineEnded += HandleLineEnded;
             _dialoguePlayer.DialogueCompleted += HandleDialogueCompleted;
         }
@@ -49,10 +50,33 @@ namespace MIssionOfMercenary
             }
 
             _dialoguePlayer.LineStarted -= HandleLineStared;
+            _dialoguePlayer.DialogueStopped -= HandleDialogueStopped;
             //_dialoguePlayer.LineEnded -= HandleLineEnded;
             _dialoguePlayer.DialogueCompleted -= HandleDialogueCompleted;
         }
 
+        // *** Remove all old entries immediately when a dialogue is interrupted.
+        void HandleDialogueStopped()
+        {
+            if (_hideRoutine != null)
+            {
+                StopCoroutine(_hideRoutine);
+                _hideRoutine = null;
+            }
+
+            if (_dialogueContent != null)
+            {
+                DialogueEntryUI[] entries = _dialogueContent.GetComponentsInChildren<DialogueEntryUI>(true);
+                foreach (DialogueEntryUI entry in entries)
+                {
+                    entry.gameObject.SetActive(false);
+                    Destroy(entry.gameObject);
+                }
+            }
+
+            _currentEntry = null;
+            HideDialogue();
+        }
         void HandleLineStared(DialogueLine line)
         {
             if (line == null || _entryPrefab == null || _dialogueContent == null || _dialoguePanel == null)
