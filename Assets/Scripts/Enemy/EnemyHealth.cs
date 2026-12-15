@@ -1,10 +1,13 @@
 using UnityEngine;
+using System;
 using System.Collections;
 
 namespace MIssionOfMercenary
 {
     public class EnemyHealth : MonoBehaviour
     {
+        public event Action<EnemyHealth> Died;
+
         EnemyHit _enemyHit;
 
         [Header("Enemy Health Option")]
@@ -33,6 +36,7 @@ namespace MIssionOfMercenary
             if (_enemyHealth <= 0)
             {
                 _isDeath = true;
+                Died?.Invoke(this);
                 _enemyHit.SetRagdoll(true);
                 EnemyOnDeath();
             }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.AI;
+using System;
 
 namespace MIssionOfMercenary
 {
@@ -36,6 +37,11 @@ namespace MIssionOfMercenary
 
     public class AStarEnemySpawner : MonoBehaviour
     {
+        public event Action SpawningStarted;
+        public Action<EnemyHealth> EnemySpawned;
+
+        public int TotalCount { get {return _totalCount; } }
+
         private List<SpawnedEnemy> _spawnedEnemies = new List<SpawnedEnemy>(); // 스폰된 적 관리
         private Dictionary<Transform, bool> _spawnPositionDic = new Dictionary<Transform, bool>();
 
@@ -109,6 +115,7 @@ namespace MIssionOfMercenary
                 return;
             }
 
+            SpawningStarted?.Invoke();
             StartCoroutine(SpawnOneRoutine());
         }
 
@@ -178,7 +185,7 @@ namespace MIssionOfMercenary
                 Debug.LogWarning("[Spawner] 스폰 중단: 적 프리팹 배열이 비어 있습니다.", this);
                 return;
             }
-            int index = Random.Range(0, _enemyPrefabs.Length);
+            int index = UnityEngine.Random.Range(0, _enemyPrefabs.Length);
 
             if(_enemyPrefabs[index] == null)
             {
@@ -244,6 +251,17 @@ namespace MIssionOfMercenary
             _spawnedEnemies.Add(spawnedEnemy);
 
             _currentSpawnCount++;
+
+            EnemyHealth health = enemy.GetComponent<EnemyHealth>();
+
+            if(health != null)
+            {
+                EnemySpawned?.Invoke(health);
+            }
+            else
+            {
+                Debug.LogWarning($"{enemy.name} 에 EnemyHelath가 없습니다", enemy);
+            }
         }
 
         bool TryGetSpawnPosition(out Vector3 position)

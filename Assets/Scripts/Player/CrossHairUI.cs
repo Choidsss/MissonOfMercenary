@@ -16,6 +16,8 @@ namespace MIssionOfMercenary
 
         [Header("Movement Spread")]
         [SerializeField] MissionOfMercenary.PlayerMove _playerMove;
+        // *** 추가: 실제 조준 상태를 확인해 크로스헤어 표시를 관리한다.
+        [SerializeField] PlayerAimController _playerAimController;
         [SerializeField, Min(0f)] float _walkSpread = 12f;
         [SerializeField, Min(0f)] float _moveSpreadSpeed = 40f;
 
@@ -26,9 +28,23 @@ namespace MIssionOfMercenary
         float _spread;
         float _movementSpread;
         bool _isMoving;
+        CanvasGroup _visibilityGroup;
+        float _originalAlpha;
 
         void Awake()
         {
+            // *** 추가: UI 자체는 활성 상태로 두어 조준 해제도 계속 감지한다.
+            _visibilityGroup = GetComponent<CanvasGroup>();
+            if (_visibilityGroup == null)
+            {
+                _visibilityGroup = gameObject.AddComponent<CanvasGroup>();
+            }
+            _originalAlpha = _visibilityGroup.alpha;
+            if (_playerAimController == null && _playerMove != null)
+            {
+                _playerAimController = _playerMove.GetComponent<PlayerAimController>();
+            }
+
             if (_top != null)
             {
                 _topOrigin = _top.anchoredPosition;
@@ -52,6 +68,11 @@ namespace MIssionOfMercenary
 
         void Update()
         {
+            // *** 추가: 무기 교체 등으로 조준이 해제된 경우도 함께 반영한다.
+            bool isAiming = _playerAimController != null &&
+                _playerAimController.isActiveAndEnabled && _playerAimController.IsAiming;
+            _visibilityGroup.alpha = isAiming ? 0f : _originalAlpha;
+
             // 추가: 기존 이동 상태를 연결한 경우 걷기/정지를 자동 반영.
             if (_playerMove != null)
             {
@@ -68,6 +89,10 @@ namespace MIssionOfMercenary
 
         private void OnDisable()
         {
+            if (_visibilityGroup != null)
+            {
+                _visibilityGroup.alpha = _originalAlpha;
+            }
             _spread = 0f;
             _movementSpread = 0f;
             _isMoving = false;
