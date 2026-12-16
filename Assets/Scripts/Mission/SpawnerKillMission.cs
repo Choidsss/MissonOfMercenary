@@ -8,6 +8,9 @@ namespace MIssionOfMercenary
     {
         readonly HashSet<EnemyHealth> _registEnemies = new HashSet<EnemyHealth>();
 
+        [SerializeField] MissionDataBase _missionDataBase;
+        [SerializeField] string _missionId = "first_combat";
+
         [SerializeField] AStarEnemySpawner _spawner;
         [SerializeField] MissionUI _missionUI;
         [SerializeField] string _description = "다가오는 테러리스트들을 저지하라";
@@ -46,12 +49,37 @@ namespace MIssionOfMercenary
 
         void StartMission()
         {
-            if(_mission != null || _missionUI == null)
+            if(_mission != null || _missionUI == null || _spawner == null)
             {
                 return;
             }
 
-            _mission = new KillMIssion(_description, _spawner.TotalCount);
+            if (_missionDataBase == null)
+            {
+                Debug.LogWarning("Mission DataBase를 연결해주세요", this);
+                return;
+            }
+
+            MissionData data = _missionDataBase.FindMission(_missionId);
+
+            if(data == null)
+            {
+                return;
+            }
+
+            if (data.type != "kill")
+            {
+                Debug.LogWarning($"처치 미션이 아닙니다: {data.id}", this);
+                return;
+            }
+
+            if (data.targetCount <= 0 || data.targetCount != _spawner.TotalCount)
+            {
+                Debug.LogWarning($"미션 목표 수: ({data.targetCount}) 와 스포너의 총 적 수({_spawner.TotalCount})를 확인해 주세요");
+                return;
+            }
+
+            _mission = new KillMIssion(data.description, _spawner.TotalCount);
             _missionUI.SetMission(_mission);
         }
 

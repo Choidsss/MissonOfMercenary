@@ -8,6 +8,9 @@ namespace MIssionOfMercenary
     {
         readonly HashSet<EnemyHealth> _registerEnemies = new HashSet<EnemyHealth>();
 
+        [SerializeField] MissionDataBase _missionDataBase;
+        [SerializeField] string _missionID = "robot_combat";
+
         [SerializeField] MissionUI _missionUI;
         [SerializeField] Transform _playerRoot;
         [SerializeField] string _description = "순찰 로봇을 처리하세요";
@@ -25,6 +28,30 @@ namespace MIssionOfMercenary
                 return;
             }
 
+            MissionData data = _missionDataBase.FindMission(_missionID);
+
+            if (_missionDataBase == null)
+            {
+                Debug.LogWarning("Mission Data Base를 연결해 주세요", this);
+                return;
+            }
+
+            if (data == null)
+            {
+                return;
+            }
+
+            if (data.type != "kill")
+            {
+                return;
+            }
+
+            if (data.type != "kill")
+            {
+                Debug.LogWarning($"처치 미션이 아닙니다: {data.id}", this);
+                return;
+            }
+
             foreach (EnemyHealth enemy in _enemies)
             {
                 if (enemy != null)
@@ -39,7 +66,13 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            _mission = new KillMIssion(_description, _registerEnemies.Count);
+            if (data.targetCount <= 0 || data.targetCount != _registerEnemies.Count)
+            {
+                Debug.LogWarning($"미션 목표 수({data.targetCount}) 와 등록된 로봇 수({_registerEnemies.Count})를 확인해 주세요");
+                return;
+            }
+
+            _mission = new KillMIssion(data.description, _registerEnemies.Count);
             _hasStarted = true;
 
             List<EnemyHealth> deadEnemies = new List<EnemyHealth>();

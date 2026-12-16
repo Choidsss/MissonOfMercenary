@@ -1,0 +1,16 @@
+{
+    "missions": [
+        {
+            "id": "first_combat",
+            "type": "kill",
+            "description": "테러리스트를 처치하라",
+            "targetCount": 7
+        },
+        {
+             "id": "robot_combat",
+             "type": "kill",
+             "description": "순찰로봇을 처치하라",
+             "targetCount": 6
+        }
+    ]
+}
