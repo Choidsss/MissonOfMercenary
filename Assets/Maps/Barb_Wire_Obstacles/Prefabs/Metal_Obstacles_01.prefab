@@ -97,7 +97,7 @@ GameObject:
   - component: {fileID: 4067607560172162}
   - component: {fileID: 33202096323778604}
   - component: {fileID: 23694665980054552}
-  - component: {fileID: 136581789069452320}
+  - component: {fileID: 3823942018323252376}
   m_Layer: 23
   m_Name: Metal_Obstacles_01
   m_TagString: Untagged
@@ -174,8 +174,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &136581789069452320
-CapsuleCollider:
+--- !u!135 &3823942018323252376
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -192,8 +192,6 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 1.2128602
-  m_Height: 2.4257205
-  m_Direction: 1
-  m_Center: {x: -0.02, y: 0.7855934, z: -0.09}
+  serializedVersion: 3
+  m_Radius: 0.79634166
+  m_Center: {x: -0.0062793493, y: 0.77605164, z: 0.016639113}

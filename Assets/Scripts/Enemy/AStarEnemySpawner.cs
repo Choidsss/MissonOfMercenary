@@ -73,6 +73,13 @@ namespace MIssionOfMercenary
         int _currentSpawnCount;
         bool _isSpawning;
         bool _isCleared;
+        // *** 추가: 미션에서 완료 대사를 재생한 경우 기존 대사 중복을 막는다.
+        bool _clearDialoguePlayedByMission;
+
+        public void NotifyMissionDialoguePlayed()
+        {
+            _clearDialoguePlayedByMission = true;
+        }
 
         private void Awake()
         {
@@ -101,7 +108,7 @@ namespace MIssionOfMercenary
             }
 
             _isCleared = true;
-            if (_clearDialoguePlayer != null && _clearDialogue != null)
+            if (!_clearDialoguePlayedByMission && _clearDialoguePlayer != null && _clearDialogue != null)
             {
                 _clearDialoguePlayer.Play(_clearDialogue);
             }

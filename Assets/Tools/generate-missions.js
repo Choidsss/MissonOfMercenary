@@ -14,6 +14,12 @@ const missionData = {
             type: "kill",
             description: "순찰로봇을 처치하라",
             targetCount: 6
+        },
+        {
+            id: "second_combat",
+            type: "kill",
+            description: "테러리스트 잔당들을 소탕하라",
+            targetCount: 15
         }
     ]
 };

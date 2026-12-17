@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4935276374432262}
   - component: {fileID: 33223508145689244}
   - component: {fileID: 23141673177187700}
-  - component: {fileID: 136381918933749592}
+  - component: {fileID: 1678896981709912384}
   m_Layer: 23
   m_Name: Barb_wire_Roll_01
   m_TagString: Untagged
@@ -87,8 +87,8 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &136381918933749592
-CapsuleCollider:
+--- !u!64 &1678896981709912384
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -102,11 +102,10 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.8502195
-  m_Height: 1.700439
-  m_Direction: 1
-  m_Center: {x: 0.038362414, y: 0.4450531, z: 0.05515268}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: a4a4db8c4e9c849458b9a270d963a622, type: 3}

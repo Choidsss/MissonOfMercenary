@@ -181,7 +181,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4783622938160228}
-  - component: {fileID: 136347910964009526}
+  - component: {fileID: 5042711594479749473}
   m_Layer: 23
   m_Name: Wood_Obstacles_04
   m_TagString: Untagged
@@ -206,8 +206,8 @@ Transform:
   - {fileID: 4487988101147376}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &136347910964009526
-CapsuleCollider:
+--- !u!64 &5042711594479749473
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -224,8 +224,7 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 1.15
-  m_Height: 4.8009577
-  m_Direction: 0
-  m_Center: {x: -0.030478954, y: 0.98, z: 0}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300002, guid: 13c25f6387627c74e9d32f2e9884aa7d, type: 3}

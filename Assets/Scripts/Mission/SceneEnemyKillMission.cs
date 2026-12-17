@@ -16,7 +16,13 @@ namespace MIssionOfMercenary
         [SerializeField] string _description = "¼øÂû ·Îº¿À» Ã³¸®ÇÏ¼¼¿ä";
         [SerializeField] List<EnemyHealth> _enemies = new List<EnemyHealth>();
 
+        // *** Completion dialogue is optional and configured per mission.
+        [Header("Mission Completion Dialogue")]
+        [SerializeField] DialoguePlayer _completionDialoguePlayer;
+        [SerializeField] DialogueSequence _completionDialogue;
+
         KillMIssion _mission;
+        bool _completionDialoguePlayed;
         bool _hasStarted;
 
 
@@ -96,8 +102,23 @@ namespace MIssionOfMercenary
             }
 
             _missionUI.SetMission(_mission);
+            // *** Also handle a mission already complete when its trigger starts.
+            PlayCompletionDialogue();
         }
 
+        // *** Play the assigned dialogue once after the mission completes.
+        void PlayCompletionDialogue()
+        {
+            if (_completionDialoguePlayed || _mission == null || !_mission.IsComplete ||
+                _completionDialoguePlayer == null || _completionDialogue == null ||
+                !_completionDialoguePlayer.isActiveAndEnabled)
+            {
+                return;
+            }
+
+            _completionDialoguePlayed = true;
+            _completionDialoguePlayer.Play(_completionDialogue);
+        }
         void HandleEnemyDied(EnemyHealth enemy)
         {
             if (!_registerEnemies.Remove(enemy))
@@ -107,6 +128,7 @@ namespace MIssionOfMercenary
 
             enemy.Died -= HandleEnemyDied;
             _mission.RegistKill();
+            PlayCompletionDialogue();
         }
 
         private void OnTriggerEnter(Collider other)

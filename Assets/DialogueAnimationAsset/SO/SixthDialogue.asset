@@ -14,17 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _lines:
   - _speaker: Sgt.H
-    _message: "\uC9C4\uC785\uD55C\uB2E4 "
-    _voiceClip: {fileID: 0}
-    _displayDuration: 1
-    _delayAfter: 1
-  - _speaker: Player
-    _message: "\uC0DD\uAC01\uBCF4\uB2E4 \uC5C4\uCCAD \uC870\uC6A9\uD55C\uAC70 \uAC19\uC2B5\uB2C8\uB2E4"
+    _message: "\uC801\uC774\uB2E4!"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
   - _speaker: Sgt.H
-    _message: "\uBD84\uBA85 \uBB54\uAC00 \uC788\uC744\uD150\uB370...."
+    _message: "\uC548\uC5D0 \uC788\uB358 \uB188\uB4E4\uC774\uC57C!"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1

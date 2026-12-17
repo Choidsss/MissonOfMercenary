@@ -95,7 +95,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4471363858993920}
-  - component: {fileID: 136341334413242344}
+  - component: {fileID: 988102049345823085}
   m_Layer: 23
   m_Name: Wood_Obstacles_02
   m_TagString: Untagged
@@ -120,8 +120,8 @@ Transform:
   - {fileID: 4966531031973730}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &136341334413242344
-CapsuleCollider:
+--- !u!135 &988102049345823085
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -135,14 +135,12 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 1.16
-  m_Height: 2.087984
-  m_Direction: 1
-  m_Center: {x: -0.029999971, y: -0.010833025, z: 4.2924268e-17}
+  serializedVersion: 3
+  m_Radius: 0.95129526
+  m_Center: {x: -0.113547, y: -9.124091e-17, z: -0.06892049}
 --- !u!1 &1792706283311940
 GameObject:
   m_ObjectHideFlags: 0

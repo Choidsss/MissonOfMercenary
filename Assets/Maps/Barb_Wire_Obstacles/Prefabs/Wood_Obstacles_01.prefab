@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4411956333828174}
-  - component: {fileID: 136995807107491212}
+  - component: {fileID: 8526778707891339639}
   m_Layer: 23
   m_Name: Wood_Obstacles_01
   m_TagString: Untagged
@@ -34,8 +34,8 @@ Transform:
   - {fileID: 4355168320498500}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
---- !u!136 &136995807107491212
-CapsuleCollider:
+--- !u!64 &8526778707891339639
+MeshCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -52,11 +52,10 @@ CapsuleCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 1.2253454
-  m_Height: 4.2485867
-  m_Direction: 0
-  m_Center: {x: -0.01, y: -0.05, z: 3.2023554e-15}
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300002, guid: 82a4789491bb1c040bbdf69b3f1dad74, type: 3}
 --- !u!1 &1438131926678492
 GameObject:
   m_ObjectHideFlags: 0
@@ -68,7 +67,6 @@ GameObject:
   - component: {fileID: 4355168320498500}
   - component: {fileID: 33956863089930478}
   - component: {fileID: 23144105709555780}
-  - component: {fileID: 172176228994737513}
   m_Layer: 23
   m_Name: Wood_Obstacles_Wire_01
   m_TagString: Untagged
@@ -144,29 +142,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!136 &172176228994737513
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1438131926678492}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 1.90094
-  m_Height: 1.9597332
-  m_Direction: 1
-  m_Center: {x: -0.026447713, y: 1.0163841, z: -0.047247313}
 --- !u!1 &1547049655641896
 GameObject:
   m_ObjectHideFlags: 0

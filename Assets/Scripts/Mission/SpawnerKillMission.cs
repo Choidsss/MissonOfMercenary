@@ -15,7 +15,13 @@ namespace MIssionOfMercenary
         [SerializeField] MissionUI _missionUI;
         [SerializeField] string _description = "다가오는 테러리스트들을 저지하라";
 
+        // *** Completion dialogue is optional and configured per mission.
+        [Header("Mission Completion Dialogue")]
+        [SerializeField] DialoguePlayer _completionDialoguePlayer;
+        [SerializeField] DialogueSequence _completionDialogue;
+
         KillMIssion _mission;
+        bool _completionDialoguePlayed;
 
         private void OnEnable()
         {
@@ -96,6 +102,20 @@ namespace MIssionOfMercenary
             }
         }
 
+        // *** Play once on completion; prevent the spawner's legacy dialogue from repeating.
+        void PlayCompletionDialogue()
+        {
+            if (_completionDialoguePlayed || _mission == null || !_mission.IsComplete ||
+                _completionDialoguePlayer == null || _completionDialogue == null ||
+                !_completionDialoguePlayer.isActiveAndEnabled)
+            {
+                return;
+            }
+
+            _completionDialoguePlayed = true;
+            _spawner.NotifyMissionDialoguePlayed();
+            _completionDialoguePlayer.Play(_completionDialogue);
+        }
         void HandleEnemyDied(EnemyHealth enemy)
         {
             if (!_registEnemies.Remove(enemy))
@@ -105,6 +125,7 @@ namespace MIssionOfMercenary
 
             enemy.Died -= HandleEnemyDied;
             _mission.RegistKill();
+            PlayCompletionDialogue();
         }
     }
 }
