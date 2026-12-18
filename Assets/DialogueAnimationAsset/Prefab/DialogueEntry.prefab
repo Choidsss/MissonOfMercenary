@@ -202,6 +202,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _speakerText: {fileID: 283590493363008818}
   _messageText: {fileID: 5244571173189850377}
+  _speakerColors: {fileID: 11400000, guid: e27ba9df24256404a964004ffebf7286, type: 2}
 --- !u!1 &7896105498207047113
 GameObject:
   m_ObjectHideFlags: 0

@@ -90087,6 +90087,9 @@ MonoBehaviour:
   _missionPanel: {fileID: 630364442}
   _descriptionText: {fileID: 251652589}
   _progressText: {fileID: 1357528220}
+  _slideDistance: 300
+  _animationDuration: 0.4
+  _completionDisplayTime: 2
 --- !u!1001 &1715106013
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -112404,7 +112407,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2131614501
 Transform:
   m_ObjectHideFlags: 0

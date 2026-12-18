@@ -10,6 +10,8 @@ namespace MIssionOfMercenary
         [Header("Dialogue Text")]
         [SerializeField] TextMeshProUGUI _speakerText;
         [SerializeField] TextMeshProUGUI _messageText;
+        // *** 추가: 화자 이름에 따라 표시 색상을 조회한다.
+        [SerializeField] DialogueSpeakerColors _speakerColors;
 
         CanvasGroup _canvasGroup;
         RectTransform _rectTransform;
@@ -29,6 +31,11 @@ namespace MIssionOfMercenary
             }
 
             _speakerText.text = line.Speaker;
+            // *** 추가: 색상 목록이 연결된 경우에만 이름 색을 변경한다.
+            if (_speakerColors != null)
+            {
+                _speakerText.color = _speakerColors.GetColor(line.Speaker);
+            }
             _messageText.text = line.Message;
             _canvasGroup.alpha = 0f;
 
