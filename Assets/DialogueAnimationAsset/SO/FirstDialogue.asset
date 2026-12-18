@@ -24,8 +24,8 @@ MonoBehaviour:
     _displayDuration: 1
     _delayAfter: 1
   - _speaker: Sgt.H
-    _message: "\uBC84\uB824\uC9C4 \uAD70\uC0AC\uC2DC\uC124\uC5D0\uC11C \uC804\uC7C1\uBCD1\uAE30\uB97C
-      \uB9CC\uB4E4\uACE0 \uC788\uB2E4 "
+    _message: "\uBC84\uB824\uC9C4 \uAD70\uAE30\uC9C0\uC5D0\uC11C \uC774\uC0C1\uD55C
+      \uD754\uC801\uC774 \uBC1C\uACAC\uB410\uB2E4. "
     _voiceClip: {fileID: 0}
     _displayDuration: 2.2
     _delayAfter: 1

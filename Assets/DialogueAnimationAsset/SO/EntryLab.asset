@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _lines:
   - _speaker: Player
-    _message: "\uC0DD\uAC01\uBCF4\uB2E4 \uC870\uC6A9\uD55C\uAC70 \uAC19\uC2B5\uB2C8"
+    _message: "\uC0DD\uAC01\uBCF4\uB2E4 \uC870\uC6A9\uD55C\uAC70 \uAC19\uC2B5\uB2C8\uB2E4"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1

@@ -24,28 +24,32 @@ MonoBehaviour:
     _displayDuration: 1
     _delayAfter: 1
   - _speaker: Sgt.H
-    _message: "\uBA87\uB144\uC804\uC5D0 \uB9D0\uC37D\uC744 \uD53C\uC6B4 \uD14C\uB7EC\uC870\uC9C1\uC774\uB124"
+    _message: "\uD14C\uB7EC\uC870\uC9C1 \uAC19\uC544 \uBCF4\uC774\uB294\uB370..."
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
   - _speaker: Sgt.H
-    _message: "\uC804\uC5D0 \uBC18\uB780\uC744 \uC77C\uC73C\uD0A4\uB824\uD574\uC11C
-      \uC18C\uD0D5\uC791\uC804\uC744 \uD588\uC5C8"
+    _message: "\uC6B0\uB9AC\uCABD \uC5B8\uC5B4\uB294 \uC544\uB2C8\uC5C8\uC5B4"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Player
+    _message: "\uD0C0\uAD6D\uC758 \uC870\uC9C1\uC77C\uAE4C\uC694?"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
   - _speaker: Sgt.H
-    _message: "\uC804\uBD80 \uC4F8\uC5B4\uBC84\uB838\uC744\uD150\uB370 \uB0A8\uC544\uC788\uC5C8\uB098"
-    _voiceClip: {fileID: 0}
-    _displayDuration: 1
-    _delayAfter: 1
-  - _speaker: Sgt.H
-    _message: "\uC880 \uB354 \uAE4A\uC219\uD788 \uC774\uB3D9\uD55C\uB2E4"
+    _message: "\uAE00\uC384...\uC77C\uC774 \uC0DD\uAC01\uBCF4\uB2E4 \uCEE4\uC9C0\uACA0\uB294\uB370"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
   - _speaker: Sgt.H
     _message: "\uC548\uCABD\uC5D0 \uBB54\uAC00 \uB354 \uC788\uC744\uAC70\uC57C "
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+  - _speaker: Sgt.H
+    _message: "\uC774\uB3D9\uD55C\uB2E4 "
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
