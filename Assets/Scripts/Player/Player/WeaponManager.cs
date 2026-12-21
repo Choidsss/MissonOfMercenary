@@ -144,7 +144,11 @@ namespace MIssionOfMercenary
             IWeapons currentWeaponInterface =
                 selectedWeapon.GetComponentInParent<IWeapons>();
 
-            _weaponUI.GetCurrentWeaponType(currentWeaponInterface);
+            // *** UI가 없는 씬에서도 무기 장착이 계속 진행되도록 한다.
+            if (_weaponUI != null)
+            {
+                _weaponUI.GetCurrentWeaponType(currentWeaponInterface);
+            }
 
             WeaponRecoil recoil =
                 selectedWeapon.GetComponentInChildren<WeaponRecoil>(true);

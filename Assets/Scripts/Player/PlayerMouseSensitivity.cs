@@ -10,6 +10,12 @@ namespace MIssionOfMercenary
 
         public float Sensitivity => _sensitivity;
 
+        // *** 저장된 감도를 두 게임 모드의 Player에 적용한다.
+        private void Awake()
+        {
+            SetSensitivity(GameSettings.MouseSensitivity);
+        }
+
         private void OnValidate()
         {
             SetSensitivity(_sensitivity);

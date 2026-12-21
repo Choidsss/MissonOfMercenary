@@ -825,6 +825,8 @@ MonoBehaviour:
   _bulletTrailPooling: {fileID: 7548385756913417618}
   _bulletMarkPooling: {fileID: 2673896364749540520}
   _playerAimController: {fileID: 4885160571674813399}
+  _hitmarkerUI: {fileID: 0}
+  _crossHairUI: {fileID: 0}
 --- !u!114 &4885160571674813399
 MonoBehaviour:
   m_ObjectHideFlags: 0
