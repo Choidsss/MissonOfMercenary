@@ -745,8 +745,8 @@ MonoBehaviour:
   _inputReader: {fileID: 11400000, guid: 9cb87594dcc63a54f8541ec5c009a2be, type: 2}
   _offsetX: 0
   _offsetZ: 0
-  _radius: 10
-  _maxDistance: 10
+  _radius: 0.35
+  _maxDistance: 3
   _layer:
     serializedVersion: 2
     m_Bits: 512
@@ -1621,6 +1621,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 4.618
       objectReference: {fileID: 0}
+    - target: {fileID: 6707638940327227325, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6737743835872694651, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6915779983102300086, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.065
@@ -1709,7 +1717,8 @@ PrefabInstance:
       propertyPath: _firearmDef
       value: 
       objectReference: {fileID: 11400000, guid: 85bfdbccc6281ac4dbce8fc1021bd547, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8111647703291969931, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 9074798553168363519, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}

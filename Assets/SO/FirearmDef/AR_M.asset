@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0261e0f84ec65c24e9e2fdca4e9fd3e8, type: 3}
   m_Name: AR_M
   m_EditorClassIdentifier: 
+  _weaponPrefab: {fileID: 7907567775967570144, guid: b457496d9a25c3849a4673c6042fbac1, type: 3}
+  _weaponIcon: {fileID: 21300000, guid: 1caf69131dc08124298eaef42a2cef00, type: 3}
   _weaponType: 0
   _aimType: 0
-  _gunName: M4A1
+  _gunName: AR_M
   _damage: 30
   _magazineCapacity: 30
   _range: 150

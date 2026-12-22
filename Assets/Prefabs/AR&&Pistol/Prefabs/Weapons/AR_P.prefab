@@ -870,6 +870,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7392334553620615488}
+  - component: {fileID: -4159732134077288006}
+  - component: {fileID: -8086716858375144302}
+  - component: {fileID: -7216201388102082262}
+  - component: {fileID: 5739058893026789896}
+  - component: {fileID: -1444228263065245893}
+  - component: {fileID: -8499848443467343139}
+  - component: {fileID: -4252023127193410330}
   m_Layer: 0
   m_Name: AR_P
   m_TagString: Untagged
@@ -903,6 +910,133 @@ Transform:
   - {fileID: 5216939719033626345}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-4159732134077288006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7916494374254889978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0431b3be5cf177c49804f597eb40bf5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _reloadHandMotion: {fileID: -4252023127193410330}
+  _firearmDefinition: {fileID: 11400000, guid: 667f78c4efd74bb4d82873ba6fc3fc9c, type: 2}
+  _weaponEffectDefinition: {fileID: 11400000, guid: 6e81e537ab9f28a40b70f9abab0b378d, type: 2}
+  _weaponMuzzleFlashEffect: {fileID: -8499848443467343139}
+  _playerAimController: {fileID: 0}
+  _weaponRecoil: {fileID: -1444228263065245893}
+  _bulletTrailPooling: {fileID: 0}
+  _bulletMarkPooling: {fileID: 0}
+  _trailRendererSpeed: 0
+  _muzzle: {fileID: 5216939719033626345}
+--- !u!114 &-8086716858375144302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7916494374254889978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8aed067750c504941ac68795355fae5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _slot: 0
+  _enEquipedWeaponPrefab: {fileID: 0}
+  _displayName: 
+--- !u!114 &-7216201388102082262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7916494374254889978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afd39fe2894156a46948e5a8f5a8ac87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _cartridgePosition: {fileID: 0}
+  _cartridge: {fileID: 0}
+  _cartridgeUpForce: 0
+  _cartridgeRightForce: 0
+  _lifeTime: 0
+  _torque: 0
+--- !u!114 &5739058893026789896
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7916494374254889978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fd1c61b8f21e4548b20e97b8810a258, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _leftGripPoint: {fileID: 0}
+  _rightGripPoint: {fileID: 0}
+  _useLeftHandIK: 0
+  _weaponAimPoint: {fileID: 0}
+--- !u!114 &-1444228263065245893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7916494374254889978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79f6568d0909d394fbc33c9b727b7d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _weaponPivot: {fileID: 0}
+  _recoilKickBack: 0
+  _recoilUpDown: 0
+  _recoilVibration: 0
+  _snapSpeed: 0
+  _recoverySpeed: 0
+--- !u!114 &-8499848443467343139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7916494374254889978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 149e50822b9c3f047812dddcdac5de36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _firearmDef: {fileID: 11400000, guid: 667f78c4efd74bb4d82873ba6fc3fc9c, type: 2}
+  _weaponEffectDef: {fileID: 11400000, guid: 6e81e537ab9f28a40b70f9abab0b378d, type: 2}
+  _muzzle: {fileID: 5216939719033626345}
+  _duration: 0.1
+--- !u!114 &-4252023127193410330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7916494374254889978}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 133c06991ea2b7f4fb7a6700e9eab8e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _reachMagazineTimeWeight: 1
+  _pullOutTimeWeight: 1
+  _insertTimeWeight: 1
+  _returnHandTimeWeight: 1
+  _weaponIKController: {fileID: 0}
+  _normalGripPoint: {fileID: 0}
+  _magazineGrapPoint: {fileID: 0}
+  _reloadHandTarget: {fileID: 0}
+  _magazine: {fileID: 0}
+  _magazinePullOutPoint: {fileID: 0}
 --- !u!1 &8484675484840176429
 GameObject:
   m_ObjectHideFlags: 0

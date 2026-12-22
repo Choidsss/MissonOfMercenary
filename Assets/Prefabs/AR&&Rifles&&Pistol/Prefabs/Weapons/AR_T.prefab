@@ -95,6 +95,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 149557227937966326}
+  - component: {fileID: 3050142339626893535}
+  - component: {fileID: -2437667328511851147}
+  - component: {fileID: -432494934798101350}
+  - component: {fileID: -8104473667332277438}
+  - component: {fileID: -6536393985771787442}
+  - component: {fileID: -5432813800282149838}
+  - component: {fileID: 5248826425979531148}
   m_Layer: 0
   m_Name: AR_T
   m_TagString: Untagged
@@ -126,8 +133,136 @@ Transform:
   - {fileID: 6045755959454456351}
   - {fileID: 4136435217098993250}
   - {fileID: 8288786722572840768}
+  - {fileID: 32603683773048450}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3050142339626893535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673434573658780236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0431b3be5cf177c49804f597eb40bf5f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _reloadHandMotion: {fileID: -5432813800282149838}
+  _firearmDefinition: {fileID: 11400000, guid: c005b16c5f64c814f8d84f7d0240e242, type: 2}
+  _weaponEffectDefinition: {fileID: 11400000, guid: 34d8b1cf3ef096b4e82f6047e826dcfc, type: 2}
+  _weaponMuzzleFlashEffect: {fileID: -6536393985771787442}
+  _playerAimController: {fileID: 0}
+  _weaponRecoil: {fileID: 5248826425979531148}
+  _bulletTrailPooling: {fileID: 0}
+  _bulletMarkPooling: {fileID: 0}
+  _trailRendererSpeed: 0
+  _muzzle: {fileID: 32603683773048450}
+--- !u!114 &-2437667328511851147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673434573658780236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8aed067750c504941ac68795355fae5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _slot: 0
+  _enEquipedWeaponPrefab: {fileID: 0}
+  _displayName: 
+--- !u!114 &-432494934798101350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673434573658780236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afd39fe2894156a46948e5a8f5a8ac87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _cartridgePosition: {fileID: 0}
+  _cartridge: {fileID: 0}
+  _cartridgeUpForce: 0
+  _cartridgeRightForce: 0
+  _lifeTime: 0
+  _torque: 0
+--- !u!114 &-8104473667332277438
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673434573658780236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fd1c61b8f21e4548b20e97b8810a258, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _leftGripPoint: {fileID: 0}
+  _rightGripPoint: {fileID: 0}
+  _useLeftHandIK: 0
+  _weaponAimPoint: {fileID: 0}
+--- !u!114 &-6536393985771787442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673434573658780236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 149e50822b9c3f047812dddcdac5de36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _firearmDef: {fileID: 11400000, guid: c005b16c5f64c814f8d84f7d0240e242, type: 2}
+  _weaponEffectDef: {fileID: 11400000, guid: 34d8b1cf3ef096b4e82f6047e826dcfc, type: 2}
+  _muzzle: {fileID: 32603683773048450}
+  _duration: 0.1
+--- !u!114 &-5432813800282149838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673434573658780236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 133c06991ea2b7f4fb7a6700e9eab8e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _reachMagazineTimeWeight: 1
+  _pullOutTimeWeight: 1
+  _insertTimeWeight: 1
+  _returnHandTimeWeight: 1
+  _weaponIKController: {fileID: 0}
+  _normalGripPoint: {fileID: 0}
+  _magazineGrapPoint: {fileID: 0}
+  _reloadHandTarget: {fileID: 0}
+  _magazine: {fileID: 0}
+  _magazinePullOutPoint: {fileID: 0}
+--- !u!114 &5248826425979531148
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 673434573658780236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79f6568d0909d394fbc33c9b727b7d7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _weaponPivot: {fileID: 0}
+  _recoilKickBack: 0
+  _recoilUpDown: 0
+  _recoilVibration: 0
+  _snapSpeed: 0
+  _recoverySpeed: 0
 --- !u!1 &802630922054219376
 GameObject:
   m_ObjectHideFlags: 0
@@ -472,6 +607,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2941343276684585040
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 32603683773048450}
+  m_Layer: 0
+  m_Name: Muzzle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &32603683773048450
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2941343276684585040}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.0671, z: 0.803}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 149557227937966326}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4817119251650815903
 GameObject:
   m_ObjectHideFlags: 0

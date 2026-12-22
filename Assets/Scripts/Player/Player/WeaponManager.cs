@@ -249,9 +249,16 @@ namespace MIssionOfMercenary
 
                     if(oldDroppedData != null)
                     {
-                        GameObject droppedClone = Instantiate(oldWeapon, dropPosition, dropRotation);
+                        // *** 바닥에 겹치지 않도록 위에서 생성하고, 떨어뜨릴 설정을 마친 뒤 활성화한다.
+                        GameObject staging = new GameObject("Dropped Weapon Setup");
+                        staging.SetActive(false);
+                        GameObject droppedClone = Instantiate(oldWeapon, dropPosition + Vector3.up * 0.5f, dropRotation, staging.transform);
+                        droppedClone.SetActive(false);
                         DroppedWeapons droppedCloneData = droppedClone.GetComponentInChildren<DroppedWeapons>(true);
                         droppedCloneData.SetDroppedState();
+                        droppedClone.transform.SetParent(null, true);
+                        droppedClone.SetActive(true);
+                        Destroy(staging);
                     }
                     else
                     {

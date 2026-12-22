@@ -49,38 +49,66 @@ namespace MIssionOfMercenary
             Transform castOrigin = _pickupOrigin != null ? _pickupOrigin : transform; 
             Vector3 origin = castOrigin.position + castOrigin.right * _offsetX + castOrigin.forward * _offsetZ;
 
-            bool hitWeapon = Physics.SphereCast(
-                origin,
-                _radius,
-                castOrigin.forward,
-                out RaycastHit hit,
-                _maxDistance,
-                _layer,
-                QueryTriggerInteraction.Collide); 
+            float radius = Mathf.Max(0.01f, _radius);
+            float nearestDistance = float.PositiveInfinity;
 
-            if(!hitWeapon) 
+            // *** 시작 구체와 이미 겹친 콜라이더도 검사하고 Player 자신의 무기는 제외한다.
+            Collider[] overlaps = Physics.OverlapSphere(origin, radius, _layer, QueryTriggerInteraction.Collide);
+            foreach (Collider collider in overlaps)
             {
-                //Debug.Log("픽업 검사: 콜라이더 감지 안 됨", this);
+                ConsiderTarget(collider, origin, ref nearestDistance);
+            }
+
+            RaycastHit[] hits = Physics.SphereCastAll(origin, radius, castOrigin.forward, _maxDistance, _layer, QueryTriggerInteraction.Collide);
+            foreach (RaycastHit hit in hits)
+            {
+                ConsiderTarget(hit.collider, origin, ref nearestDistance);
+            }
+
+            _canPickup = _targetWeapon != null;
+        }
+
+        // *** 유효한 바닥 무기 중 가장 가까운 것을 선택한다.
+        void ConsiderTarget(Collider collider, Vector3 origin, ref float nearestDistance)
+        {
+            if (collider == null || collider.transform.IsChildOf(transform))
+            {
                 return;
             }
 
-            _targetWeapon = hit.collider.gameObject.GetComponentInParent<DroppedWeapons>();
-            _canPickup = _targetWeapon != null;
-
-            if (_canPickup)
+            DroppedWeapons weapon = collider.GetComponentInParent<DroppedWeapons>();
+            if (weapon == null || !weapon.isActiveAndEnabled || weapon.transform.IsChildOf(transform))
             {
-                //Debug.Log($"찾은 무기: {_targetWeapon.name}", _targetWeapon);
+                return;
             }
-            else
+
+            float distance = (collider.ClosestPoint(origin) - origin).sqrMagnitude;
+            if (distance < nearestDistance)
             {
-                //Debug.Log($"콜라이더만 감지: {hit.collider.name}", hit.collider);
+                nearestDistance = distance;
+                _targetWeapon = weapon;
             }
         }
 
         void TryPickUp()
         {
-            if (_targetWeapon == null || _weaponManager == null)
+            // *** E를 눌렀을 때만 실패 원인을 기록해 콘솔이 반복 출력되지 않게 한다.
+            UpdateTarget();
+            if (_weaponManager == null)
             {
+                Debug.LogWarning("픽업 실패: WeaponManager가 연결되지 않았습니다.", this);
+                return;
+            }
+
+            if (_targetWeapon == null)
+            {
+                Debug.Log("픽업할 무기를 감지하지 못했습니다. 거리와 PickupTrigger 레이어를 확인해 주세요.", this);
+                return;
+            }
+
+            if (_targetWeapon.EnEquipedWeaponPrefab == null)
+            {
+                Debug.LogWarning($"픽업 실패: {_targetWeapon.name}의 장착 프리팹이 비어 있습니다.", _targetWeapon);
                 return;
             }
 
@@ -92,9 +120,11 @@ namespace MIssionOfMercenary
 
             if (!succeed)
             {
+                Debug.LogWarning($"픽업 실패: {pickedWeapon.name}의 장착 설정을 확인해 주세요.", pickedWeapon);
                 return;
             }
 
+            Debug.Log($"무기 픽업 성공: {pickedWeapon.name}", this);
             _targetWeapon = null;
             _canPickup = false;
             Destroy(pickedWeapon.gameObject);

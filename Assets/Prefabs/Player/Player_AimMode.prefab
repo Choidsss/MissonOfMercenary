@@ -745,8 +745,8 @@ MonoBehaviour:
   _inputReader: {fileID: 11400000, guid: 9cb87594dcc63a54f8541ec5c009a2be, type: 2}
   _offsetX: 0
   _offsetZ: 0
-  _radius: 10
-  _maxDistance: 10
+  _radius: 0.35
+  _maxDistance: 3
   _layer:
     serializedVersion: 2
     m_Bits: 512

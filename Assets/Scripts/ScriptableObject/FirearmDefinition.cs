@@ -5,6 +5,10 @@ namespace MIssionOfMercenary
     [CreateAssetMenu(menuName = "Weapons/Firearm Definition")]
     public class FirearmDefinition : ScriptableObject
     {
+        [Header("Weapon Prefab and UI")]
+        [SerializeField] GameObject _weaponPrefab;
+        [SerializeField] Sprite _weaponIcon;
+
         [Header("Gun Type Definition")]
         [SerializeField] WeaponType _weaponType;
         [SerializeField] AimType _aimType;
@@ -28,14 +32,17 @@ namespace MIssionOfMercenary
         [SerializeField] float _defaultSpreadAngle;
         [SerializeField] float _aimSpreadAngle;
 
-        public string GunName => _gunName;
-        public int Damage => _damage;
-        public int MagazineCapacity => _magazineCapacity;
-        public float Range => _range;
-        public float FireInterval => _fireInterval;
+        public GameObject WeaponPrefab => _weaponPrefab;
+        public Sprite WeaponIcon => _weaponIcon;
         public WeaponType GunWeaponType => _weaponType;
         public AimType GunAimType => _aimType;
+        public string GunName => _gunName;
+        public float Range => _range;
+        public float FireInterval => _fireInterval;
         public float DefaultSpreadAngle => _defaultSpreadAngle;
         public float AimSpreadAngle => _aimSpreadAngle;
+        public int Damage => _damage;
+        public int MagazineCapacity => _magazineCapacity;
+
     }
 }

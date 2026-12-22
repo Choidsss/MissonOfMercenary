@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0261e0f84ec65c24e9e2fdca4e9fd3e8, type: 3}
   m_Name: Pistol_J
   m_EditorClassIdentifier: 
+  _weaponPrefab: {fileID: 88317814946030486, guid: ea1ad08618ee1794b816f11a5aebd849, type: 3}
+  _weaponIcon: {fileID: 21300000, guid: 56a4fd9b5a8f5324cbc1c99825e7364f, type: 3}
   _weaponType: 3
   _aimType: 0
   _gunName: Pistol_J
@@ -19,3 +21,5 @@ MonoBehaviour:
   _magazineCapacity: 12
   _range: 50
   _fireInterval: 0.2
+  _defaultSpreadAngle: 10
+  _aimSpreadAngle: 10

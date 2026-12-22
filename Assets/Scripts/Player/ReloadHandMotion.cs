@@ -149,8 +149,9 @@ namespace MIssionOfMercenary
 
             if (!IsReady)
             {
-                Debug.Log("IsReady Is False");
-                return false;
+                // *** 탄창 포인트가 아직 미완성이어도 무기 장착은 허용한다.
+                // 재장전 모션은 기존 IsReady 검사에 따라 설정 전까지 재생하지 않는다.
+                Debug.LogWarning($"{name}: 재장전 포인트가 완성되지 않아 재장전 손 모션을 생략합니다.", this);
             }
 
             return true;

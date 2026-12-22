@@ -54,6 +54,18 @@ namespace MIssionOfMercenary
                 "Reset Pickup Trigger Transform"
             );
 
+            // *** Match the pickup layer used by the player detection mask.
+            int pickupLayer = LayerMask.NameToLayer("Weapons");
+            if (pickupLayer >= 0)
+            {
+                Undo.RecordObject(triggerTransform.gameObject, "Set Pickup Trigger Layer");
+                triggerTransform.gameObject.layer = pickupLayer;
+            }
+            else
+            {
+                Debug.LogWarning("Weapons layer is missing; check the pickup layer.", setting);
+            }
+
             triggerTransform.localPosition = Vector3.zero;
             triggerTransform.localRotation = Quaternion.identity;
             triggerTransform.localScale = Vector3.one;

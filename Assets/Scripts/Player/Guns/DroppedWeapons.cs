@@ -5,6 +5,9 @@ namespace MIssionOfMercenary
 {
     public class DroppedWeapons : MonoBehaviour
     {
+        // *** 픽업 Trigger와 바닥 충돌용 Collider를 서로 구분한다.
+        const string PhysicsColliderName = "DroppedWeaponPhysicsCollider";
+
         [SerializeField] WeaponSlot _slot;
         [SerializeField] GameObject _enEquipedWeaponPrefab;
         [SerializeField] string _displayName;
@@ -17,6 +20,7 @@ namespace MIssionOfMercenary
         {
             SetWeaponBehavioursEnabled(false);
             SetPickupCollidersEnabled(true);
+            EnsurePhysicsCollider();
 
             Rigidbody rigidbody = GetComponent<Rigidbody>();
             if(rigidbody == null)
@@ -26,6 +30,7 @@ namespace MIssionOfMercenary
 
             rigidbody.isKinematic = false;
             rigidbody.useGravity = true; // 장착 무기 복제본을 바닥에서 물리 동작하는 무기로 전환합니다. By_Codex
+            rigidbody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         }
 
         public void SetEquippedState()
@@ -33,12 +38,58 @@ namespace MIssionOfMercenary
             SetWeaponBehavioursEnabled(true);
             SetPickupCollidersEnabled(false);
 
+            // *** 바닥에 있을 때만 사용하는 물리 충돌을 장착 중에는 끈다.
+            Transform physicsCollider = transform.Find(PhysicsColliderName);
+            if (physicsCollider != null)
+            {
+                physicsCollider.gameObject.SetActive(false);
+            }
+
             Rigidbody rigidbody = GetComponent<Rigidbody>();
             if(rigidbody != null)
             {
                 rigidbody.isKinematic = true;
                 rigidbody.useGravity = false;
             }
+        }
+
+        // *** 픽업용 Trigger는 바닥을 막지 못하므로 별도의 물리 Collider를 준비한다.
+        void EnsurePhysicsCollider()
+        {
+            Transform existing = transform.Find(PhysicsColliderName);
+            if (existing != null)
+            {
+                existing.gameObject.SetActive(true);
+                return;
+            }
+
+            foreach (Collider collider in GetComponentsInChildren<Collider>(true))
+            {
+                if (collider.enabled && !collider.isTrigger && collider.gameObject.activeSelf)
+                {
+                    return;
+                }
+            }
+
+            Transform pickupTrigger = transform.Find("PickupTrigger");
+            BoxCollider pickupBox = pickupTrigger != null ? pickupTrigger.GetComponent<BoxCollider>() : null;
+            if (pickupBox == null)
+            {
+                Debug.LogWarning($"{name}: 바닥 충돌용 Collider를 만들 PickupTrigger를 찾지 못했습니다.", this);
+                return;
+            }
+
+            GameObject physicsObject = new GameObject(PhysicsColliderName);
+            physicsObject.layer = pickupTrigger.gameObject.layer;
+            physicsObject.transform.SetParent(transform, false);
+            physicsObject.transform.localPosition = pickupTrigger.localPosition;
+            physicsObject.transform.localRotation = pickupTrigger.localRotation;
+            physicsObject.transform.localScale = pickupTrigger.localScale;
+
+            BoxCollider physicsBox = physicsObject.AddComponent<BoxCollider>();
+            physicsBox.center = pickupBox.center;
+            physicsBox.size = pickupBox.size;
+            physicsBox.isTrigger = false;
         }
 
         void SetWeaponBehavioursEnabled(bool enabled)
