@@ -20,6 +20,6 @@ MonoBehaviour:
   _damage: 10
   _magazineCapacity: 10
   _range: 10
-  _fireInterval: 10
+  _fireInterval: 0.1
   _defaultSpreadAngle: 10
   _aimSpreadAngle: 10

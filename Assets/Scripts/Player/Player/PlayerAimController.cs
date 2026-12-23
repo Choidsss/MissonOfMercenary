@@ -29,6 +29,8 @@ namespace MIssionOfMercenary
 
         bool _isAiming = false;
         bool _canAim;
+        // *** 기본 재장전 중에는 조준 위치 보정이 내려가는 모션을 덮어쓰지 않는다.
+        bool _isReloadMotionActive;
 
         public bool IsAiming { get { return _isAiming; } private set { _isAiming = value; } }
 
@@ -49,6 +51,12 @@ namespace MIssionOfMercenary
 
         void LateUpdate()
         {
+            if (_isReloadMotionActive)
+            {
+                UpdateFieldOfView();
+                return;
+            }
+
             //AimingWeapon();
             if (_isAiming)
             {
@@ -87,7 +95,9 @@ namespace MIssionOfMercenary
         {
             //Debug.Log("AimingWeapon Called");
             Quaternion targetRotation = _cameraAimPoint.rotation * Quaternion.Inverse(_weaponAimLocalRotation);
-            Vector3 targetPosition = _cameraAimPoint.position - targetRotation * _weaponAimLocalPosition;
+            // *** 현재 무기와 부모의 크기를 조준점 오프셋에 반영한다.
+            Vector3 scaledAimOffset = Quaternion.Inverse(_aimingWeapon.rotation) * _aimingWeapon.TransformVector(_weaponAimLocalPosition);
+            Vector3 targetPosition = _cameraAimPoint.position - targetRotation * scaledAimOffset;
 
             float blend = 1f - Mathf.Exp(-_aimSpeed * Time.deltaTime);
 
@@ -127,12 +137,18 @@ namespace MIssionOfMercenary
 
         void ToggleAim()
         {
-            if (!_canAim)
+            if (!_canAim || _isReloadMotionActive)
             {
                 return;
             }
 
             _isAiming = !_isAiming;
+        }
+
+        // *** 기본 재장전이 끝나면 기존 조준 상태의 위치 보정을 재개한다.
+        public void SetReloadMotionActive(bool isActive)
+        {
+            _isReloadMotionActive = isActive;
         }
 
         public void SetCurrentWeapon(Transform weapon, Transform weaponAimPoint, bool canAim)

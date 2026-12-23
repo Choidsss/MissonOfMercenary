@@ -13,11 +13,35 @@ namespace MIssionOfMercenary
         [SerializeField] string _displayName;
 
         public WeaponSlot Slot => _slot;
-        public GameObject EnEquipedWeaponPrefab => _enEquipedWeaponPrefab;
+        public GameObject EnEquipedWeaponPrefab
+        {
+            get
+            {
+                // *** 프리팹 안의 자기 참조는 씬에 배치하면 인스턴스 자신을 가리킬 수 있다.
+                // SO가 가리키는 프리팹 에셋을 사용해 씬 Override가 복사되지 않게 한다.
+                if (_enEquipedWeaponPrefab != null && _enEquipedWeaponPrefab.scene.IsValid())
+                {
+                    IFirearm firearm = _enEquipedWeaponPrefab.GetComponent<IFirearm>();
+                    FirearmDefinition definition = firearm != null ? firearm.Definition : null;
+                    if (definition != null && definition.WeaponPrefab != null && !definition.WeaponPrefab.scene.IsValid())
+                    {
+                        return definition.WeaponPrefab;
+                    }
+                }
+
+                return _enEquipedWeaponPrefab;
+            }
+        }
         public string DisplayName => _displayName;
 
         public void SetDroppedState()
         {
+            // *** 장착 무기를 복제한 뒤에도 각 재장전 컴포넌트가 복제본 탄창을 바라보게 한다.
+            foreach (ReloadHandMotion reloadMotion in GetComponentsInChildren<ReloadHandMotion>(true))
+            {
+                reloadMotion.RefreshMagazineReference();
+            }
+
             SetWeaponBehavioursEnabled(false);
             SetPickupCollidersEnabled(true);
             EnsurePhysicsCollider();

@@ -50,6 +50,8 @@ namespace MIssionOfMercenary
         public float AttackRange { get { return _fireDef.Range; }}
 
         public int CurrentAmmo { get { return _hgCurrentAmmo; }  }
+        // *** 픽업 시 씬 인스턴스가 아닌 원본 프리팹을 찾는 데 사용한다.
+        public FirearmDefinition Definition => _fireDef;
         public bool IsShot { get; private set;} = false;
 
         Coroutine _reloadRoutine;
@@ -78,7 +80,6 @@ namespace MIssionOfMercenary
                 _aimHit = GetComponentInParent<TryGetAimHit>();
             }
 
-            _aimHit = GetComponentInParent<TryGetAimHit>();
             _hgCurrentAmmo = _fireDef.MagazineCapacity;
         }
 
@@ -111,8 +112,15 @@ namespace MIssionOfMercenary
                 context?.ShowHitMarker?.ShowHit();
             }
 
-            if (hitReceive != null) { hitReceive.ReceiveHit(hit, Damage); }
-            else { _bulletMarkPooling.GetBulletMark(hit.point + hit.normal * 0.01f, Quaternion.LookRotation(hit.normal)); }
+            if (hitReceive != null)
+            {
+                hitReceive.ReceiveHit(hit, Damage);
+            }
+            else
+            {
+                // *** 소총과 같은 방향으로 불릿홀을 배치해 표면에서 보이도록 한다.
+                _bulletMarkPooling.GetBulletMark(hit.point + hit.normal * 0.01f, Quaternion.LookRotation(-hit.normal));
+            }
         }
 
         bool TryFire()

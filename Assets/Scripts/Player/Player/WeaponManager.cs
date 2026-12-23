@@ -46,6 +46,8 @@ namespace MIssionOfMercenary
 
         public Knife WeaponKnife { get { return _knife; } }
         public IFirearm Weapon { get { return _weapon; } }
+        // *** 발사 방식이 바뀌면 UI에 현재 방식을 알려준다.
+        public event System.Action<AssultRifle.SingleOrAuto> OnFireModeChanged;
         public WeaponSlot CurrentSlot { get { return _currentSlot; } }
         public GameObject CurrentWeapon => _weapons[(int)_currentSlot];
 
@@ -67,6 +69,8 @@ namespace MIssionOfMercenary
             _inputReader.OnEquipPrimaryAction += EquipPrimary;
             _inputReader.OnEquipSecondaryAction += EquipSecondary;
             _inputReader.OnEquipMeleeAction += EquipMelee;
+            // *** UI의 활성 상태와 관계없이 현재 소총의 발사 방식을 전환한다.
+            _inputReader.OnAttackTypeToggleEvent += SwitchFireMode;
         }
 
         private void OnDisable()
@@ -74,6 +78,22 @@ namespace MIssionOfMercenary
             _inputReader.OnEquipPrimaryAction -= EquipPrimary;
             _inputReader.OnEquipSecondaryAction -= EquipSecondary;
             _inputReader.OnEquipMeleeAction -= EquipMelee;
+            _inputReader.OnAttackTypeToggleEvent -= SwitchFireMode;
+        }
+
+        // *** 발사 중 전환할 때 기존 연사도 중단한다.
+        private void SwitchFireMode()
+        {
+            if (!(_weapon is AssultRifle rifle))
+            {
+                return;
+            }
+
+            rifle.TriggeredReleased();
+            rifle.AttackType = rifle.AttackType == AssultRifle.SingleOrAuto.auto
+                ? AssultRifle.SingleOrAuto.single
+                : AssultRifle.SingleOrAuto.auto;
+            OnFireModeChanged?.Invoke(rifle.AttackType);
         }
 
 
@@ -130,6 +150,11 @@ namespace MIssionOfMercenary
 
             _currentSlot = slot;
             _equippedObject = selectedWeapon;
+            // *** 보조무기는 기록해 둔 위치를 적용한 뒤 조준 기본 자세로 저장한다.
+            if (slot == WeaponSlot.Secondary)
+            {
+                ApplyRecordedWeaponPose(selectedWeapon.transform);
+            }
             selectedWeapon.SetActive(true);
 
             _weapon = selectedWeapon.GetComponent<IFirearm>();
@@ -208,7 +233,7 @@ namespace MIssionOfMercenary
         // 새 무기를 비활성 상태로 생성한 뒤 Player 참조를 연결한다.
         // 연결 실패 시 새 인스턴스만 제거하며 기존 슬롯과 무기는 유지한다.
         // 연결 성공 후에는 기존 드롭 처리를 유지하고 새 무기를 장착한다. By Codex
-        bool ReplacedWeapon(WeaponSlot slot, GameObject newWeaponPrefab, Vector3 dropPosition, Quaternion dropRotation)
+        bool ReplacedWeapon(WeaponSlot slot, GameObject newWeaponPrefab, Vector3 dropPosition, Quaternion dropRotation, Transform recordedPose)
         {
             if (newWeaponPrefab == null || _weaponMount == null || _weaponContext == null)
             {
@@ -230,6 +255,12 @@ namespace MIssionOfMercenary
                 return false;
             }
 
+            // *** 바닥 무기에만 저장한 자세도 새 장착 무기에 보존한다.
+            if (slot == WeaponSlot.Secondary && recordedPose != null)
+            {
+                CopyRecordedWeaponPose(recordedPose, newWeapon.transform);
+            }
+
             DroppedWeapons newDroppedWeapon = newWeapon.GetComponentInChildren<DroppedWeapons>(true);
             newDroppedWeapon?.SetEquippedState(); 
 
@@ -237,6 +268,8 @@ namespace MIssionOfMercenary
 
             if(oldWeapon != null)
             {
+                // *** 재장전 중이면 기존 탄창을 원래 위치로 돌린 다음 바닥용 무기를 만든다.
+                oldWeapon.SetActive(false);
                 EquippedWeaponDropData dropData = oldWeapon.GetComponentInChildren<EquippedWeaponDropData>(true);
 
                 if(dropData != null && dropData.DroppedWeaponPrefab != null)
@@ -276,7 +309,7 @@ namespace MIssionOfMercenary
         // 변경: Player 참조, 장착 부모, 슬롯 범위와 무기 구성을 생성 전에 검사한다.
         // 검사를 통과하면 실제 교체 결과를 그대로 반환한다.
         // 픽업 호출부는 true일 때만 바닥 무기를 제거한다. By Codex
-        public bool TryReplacedWeapon(WeaponSlot slot, GameObject newWeaponPrefab, Vector3 droppedPosition, Quaternion dropRotation)
+        public bool TryReplacedWeapon(WeaponSlot slot, GameObject newWeaponPrefab, Vector3 droppedPosition, Quaternion dropRotation, Transform recordedPose = null)
         {
             int index = (int)slot;
 
@@ -297,7 +330,34 @@ namespace MIssionOfMercenary
                 return false;
             }
 
-            return ReplacedWeapon(slot, newWeaponPrefab, droppedPosition, dropRotation);
+            return ReplacedWeapon(slot, newWeaponPrefab, droppedPosition, dropRotation, recordedPose);
+        }
+
+        // *** 자식 TransformRemind의 로컬 값을 무기의 장착 자세 값으로 사용한다.
+        void ApplyRecordedWeaponPose(Transform weapon)
+        {
+            Transform recordedPose = weapon.Find("TransformRemind");
+            if (recordedPose == null)
+            {
+                return;
+            }
+
+            weapon.SetLocalPositionAndRotation(recordedPose.localPosition, recordedPose.localRotation);
+            weapon.localScale = recordedPose.localScale;
+        }
+
+        void CopyRecordedWeaponPose(Transform source, Transform weapon)
+        {
+            Transform recordedPose = weapon.Find("TransformRemind");
+            if (recordedPose == null)
+            {
+                GameObject poseObject = new GameObject("TransformRemind");
+                recordedPose = poseObject.transform;
+                recordedPose.SetParent(weapon, false);
+            }
+
+            recordedPose.SetLocalPositionAndRotation(source.localPosition, source.localRotation);
+            recordedPose.localScale = source.localScale;
         }
 
         bool BindWeaponToPlayer(GameObject weapon)

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7769585416319497297}
   - component: {fileID: 1793060567342528383}
   - component: {fileID: 6743929942901626799}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Bolt_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -97,7 +97,7 @@ GameObject:
   - component: {fileID: 3625082957531961875}
   - component: {fileID: 8006734827093769971}
   - component: {fileID: 2153025600400341181}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Stock_Part
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -236,7 +236,7 @@ GameObject:
   - component: {fileID: 3268475757041239358}
   - component: {fileID: 968395677039555951}
   - component: {fileID: 7649013371105091258}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Sight_Back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -323,7 +323,7 @@ GameObject:
   - component: {fileID: 7138702407701114215}
   - component: {fileID: 5779114263492124289}
   - component: {fileID: 7811988352910874229}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Mag
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -409,7 +409,7 @@ GameObject:
   - component: {fileID: 7491064506961077507}
   - component: {fileID: 7817302262789686125}
   - component: {fileID: 1608045972941749224}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Rail
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -495,7 +495,7 @@ GameObject:
   - component: {fileID: 7813954653341680849}
   - component: {fileID: 572850715304409594}
   - component: {fileID: 3653656211176010506}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Sight_Front_Part
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -570,6 +570,37 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &2725153335532633447
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6358639907661458036}
+  m_Layer: 9
+  m_Name: ShellEjector
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6358639907661458036
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2725153335532633447}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.1392, y: 0.1616, z: -0.0363}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2825753501481462311}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3205656361919459485
 GameObject:
   m_ObjectHideFlags: 0
@@ -587,7 +618,7 @@ GameObject:
   - component: {fileID: -3068928131120422072}
   - component: {fileID: 8733865654698504721}
   - component: {fileID: 9183409715608773836}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -626,6 +657,7 @@ Transform:
   - {fileID: 3236239591176841431}
   - {fileID: 3104430438334198886}
   - {fileID: 2464387620998917869}
+  - {fileID: 6358639907661458036}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4755459721336898592
@@ -677,8 +709,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: afd39fe2894156a46948e5a8f5a8ac87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cartridgePosition: {fileID: 0}
-  _cartridge: {fileID: 2215589858303358227}
+  _cartridgePosition: {fileID: 6358639907661458036}
+  _cartridge: {fileID: 5896815481570757752, guid: bdbe99911b104c44cbd74b7cb58c4f0b, type: 3}
   _cartridgeUpForce: 1
   _cartridgeRightForce: 1
   _lifeTime: 1
@@ -745,16 +777,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 133c06991ea2b7f4fb7a6700e9eab8e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _useDefaultReloadMotion: 0
+  _defaultLowerOffset: {x: 0, y: -0.3, z: 0}
+  _defaultTransitionDuration: 0.2
   _reachMagazineTimeWeight: 1
   _pullOutTimeWeight: 1
   _insertTimeWeight: 1
   _returnHandTimeWeight: 1
   _weaponIKController: {fileID: 0}
   _normalGripPoint: {fileID: 8800000000000000003}
-  _magazineGrapPoint: {fileID: 0}
-  _reloadHandTarget: {fileID: 0}
-  _magazine: {fileID: 0}
-  _magazinePullOutPoint: {fileID: 0}
+  _magazineGrapPoint: {fileID: 8800000000000000007}
+  _reloadHandTarget: {fileID: 8800000000000000011}
+  _magazine: {fileID: 7138702407701114215}
+  _magazinePullOutPoint: {fileID: 8800000000000000009}
 --- !u!114 &9183409715608773836
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -780,7 +815,7 @@ GameObject:
   - component: {fileID: 84504565834609342}
   - component: {fileID: 7197851881572364087}
   - component: {fileID: 2460130542151425316}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Grip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -866,7 +901,7 @@ GameObject:
   - component: {fileID: 2544752888040870386}
   - component: {fileID: 7732531259506940428}
   - component: {fileID: 5516729121163857270}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Sight_Back_Part
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -952,7 +987,7 @@ GameObject:
   - component: {fileID: 3236239591176841431}
   - component: {fileID: 5797668949473386200}
   - component: {fileID: 1925021475478262011}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Trigger
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1038,7 +1073,7 @@ GameObject:
   - component: {fileID: 5318715434961015244}
   - component: {fileID: 613814057637332121}
   - component: {fileID: 1158027802198892319}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Receiver_Down
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1124,7 +1159,7 @@ GameObject:
   - component: {fileID: 1428785217817354028}
   - component: {fileID: 1239138030647811846}
   - component: {fileID: 4874863735893815511}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Sight_Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1211,7 +1246,7 @@ GameObject:
   - component: {fileID: 8355752523666716134}
   - component: {fileID: 4215212179581231879}
   - component: {fileID: 2304968349610771759}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Bolt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1299,7 +1334,7 @@ GameObject:
   - component: {fileID: 1170993787575526622}
   - component: {fileID: 3479052332717372054}
   - component: {fileID: 4371513122238255481}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Barrel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1385,7 +1420,7 @@ GameObject:
   - component: {fileID: 23637921793792893}
   - component: {fileID: 5563451239498616884}
   - component: {fileID: 306396036135182612}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Bolt_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1469,7 +1504,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3104430438334198886}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1502,7 +1537,7 @@ GameObject:
   - component: {fileID: 1340200963666291284}
   - component: {fileID: 6796245278047194805}
   - component: {fileID: 1778968889454309441}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Stock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1589,7 +1624,7 @@ GameObject:
   - component: {fileID: 8267059767133989138}
   - component: {fileID: 4792255652981051122}
   - component: {fileID: 8225755846116195232}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: AR_N_Receiver_Up
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1673,7 +1708,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8800000000000000001}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: RightGripPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1704,7 +1739,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8800000000000000003}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: LeftGripPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1735,7 +1770,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8800000000000000005}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: WeaponAimPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1766,7 +1801,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8800000000000000007}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: MagazineGripPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1781,13 +1816,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8800000000000000006}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.15375}
+  m_LocalRotation: {x: 0.60473347, y: 0.29251724, z: 0.25424883, w: 0.69576484}
+  m_LocalPosition: {x: -0.064, y: -0.05, z: 0.051}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2825753501481462311}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 43.849, y: 82.233, z: 78.862}
 --- !u!1 &8800000000000000008
 GameObject:
   m_ObjectHideFlags: 0
@@ -1797,7 +1832,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8800000000000000009}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: MagazinePullOutPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1813,7 +1848,7 @@ Transform:
   m_GameObject: {fileID: 8800000000000000008}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.2, z: 0.15375}
+  m_LocalPosition: {x: 0, y: -0.505, z: 0.15375}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1828,7 +1863,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8800000000000000011}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: ReloadHandTarget
   m_TagString: Untagged
   m_Icon: {fileID: 0}

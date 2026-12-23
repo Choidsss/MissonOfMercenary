@@ -114,7 +114,9 @@ namespace MIssionOfMercenary
 
             DroppedWeapons pickedWeapon = _targetWeapon;
 
-            bool succeed = _weaponManager.TryReplacedWeapon(_targetWeapon.Slot, pickedWeapon.EnEquipedWeaponPrefab, pickedWeapon.transform.position, pickedWeapon.transform.rotation);
+            // *** 씬에만 기록된 권총 장착 위치도 새 무기에 전달한다.
+            Transform recordedPose = pickedWeapon.transform.Find("TransformRemind");
+            bool succeed = _weaponManager.TryReplacedWeapon(_targetWeapon.Slot, pickedWeapon.EnEquipedWeaponPrefab, pickedWeapon.transform.position, pickedWeapon.transform.rotation, recordedPose);
 
             //_weaponManager.ReplacedWeapon( pickedWeapon.Slot, pickedWeapon.EnEquipedWeaponPrefab,pickedWeapon.transform.position,pickedWeapon.transform.rotation); // 주운 무기가 있던 자리에 기존 무기를 내려놓습니다. By_Codex
 

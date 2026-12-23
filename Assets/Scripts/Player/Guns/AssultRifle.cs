@@ -41,6 +41,9 @@ namespace MIssionOfMercenary
 
         public int CurrentAmmo { get { return _currentAmmo; } }
 
+        // *** 픽업 시 씬 인스턴스가 아닌 원본 프리팹을 찾는 데 사용한다.
+        public FirearmDefinition Definition => _firearmDefinition;
+
         [SerializeField] ReloadHandMotion _reloadHandMotion;
 
         [Header("Firearm Definition")]
