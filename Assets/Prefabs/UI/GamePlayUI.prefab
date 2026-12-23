@@ -5288,6 +5288,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _weaponImage: {fileID: 7641617936414555203}
+  _weaponName: {fileID: 907160207785251935}
   _ammo: {fileID: 1003343288394661106}
   _weaponType: {fileID: 7863176660408139524}
 --- !u!1 &6096344357920133428

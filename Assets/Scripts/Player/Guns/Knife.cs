@@ -36,6 +36,9 @@ namespace MIssionOfMercenary
 
         public WeaponType WeaponType { get { return _firearmDef.GunWeaponType; } }
 
+        // *** Expose weapon data for the HUD.
+        public FirearmDefinition Definition => _firearmDef;
+
         private void OnDisable()
         {
             ResetAttack();

@@ -56,7 +56,8 @@ namespace MIssionOfMercenary
 
         public void StartGame()
         {
-            SceneManager.LoadScene("MissionOfMercenary");
+            // *** 실제 씬 파일 이름으로 메인 게임을 불러온다.
+            SceneManager.LoadScene("MissionOfMercnary");
         }
 
         public void StartAimMode()
