@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _weaponPrefab: {fileID: 3205656361919459485, guid: 9a6080cd2e05bd045be9af4ce6467c2e, type: 3}
   _weaponIcon: {fileID: 21300000, guid: 3718b05438474ea41b44f2b9c3cf9eb1, type: 3}
+  _fireSound: {fileID: 8300000, guid: 7a1788b10a259394b9019d21bef463ae, type: 3}
   _weaponType: 0
   _aimType: 0
   _gunName: AR_N

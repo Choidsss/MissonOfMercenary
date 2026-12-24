@@ -10,12 +10,16 @@ namespace MIssionOfMercenary
         [SerializeField] TextMeshProUGUI _countdownText;
         [SerializeField, Min(0.01f)] float _stepDuration = 1f;
         // *** 한 회차의 제한 시간과 종료 후 다시 표시할 시작 표적이다.
-        [SerializeField, Min(0.01f)] float _roundDuration = 20f;
+        [SerializeField, Min(0.01f)] float _roundDuration = 30f;
         [SerializeField] AimModeStartTarget _startTarget;
+
+        // *** 회차가 끝나면 결과 UI가 집계된 값을 읽을 수 있다.
+        public event System.Action RoundEnded;
 
         TextMeshProUGUI _roundTimerText;
 
         bool _hasStarted;
+        bool _resultsOpen;
 
         void Awake()
         {
@@ -33,7 +37,7 @@ namespace MIssionOfMercenary
         // *** 시작 표적은 이 함수의 성공 여부로 중복 타격을 막는다.
         public bool StartCountdown()
         {
-            if (_hasStarted || !isActiveAndEnabled || _spawnManager == null || !_spawnManager.isActiveAndEnabled || _startTarget == null)
+            if (_hasStarted || _resultsOpen || !isActiveAndEnabled || _spawnManager == null || !_spawnManager.isActiveAndEnabled || _startTarget == null)
             {
                 return false;
             }
@@ -41,6 +45,12 @@ namespace MIssionOfMercenary
             _hasStarted = true;
             StartCoroutine(CountdownRoutine());
             return true;
+        }
+
+        // *** 결과창이 열려 있는 동안 새 회차를 시작하지 않는다.
+        public void SetResultsOpen(bool isOpen)
+        {
+            _resultsOpen = isOpen;
         }
 
         IEnumerator CountdownRoutine()
@@ -53,7 +63,7 @@ namespace MIssionOfMercenary
             }
 
             _countdownText.text = "GO!";
-            // *** GO와 동시에 적을 생성하고 20초를 세기 시작한다.
+            // *** GO와 동시에 회차를 시작하고 제한 시간을 센다.
             _spawnManager.SpawnInitialEnemies();
             _roundTimerText.gameObject.SetActive(true);
             float remainingTime = _roundDuration;
@@ -76,6 +86,7 @@ namespace MIssionOfMercenary
             _spawnManager.ClearSpawnedEnemies();
             _hasStarted = false;
             _startTarget.gameObject.SetActive(true);
+            RoundEnded?.Invoke();
         }
 
         // *** 별도 설정 없이도 제한 시간이 보이도록 상단 타이머를 생성한다.

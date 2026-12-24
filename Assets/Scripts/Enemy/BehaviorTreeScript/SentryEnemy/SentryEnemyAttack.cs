@@ -161,6 +161,12 @@ namespace MIssionOfMercenary
             if (_muzzleFlash != null) { _muzzleFlash.SetActive(isActive); } 
         }
 
+        // *** 에임 모드처럼 공격 기능을 끄는 경우 총구 화염도 함께 끈다.
+        public void HideMuzzleFlash()
+        {
+            SetMuzzleFlash(false);
+        }
+
         IEnumerator ReloadRoutine()
         {
             //Debug.Log("Called ReloadRoutine Func"); 

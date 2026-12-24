@@ -13378,6 +13378,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 946757081343618498}
     - target: {fileID: 2229139433681805245, guid: b457496d9a25c3849a4673c6042fbac1, type: 3}
+      propertyPath: _soundPlayManager
+      value: 
+      objectReference: {fileID: 946757081343618521}
+    - target: {fileID: 2229139433681805245, guid: b457496d9a25c3849a4673c6042fbac1, type: 3}
       propertyPath: _bulletMarkPooling
       value: 
       objectReference: {fileID: 946757081343618518}
@@ -23820,6 +23824,10 @@ PrefabInstance:
       propertyPath: _shellEjector
       value: 
       objectReference: {fileID: 1634569297}
+    - target: {fileID: 5176508456158195461, guid: dfc4d87131163204eb41e8626f81e196, type: 3}
+      propertyPath: _soundPlayManager
+      value: 
+      objectReference: {fileID: 946757081343618521}
     - target: {fileID: 5176508456158195461, guid: dfc4d87131163204eb41e8626f81e196, type: 3}
       propertyPath: _bulletMarkPooling
       value: 
@@ -37414,6 +37422,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8289288332773181595, guid: 0fba1bca4a50c20469807a90556f21dd, type: 3}
+      propertyPath: _soundPlayManager
+      value: 
+      objectReference: {fileID: 946757081343618521}
+    - target: {fileID: -8289288332773181595, guid: 0fba1bca4a50c20469807a90556f21dd, type: 3}
       propertyPath: _bulletMarkPooling
       value: 
       objectReference: {fileID: 946757081343618518}
@@ -45500,6 +45512,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: AR_N
       objectReference: {fileID: 0}
+    - target: {fileID: 4755459721336898592, guid: 9a6080cd2e05bd045be9af4ce6467c2e, type: 3}
+      propertyPath: _soundPlayManager
+      value: 
+      objectReference: {fileID: 946757081343618521}
     - target: {fileID: 4755459721336898592, guid: 9a6080cd2e05bd045be9af4ce6467c2e, type: 3}
       propertyPath: _bulletMarkPooling
       value: 
@@ -74485,6 +74501,10 @@ PrefabInstance:
       propertyPath: _weaponPivot
       value: 
       objectReference: {fileID: 2065204935}
+    - target: {fileID: 6655030955435087469, guid: c288c4ea6ee2d4c49bc45812e5b05a2e, type: 3}
+      propertyPath: _soundPlayManager
+      value: 
+      objectReference: {fileID: 946757081343618521}
     - target: {fileID: 6655030955435087469, guid: c288c4ea6ee2d4c49bc45812e5b05a2e, type: 3}
       propertyPath: _bulletMarkPooling
       value: 
@@ -107839,10 +107859,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6960878599659942786, guid: 6272897784f2eab4490ad8d3eef945f9, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.04
-      objectReference: {fileID: 0}
     - target: {fileID: 8316585890996079863, guid: 6272897784f2eab4490ad8d3eef945f9, type: 3}
       propertyPath: _weaponUI
       value: 
@@ -107921,6 +107937,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c76fdef2c01f4044cae16bfdc2b81755, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &946757081343618521 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8914245305197213412, guid: 6272897784f2eab4490ad8d3eef945f9, type: 3}
+  m_PrefabInstance: {fileID: 946757081343618496}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1634569297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7259b501a2c84e838a76ca5f3119c582, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &7624140319535032095

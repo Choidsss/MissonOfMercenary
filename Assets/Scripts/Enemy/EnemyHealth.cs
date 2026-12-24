@@ -19,6 +19,12 @@ namespace MIssionOfMercenary
 
         public bool IsDeath { get { return _isDeath; } private set { _isDeath = value; } }
 
+        // *** Set health when spawning a target.
+        public void SetStartingHealth(int health)
+        {
+            _enemyHealth = Mathf.Max(1, health);
+        }
+
         private void Awake()
         {
             _enemyHit = GetComponent<EnemyHit>();

@@ -30,6 +30,7 @@ namespace MIssionOfMercenary
         bool _isMoving;
         CanvasGroup _visibilityGroup;
         float _originalAlpha;
+        bool _isSettingsOpen;
 
         void Awake()
         {
@@ -71,7 +72,7 @@ namespace MIssionOfMercenary
             // *** 추가: 무기 교체 등으로 조준이 해제된 경우도 함께 반영한다.
             bool isAiming = _playerAimController != null &&
                 _playerAimController.isActiveAndEnabled && _playerAimController.IsAiming;
-            _visibilityGroup.alpha = isAiming ? 0f : _originalAlpha;
+            _visibilityGroup.alpha = isAiming || _isSettingsOpen ? 0f : _originalAlpha;
 
             // 추가: 기존 이동 상태를 연결한 경우 걷기/정지를 자동 반영.
             if (_playerMove != null)
@@ -85,6 +86,18 @@ namespace MIssionOfMercenary
                 _movementSpread, targetSpread, _moveSpreadSpeed * Time.deltaTime);
             _spread = Mathf.MoveTowards(_spread, 0f, _returnSpeed * Time.deltaTime);
             ApplySpread();
+        }
+
+        // *** 설정창이 열리면 조준 상태와 관계없이 크로스헤어를 숨긴다.
+        public void SetSettingsOpen(bool isOpen)
+        {
+            _isSettingsOpen = isOpen;
+            if (_visibilityGroup != null)
+            {
+                bool isAiming = _playerAimController != null &&
+                    _playerAimController.isActiveAndEnabled && _playerAimController.IsAiming;
+                _visibilityGroup.alpha = isAiming || _isSettingsOpen ? 0f : _originalAlpha;
+            }
         }
 
         private void OnDisable()

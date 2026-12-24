@@ -46,6 +46,9 @@ namespace MIssionOfMercenary
 
         [SerializeField] ReloadHandMotion _reloadHandMotion;
 
+        [Header("Sound Manager")]
+        [SerializeField] SoundPlayManager _soundPlayManager;
+
         [Header("Firearm Definition")]
         [SerializeField] FirearmDefinition _firearmDefinition;
 
@@ -175,6 +178,7 @@ namespace MIssionOfMercenary
                 sound.NotifyShot();
             }
 
+            _soundPlayManager?.PlayFireSound();
             ExecuteShot();
 
             _currentAmmo--;
@@ -224,6 +228,7 @@ namespace MIssionOfMercenary
             //Debug.Log("Reloading");
             TriggeredReleased();//재장전중엔 무기공격 캔슬
 
+            _soundPlayManager?.PlayARReloadSound();
             _reloadRoutine = StartCoroutine(ReloadDelayRoutine());
         }
 
@@ -267,6 +272,8 @@ namespace MIssionOfMercenary
             _bulletTrailPooling = weaponContext.BulletTrailPooling;
             _bulletMarkPooling = weaponContext.BulletMarkPooling;
             _playerAimController = weaponContext.PlayerAimController;
+            // *** 새로 장착한 무기도 현재 Player의 사운드 매니저를 사용한다.
+            _soundPlayManager = weaponContext.GetComponent<SoundPlayManager>();
 
             return true;
         }

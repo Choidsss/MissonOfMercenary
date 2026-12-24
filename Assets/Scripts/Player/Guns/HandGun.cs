@@ -9,6 +9,9 @@ namespace MIssionOfMercenary
     {
         readonly HitscanResolver _hitscanResolver = new HitscanResolver();
 
+        [Header("SoundPlayManager")]
+        [SerializeField] SoundPlayManager _soundPlayManager;
+
         [Header("Definitions")]
         [SerializeField] FirearmDefinition _fireDef;
         [SerializeField] WeaponEffectDefinition _weaponDef;
@@ -139,6 +142,8 @@ namespace MIssionOfMercenary
                 sound.NotifyShot();
             }
 
+            _soundPlayManager?.PlayFireSound();
+
             ExecuteShot();
             _hgCurrentAmmo--;
             IsShot = true;
@@ -171,6 +176,7 @@ namespace MIssionOfMercenary
             if (_hgCurrentAmmo >= _fireDef.MagazineCapacity || _isReloading) { return; }
             _isReloading = true;
 
+            _soundPlayManager?.PlayHGReloadSound();
             _reloadRoutine = StartCoroutine(ReloadDelayRoutine());
         }
         IEnumerator ReloadDelayRoutine()
@@ -211,6 +217,8 @@ namespace MIssionOfMercenary
             _bulletTrailPooling = weaponContext.BulletTrailPooling;
             _bulletMarkPooling = weaponContext.BulletMarkPooling;
             _playerAimController = weaponContext.PlayerAimController;
+            // *** 새로 장착한 무기도 현재 Player의 사운드 매니저를 사용한다.
+            _soundPlayManager = weaponContext.GetComponent<SoundPlayManager>();
 
             return true;
         }

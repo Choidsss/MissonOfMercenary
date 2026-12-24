@@ -46,6 +46,19 @@ namespace MIssionOfMercenary
             staging.SetActive(false);
             GameObject enemy = Instantiate(enemyPrefab, position, rotation, staging.transform);
 
+            // *** 에임 모드 표적은 한 발에 처치되도록 체력을 1로 설정한다.
+            EnemyHealth enemyHealth = enemy.GetComponent<EnemyHealth>();
+            if (enemyHealth != null)
+            {
+                enemyHealth.SetStartingHealth(1);
+            }
+
+            // *** 공격 스크립트의 Start가 실행되지 않으므로 생성 직후 화염을 끈다.
+            foreach (SentryEnemyAttack attack in enemy.GetComponentsInChildren<SentryEnemyAttack>(true))
+            {
+                attack.HideMuzzleFlash();
+            }
+
             DisableBehaviour<EnemyBT>(enemy);
             DisableBehaviour<EnemyChase>(enemy);
             DisableBehaviour<EnemyFindArea>(enemy);
@@ -91,6 +104,18 @@ namespace MIssionOfMercenary
             }
 
             _spawnedEnemies.Clear();
+        }
+
+        // *** 처치된 표적은 다음 위치 검사에서 제외하고 정리한다.
+        public void RemoveSpawnedEnemy(GameObject enemy)
+        {
+            if (enemy == null)
+            {
+                return;
+            }
+
+            _spawnedEnemies.Remove(enemy.transform);
+            Destroy(enemy);
         }
 
         void DisableBehaviour<T>(GameObject enemy) where T : Behaviour

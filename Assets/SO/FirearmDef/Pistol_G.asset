@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _weaponPrefab: {fileID: 6971496768782505918, guid: dfc4d87131163204eb41e8626f81e196, type: 3}
   _weaponIcon: {fileID: 21300000, guid: e00ade3501e9d214f9a79d7687768a85, type: 3}
+  _fireSound: {fileID: 8300000, guid: 99348524f0ef5b3469b6d1976f17370c, type: 3}
   _weaponType: 3
   _aimType: 0
   _gunName: Pistol_G

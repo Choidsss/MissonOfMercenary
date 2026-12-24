@@ -9,6 +9,10 @@ namespace MIssionOfMercenary
         [SerializeField] GameObject _weaponPrefab;
         [SerializeField] Sprite _weaponIcon;
 
+        // *** 총기별 발사 소리를 인스펙터에서 설정한다.
+        [Header("Weapon Sound")]
+        [SerializeField] AudioClip _fireSound;
+
         [Header("Gun Type Definition")]
         [SerializeField] WeaponType _weaponType;
         [SerializeField] AimType _aimType;
@@ -34,6 +38,7 @@ namespace MIssionOfMercenary
 
         public GameObject WeaponPrefab => _weaponPrefab;
         public Sprite WeaponIcon => _weaponIcon;
+        public AudioClip FireSound => _fireSound;
         public WeaponType GunWeaponType => _weaponType;
         public AimType GunAimType => _aimType;
         public string GunName => _gunName;
