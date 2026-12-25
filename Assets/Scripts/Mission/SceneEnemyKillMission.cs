@@ -101,7 +101,7 @@ namespace MIssionOfMercenary
                 _mission.RegistKill();
             }
 
-            _missionUI.SetMission(_mission);
+            _missionUI.SetMission(_mission, data.id);
             // *** Also handle a mission already complete when its trigger starts.
             PlayCompletionDialogue();
         }

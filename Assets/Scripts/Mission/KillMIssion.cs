@@ -16,6 +16,10 @@ namespace MIssionOfMercenary
 
         public bool IsComplete { get { return _currentCount >= _targetCount; } }
 
+        public int CurrentCount { get { return _currentCount; } }
+
+        public int TargetCount { get { return _targetCount; } }
+
         public event Action Changed;
 
         public KillMIssion(string description, int targetCount)

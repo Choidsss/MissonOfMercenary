@@ -19,6 +19,50 @@ MonoBehaviour:
     m_Key: settings_title
     m_Metadata:
       m_Items: []
+  - m_Id: 323802556272640
+    m_Key: settings_sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 324544423792640
+    m_Key: settings_mousesensitivity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 327590587404288
+    m_Key: settings_cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 327699479924736
+    m_Key: settings_apply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 327898172493824
+    m_Key: startpanel_startbutton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 327995190939648
+    m_Key: startpanel_aimmode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 328039285657600
+    m_Key: startpanel_settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 328069719527424
+    m_Key: startpanel_endbutton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 328631785623552
+    m_Key: settings_korean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 328635707297792
+    m_Key: settings_engkish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 362969499701248
+    m_Key: settings_main_menu
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

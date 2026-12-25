@@ -86,7 +86,7 @@ namespace MIssionOfMercenary
             }
 
             _mission = new KillMIssion(data.description, _spawner.TotalCount);
-            _missionUI.SetMission(_mission);
+            _missionUI.SetMission(_mission, data.id);
         }
 
         void RegisterEnemy(EnemyHealth enemy)

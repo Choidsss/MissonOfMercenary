@@ -8,22 +8,22 @@ namespace MIssionOfMercenary
 {
     public class LanguageTest : MonoBehaviour
     {
-        [SerializeField] GameObject _settingsPanel;
+        //[SerializeField] GameObject _settingsPanel;
 
         Coroutine _changeLanguageRoutine;
-        LanguageTest _languageTest;
+        //LanguageTest _languageTest;
 
-        Slider _sensitivitySlider;
-        Slider _volumeSlider;
+        //Slider _sensitivitySlider;
+        //Slider _volumeSlider;
 
         const string LanguageKey = "Settings.Language";
         string _selectedLanguageCode;
         string _previousLanguageCode;
 
-        private void Awake()
-        {
-            _languageTest = GetComponent<LanguageTest>();
-        }
+        //private void Awake()
+        //{
+        //    _languageTest = GetComponent<LanguageTest>();
+        //}
 
         void Start()
         {
@@ -96,30 +96,30 @@ namespace MIssionOfMercenary
             ChangeLanguage(_previousLanguageCode);
         }
 
-        public void OpenSettings()
-        {
-            _languageTest?.BeginSettings();
+        //public void ApplySettings()
+        //{
+        //    _languageTest?.ApplyLanguage();
 
-            _sensitivitySlider.SetValueWithoutNotify(GameSettings.MouseSensitivity);
-            _volumeSlider.SetValueWithoutNotify(GameSettings.MasterVolume);
-            _settingsPanel.SetActive(true);
-        }
+        //    GameSettings.SetMouseSensitivity(_sensitivitySlider.value);
+        //    GameSettings.SetMasterVolume(_volumeSlider.value);
+        //    _settingsPanel.SetActive(false);
+        //}
+        //public void OpenSettings()
+        //{
+        //    _languageTest?.BeginSettings();
 
-        public void ApplySettings()
-        {
-            _languageTest?.ApplyLanguage();
+        //    _sensitivitySlider.SetValueWithoutNotify(GameSettings.MouseSensitivity);
+        //    _volumeSlider.SetValueWithoutNotify(GameSettings.MasterVolume);
+        //    _settingsPanel.SetActive(true);
+        //}
 
-            GameSettings.SetMouseSensitivity(_sensitivitySlider.value);
-            GameSettings.SetMasterVolume(_volumeSlider.value);
-            _settingsPanel.SetActive(false);
-        }
 
-        public void CancelSettings()
-        {
-            _languageTest?.Cancel();
+        //public void CancelSettings()
+        //{
+        //    _languageTest?.Cancel();
 
-            AudioListener.volume = GameSettings.MasterVolume;
-            _settingsPanel.SetActive(false);
-        }
+        //    AudioListener.volume = GameSettings.MasterVolume;
+        //    _settingsPanel.SetActive(false);
+        //}
     }
 }

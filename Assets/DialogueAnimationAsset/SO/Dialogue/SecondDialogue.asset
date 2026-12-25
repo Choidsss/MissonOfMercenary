@@ -18,23 +18,71 @@ MonoBehaviour:
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12640149049344
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - _speaker: Terrorist
     _message: "\uC820\uC7A5! \uC801\uC774\uB2E4!"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12640149049345
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - _speaker: Player
     _message: "\uC804\uBC29 \uB2E4\uC218 \uC801 \uBC1C\uACAC"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12640149049346
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - _speaker: Sgt.H
     _message: "\uC5BC\uB9C8 \uC548\uB418\uB124"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12640149049347
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - _speaker: Sgt.H
     _message: "\uC804\uBD80 \uCC98\uB9AC\uD558\uACE0 \uAC04\uB2E4"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12640149049348
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

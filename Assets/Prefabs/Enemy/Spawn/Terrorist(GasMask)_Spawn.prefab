@@ -38,8 +38,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4087952751102956826}
   m_Father: {fileID: 0}
@@ -91,13 +91,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89c1515554b12524dab6b14a3a143e0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _runBehaviorTree: 0
+  _patrolGrid: {fileID: 0}
+  _repathDistance: 1
+  _repathInterval: 0.5
   _aimYaw: 15
   _behaviorType: 2
   _wayPointManager: {fileID: 0}
+  _patrolPoints: []
   _turnSpeed: 5
   _nav: {fileID: -3477199059410224905}
   _routeID: Terrorist(GasMask)
   _patrolSpeed: 1
+  _chaseSpeed: 6
   _moveSoundPositionSpeed: 6
 --- !u!114 &-4518015287347167772
 MonoBehaviour:
@@ -252,10 +258,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 518e2f3e50679a644af3aa64b2c24535, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _obstacleMask:
+    serializedVersion: 2
+    m_Bits: 0
   _weaponRecoil: {fileID: 0}
   _damage: 10
   _attackRange: 10
-  _ammo: 10
   _maxAmmo: 30
   _bulletPool: {fileID: -8996320463860673438}
   _muzzle: {fileID: 470042384204248625}
@@ -265,6 +273,10 @@ MonoBehaviour:
   _delayAttack: 0.1
   _delayReload: 2
   _ammoSpeed: 20
+  _nearDistance: 0
+  _farDistance: 0
+  _nearSpreadRadius: 0
+  _farSpreadRadius: 0
 --- !u!1001 &5816218825373339924
 PrefabInstance:
   m_ObjectHideFlags: 0

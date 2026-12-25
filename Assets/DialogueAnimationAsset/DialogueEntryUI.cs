@@ -1,6 +1,7 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace MIssionOfMercenary
 {
@@ -16,11 +17,20 @@ namespace MIssionOfMercenary
         CanvasGroup _canvasGroup;
         RectTransform _rectTransform;
         Coroutine _animationRoutine;
+        LocalizedString _localizedMassage;
 
         void Awake()
         {
             _canvasGroup = GetComponent<CanvasGroup>();
             _rectTransform = GetComponent<RectTransform>();
+        }
+
+        private void OnDestroy()
+        {
+            if (_localizedMassage != null)
+            {
+                _localizedMassage.StringChanged -= UpdateMessageText;
+            }
         }
 
         public void Initialize(DialogueLine line, float fadeDuration)
@@ -37,6 +47,13 @@ namespace MIssionOfMercenary
                 _speakerText.color = _speakerColors.GetColor(line.Speaker);
             }
             _messageText.text = line.Message;
+            _localizedMassage = line.LocalizedMessage;
+
+            if (_localizedMassage != null && !_localizedMassage.IsEmpty)
+            {
+                _localizedMassage.StringChanged += UpdateMessageText;
+            }
+
             _canvasGroup.alpha = 0f;
 
             if(_animationRoutine != null)
@@ -103,6 +120,11 @@ namespace MIssionOfMercenary
             _animationRoutine = null;
 
             Destroy(gameObject);
+        }
+
+        void UpdateMessageText(string message)
+        {
+            _messageText.text = message;
         }
     }
 }

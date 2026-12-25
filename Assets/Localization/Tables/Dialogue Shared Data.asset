@@ -1,0 +1,304 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Dialogue Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: Dialogue
+  m_TableCollectionNameGuidString: 46d58f1f13cfa244e863e2f6e71b8fd4
+  m_Entries:
+  - m_Id: 388163440640
+    m_Key: first_dialogue_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503888482304
+    m_Key: first_dialogue_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12636462256128
+    m_Key: dialogue_second_spawner_after_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12636500004864
+    m_Key: dialogue_second_spawner_after_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12636500004865
+    m_Key: dialogue_second_spawner_after_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12636500004866
+    m_Key: dialogue_second_spawner_after_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12636500004867
+    m_Key: dialogue_second_spawner_after_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637548580864
+    m_Key: end_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637548580865
+    m_Key: end_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637548580866
+    m_Key: end_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637548580867
+    m_Key: end_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637548580868
+    m_Key: end_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637548580869
+    m_Key: end_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637921873920
+    m_Key: entry_lab_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637921873921
+    m_Key: entry_lab_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389760
+    m_Key: fifth_dialogue_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389761
+    m_Key: fifth_dialogue_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389762
+    m_Key: fifth_dialogue_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389763
+    m_Key: fifth_dialogue_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389764
+    m_Key: fifth_dialogue_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389765
+    m_Key: fifth_dialogue_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389766
+    m_Key: fifth_dialogue_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389767
+    m_Key: fifth_dialogue_08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389768
+    m_Key: fifth_dialogue_09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389769
+    m_Key: fifth_dialogue_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389770
+    m_Key: fifth_dialogue_11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638655877120
+    m_Key: first_dialogue_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638655877121
+    m_Key: first_dialogue_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638655877122
+    m_Key: first_dialogue_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638655877123
+    m_Key: first_dialogue_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638655877124
+    m_Key: first_dialogue_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638655877125
+    m_Key: first_dialogue_08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975872
+    m_Key: fouth_dialogue_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975873
+    m_Key: fouth_dialogue_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975874
+    m_Key: fouth_dialogue_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975875
+    m_Key: fouth_dialogue_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975876
+    m_Key: fouth_dialogue_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975877
+    m_Key: fouth_dialogue_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975878
+    m_Key: fouth_dialogue_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975879
+    m_Key: fouth_dialogue_08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639389880320
+    m_Key: kill_robot_mission_clear_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639389880321
+    m_Key: kill_robot_mission_clear_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367680
+    m_Key: look_at_robots_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367681
+    m_Key: look_at_robots_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367682
+    m_Key: look_at_robots_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367683
+    m_Key: look_at_robots_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367684
+    m_Key: look_at_robots_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367685
+    m_Key: look_at_robots_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367686
+    m_Key: look_at_robots_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367687
+    m_Key: look_at_robots_08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367688
+    m_Key: look_at_robots_09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367689
+    m_Key: look_at_robots_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367690
+    m_Key: look_at_robots_11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367691
+    m_Key: look_at_robots_12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640149049344
+    m_Key: second_dialogue_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640149049345
+    m_Key: second_dialogue_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640149049346
+    m_Key: second_dialogue_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640149049347
+    m_Key: second_dialogue_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640149049348
+    m_Key: second_dialogue_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640513953792
+    m_Key: sixth_dialogue_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640513953793
+    m_Key: sixth_dialogue_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109504
+    m_Key: third_dialogue_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109505
+    m_Key: third_dialogue_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109506
+    m_Key: third_dialogue_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109507
+    m_Key: third_dialogue_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109508
+    m_Key: third_dialogue_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109509
+    m_Key: third_dialogue_06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109510
+    m_Key: third_dialogue_07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109511
+    m_Key: third_dialogue_08
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5911303838225924412
+  references:
+    version: 2
+    RefIds:
+    - rid: 5911303838225924412
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798189233143

@@ -1,11 +1,18 @@
 using TMPro;
 using UnityEngine;
 using DG.Tweening;
+using UnityEngine.Localization.Components;
+using UnityEngine.Localization;
 
 namespace MIssionOfMercenary
 {
     public class MissionUI : MonoBehaviour
     {
+        readonly LocalizedString _localizedProgress = new LocalizedString();
+
+        [Header("Mission Localization")]
+        [SerializeField] LocalizeStringEvent _missionTitle;
+
         [Header("MissionUI")]
         [SerializeField] GameObject _missionPanel;
         [SerializeField] TextMeshProUGUI _descriptionText;
@@ -37,9 +44,11 @@ namespace MIssionOfMercenary
             }
 
             _originalPosition = _panelRect.anchoredPosition;
+            // *** Keep the panel hidden until the first mission starts.
+            _missionPanel.SetActive(false);
         }
 
-        public void SetMission(IMission mission)
+        public void SetMission(IMission mission, string missionID)
         {
             ClearMission();
 
@@ -52,10 +61,12 @@ namespace MIssionOfMercenary
 
             _completionAnimationStarted = false;
             _mission.Changed += Refresh;
+            _missionTitle.StringReference.SetReference("Missions", missionID);
             _missionPanel.SetActive(true);
 
             PlayEnterAnimation();
             Refresh();
+            _localizedProgress.StringChanged += UpdateProgressText;
         }
 
         private void OnDestroy()
@@ -65,6 +76,8 @@ namespace MIssionOfMercenary
 
         public void ClearMission()
         {
+            _localizedProgress.StringChanged -= UpdateProgressText;
+
             if (_mission != null)
             {
                 _mission.Changed -= Refresh;
@@ -81,6 +94,10 @@ namespace MIssionOfMercenary
             {
                 _missionPanel.SetActive(false);
             }
+
+            //PlayEnterAnimation();
+            //Refresh();
+            //_localizedProgress.StringChanged += UpdateProgressText;
         }
 
         void Refresh()
@@ -90,8 +107,14 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            _descriptionText.text = _mission.Description;
-            _progressText.text = _mission.IsComplete ? "미션 완료" : _mission.ProgressText;
+            //_descriptionText.text = _mission.Description;
+            //_progressText.text = _mission.IsComplete ? "미션 완료" : _mission.ProgressText;
+
+            _localizedProgress.Arguments = new object[] { _mission.CurrentCount, _mission.TargetCount };
+
+            string progressKey = _mission.IsComplete ? "mission_complete" : "mission_progress";
+            _localizedProgress.SetReference("Missions", progressKey);
+            _localizedProgress.RefreshString();
 
             if (_mission.IsComplete && !_completionAnimationStarted)
             {
@@ -133,6 +156,11 @@ namespace MIssionOfMercenary
             _animationSequence.Join(_canvasGroup.DOFade(0f, _animationDuration));
 
             _animationSequence.OnComplete(() => _missionPanel.SetActive(false));
+        }
+
+        private void UpdateProgressText(string localizedText)
+        {
+            _progressText.text = localizedText;
         }
     }
 }

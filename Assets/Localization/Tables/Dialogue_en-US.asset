@@ -1,0 +1,299 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Dialogue_en-US
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en-US
+  m_SharedData: {fileID: 11400000, guid: 46d58f1f13cfa244e863e2f6e71b8fd4, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 388163440640
+    m_Localized: Is it just us on this mission?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 503888482304
+    m_Localized: That's right.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12636462256128
+    m_Localized: Clear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12636500004864
+    m_Localized: They were holed up inside.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12636500004865
+    m_Localized: Must've heard us.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12636500004866
+    m_Localized: Is that the last of them?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12636500004867
+    m_Localized: Let's hope so.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637548580864
+    m_Localized: That should do it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637548580865
+    m_Localized: What was that, sir?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637548580866
+    m_Localized: Nothing good.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637548580867
+    m_Localized: A terror cell. Combat bots.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637548580868
+    m_Localized: This is bigger than us.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637548580869
+    m_Localized: Back to base. We report in.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637921873920
+    m_Localized: Quieter than I expected.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12637921873921
+    m_Localized: Stay sharp.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389760
+    m_Localized: Hold up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389761
+    m_Localized: The hell is that?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389762
+    m_Localized: Is that a combat android?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389763
+    m_Localized: Unbelievable.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389764
+    m_Localized: Orders, sir?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389765
+    m_Localized: They'll catch us on our way out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389766
+    m_Localized: We take them all out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389767
+    m_Localized: How, sir?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389768
+    m_Localized: Aim for the power pack on its back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389769
+    m_Localized: Or aim high. Go for the head.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638278389770
+    m_Localized: A full mag should do it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638655877120
+    m_Localized: Someone spotted signs of activity at an abandoned base.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638655877121
+    m_Localized: We find out who's there and what they're building.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638655877122
+    m_Localized: That's all.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638655877123
+    m_Localized: Great way to get killed, sir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638655877124
+    m_Localized: Save the sarcasm or head back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12638655877125
+    m_Localized: Sorry, sir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975872
+    m_Localized: What a mess.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975873
+    m_Localized: These marks look old, sir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975874
+    m_Localized: A battle this big...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975875
+    m_Localized: Someone would've heard it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975876
+    m_Localized: And a terror cell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975877
+    m_Localized: beat the army here?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975878
+    m_Localized: This doesn't add up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639024975879
+    m_Localized: Inside. Let's find out what happened.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639389880320
+    m_Localized: All clear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639389880321
+    m_Localized: Move out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367680
+    m_Localized: Holy shit...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367681
+    m_Localized: What is all this?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367682
+    m_Localized: Those bots we fought...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367683
+    m_Localized: There are that many more?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367684
+    m_Localized: We're in way over our heads.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367685
+    m_Localized: We're in way over our heads.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367686
+    m_Localized: What do we do, sir?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367687
+    m_Localized: What do we do, sir?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367688
+    m_Localized: '[Siren blares]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367689
+    m_Localized: What now?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367690
+    m_Localized: Run! Run!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12639767367691
+    m_Localized: Get outside! Now!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640149049344
+    m_Localized: Who are those guys?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640149049345
+    m_Localized: Damn it! Hostiles!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640149049346
+    m_Localized: Multiple hostiles ahead.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640149049347
+    m_Localized: Just a handful.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640149049348
+    m_Localized: We clear them out, then move.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640513953792
+    m_Localized: Hostiles!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640513953793
+    m_Localized: They're from inside!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109504
+    m_Localized: Clear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109505
+    m_Localized: Who are these guys, sir?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109506
+    m_Localized: Looks like a terror cell.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109507
+    m_Localized: They weren't speaking our language.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109508
+    m_Localized: A foreign group, sir?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109509
+    m_Localized: Maybe. This just got bigger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109510
+    m_Localized: There's more inside.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12640841109511
+    m_Localized: Move out.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

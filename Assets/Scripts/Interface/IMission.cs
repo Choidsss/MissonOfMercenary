@@ -7,6 +7,10 @@ namespace MIssionOfMercenary
     {
         string Description { get; }
         string ProgressText { get; }
+
+        int CurrentCount { get; }
+        int TargetCount { get; }
+
         bool IsComplete { get; }
 
         event Action Changed;

@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Localization;
+
 
 namespace MIssionOfMercenary
 {
@@ -14,6 +16,9 @@ namespace MIssionOfMercenary
         [SerializeField, Min(0.1f)] float _displayDuration = 3f;
         [SerializeField, Min(0f)] float _delayAfter;
 
+        [SerializeField] LocalizedString _localizedMessage = new LocalizedString();
+
+        public LocalizedString LocalizedMessage { get { return _localizedMessage; } }
         public string Speaker { get { return _speaker; } }
         public string Message { get { return _message; } }
         public AudioClip VoiceClip { get { return _voiceClip; } }

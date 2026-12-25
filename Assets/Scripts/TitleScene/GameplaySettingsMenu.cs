@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MissionOfMercenary;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -19,6 +20,28 @@ namespace MIssionOfMercenary
         CursorLockMode _previousCursorLock;
         bool _previousCursorVisible;
         bool _isOpen;
+        Rigidbody _playerBody;
+
+        [System.Serializable]
+        private class SavedPlayerPose
+        {
+            [SerializeField] private Vector3 _position;
+            [SerializeField] private float _yaw;
+
+            public SavedPlayerPose(Rigidbody body)
+            {
+                _position = body.position;
+                _yaw = body.rotation.eulerAngles.y;
+            }
+
+            public void Restore(Rigidbody body)
+            {
+                body.position = _position;
+                body.rotation = Quaternion.Euler(0f, _yaw, 0f);
+            }
+        }
+
+        private string PositionKey => "Progress.PlayerPose." + gameObject.scene.name;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void RegisterSceneHandler()
@@ -57,11 +80,30 @@ namespace MIssionOfMercenary
             }
 
             _panel = Instantiate(prefab, transform, false);
-            _panel.Initialize(this);
+            // *** 패널을 닫은 뒤에도 언어 복원 코루틴이 끝나도록 캔버스에 둔다.
+            _panel.Initialize(this, gameObject.AddComponent<LanguageTest>());
             _panel.gameObject.SetActive(false);
             _resultUI = FindFirstObjectByType<AimModeResultUI>();
             _weaponManager = FindFirstObjectByType<WeaponManager>();
             _crossHairUI = FindFirstObjectByType<CrossHairUI>();
+
+            // *** Restore this mode's player before its first physics update.
+            PlayerMove player = FindFirstObjectByType<PlayerMove>();
+            if (player != null && player.TryGetComponent(out _playerBody) && PlayerPrefs.HasKey(PositionKey))
+            {
+                SavedPlayerPose pose = JsonUtility.FromJson<SavedPlayerPose>(PlayerPrefs.GetString(PositionKey));
+                pose?.Restore(_playerBody);
+            }
+        }
+
+        public void SavePlayerPosition()
+        {
+            if (_playerBody != null)
+            {
+                // *** Keep separate return positions for story and aim mode.
+                PlayerPrefs.SetString(PositionKey, JsonUtility.ToJson(new SavedPlayerPose(_playerBody)));
+                PlayerPrefs.Save();
+            }
         }
 
         private void Update()
