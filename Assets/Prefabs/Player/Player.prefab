@@ -918,6 +918,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _weaponManager: {fileID: 8316585890996079863}
   _audioSource: {fileID: 746579674033402983}
+  _backgroundClip: {fileID: 8300000, guid: a22523206ef64ae4689de0ebfd1bfe7a, type: 3}
+  _backgroundVolume: 0.2
+  _footStepClip: {fileID: 8300000, guid: 620cc173734a77040a02edea8046c28d, type: 3}
+  _footStepVolume: 0.5
+  _hitClip: {fileID: 8300000, guid: db870e7b42bf34c41aaae832fe813001, type: 3}
+  _minHitVolume: 0.35
+  _maxHitVolume: 1
   _arReloadSounds:
   - _clip: {fileID: 8300000, guid: 08edb2bef8ffb1f4a8de1858af2f36fb, type: 3}
     _delay: 0.3

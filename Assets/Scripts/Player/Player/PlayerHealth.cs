@@ -48,6 +48,11 @@ namespace MIssionOfMercenary
             _currentHealth = Mathf.Clamp(_currentHealth - damaged, 0, _maxHealth);//여기서 바로 체력까고, Clamp까지
             HealthChanged?.Invoke(_currentHealth, _maxHealth);
 
+            if (TryGetComponent(out SoundPlayManager soundPlayManager))
+            {
+                soundPlayManager.PlayHitSound(_currentHealth, _maxHealth);
+            }
+
             _nextRecoveryTime = Time.time + _delay;//현재맞은시간 + Delay 해서 총 몇초뒤에 다시 회복시킬것인지 결정
         }
 

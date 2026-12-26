@@ -19,6 +19,24 @@ namespace MIssionOfMercenary
 
         [SerializeField] WeaponManager _weaponManager;
         [SerializeField] AudioSource _audioSource;
+        [Header("Background Sound")]
+        [SerializeField] AudioClip _backgroundClip;
+        [SerializeField, Range(0f, 1f)] float _backgroundVolume = 0.2f;
+        AudioSource _backgroundSource;
+        [Header("Footstep")]
+        [SerializeField] AudioClip _footStepClip;
+        [SerializeField, Range(0f, 1f)] float _footStepVolume = 0.5f;
+        [Header("Player Hit Sound")]
+        [SerializeField] AudioClip _hitClip;
+        [SerializeField, Range(0f, 1f)] float _minHitVolume = 0.35f;
+        [SerializeField, Range(0f, 1f)] float _maxHitVolume = 1f;
+        MissionOfMercenary.PlayerMove _playerMove;
+        Rigidbody _body;
+        Vector3 _previousPosition;
+        float _stepDistance;
+        bool _grounded;
+        const float WALK_STEP_DISTANCE = 2.2f;
+        const float RUN_STEP_DISTANCE = 3f;
         [Header("Reload Sounds")]
         [SerializeField] ReloadSoundStep[] _arReloadSounds;
         [SerializeField] ReloadSoundStep[] _handgunReloadSounds;
@@ -27,6 +45,8 @@ namespace MIssionOfMercenary
 
         private void Awake()
         {
+            _body = GetComponent<Rigidbody>();
+            _playerMove = GetComponent<MissionOfMercenary.PlayerMove>();
             if (_weaponManager == null)
             {
                 _weaponManager = GetComponent<WeaponManager>();
@@ -40,6 +60,124 @@ namespace MIssionOfMercenary
                 _audioSource.spatialBlend = 0f;
             }
         }
+
+        private void OnEnable()
+        {
+            _previousPosition = transform.position;
+            _stepDistance = 0f;
+            _grounded = false;
+            PlayBackgroundSound();
+        }
+
+        // 지면 위에서 실제로 걸은 거리마다 한 번 재생한다. By_Codex
+        private void FixedUpdate()
+        {
+            if (_body == null || _playerMove == null || _footStepClip == null)
+            {
+                return;
+            }
+
+            Vector3 offset = _body.position - _previousPosition;
+            _previousPosition = _body.position;
+            offset.y = 0f;
+            float stride = _playerMove.DoRun ? RUN_STEP_DISTANCE : WALK_STEP_DISTANCE;
+            bool walking = _grounded && _playerMove.isActiveAndEnabled && _playerMove.walkSpeed > 0f;
+            _grounded = false;
+            if (!walking || offset.sqrMagnitude >= stride * stride)
+            {
+                _stepDistance = 0f;
+                return;
+            }
+
+            _stepDistance += offset.magnitude;
+            if (_stepDistance >= stride)
+            {
+                _stepDistance -= stride;
+                PlayFootStep();
+            }
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            CheckGroundContact(collision);
+        }
+
+        private void OnCollisionStay(Collision collision)
+        {
+            CheckGroundContact(collision);
+        }
+
+        private void CheckGroundContact(Collision collision)
+        {
+            for (int i = 0; i < collision.contactCount && !_grounded; i++)
+            {
+                _grounded = collision.GetContact(i).normal.y > 0.5f;
+            }
+        }
+
+        // 피해 적용 후 남은 체력으로 이번 피격음의 크기를 정한다. By_Codex
+        public void PlayHitSound(int currentHealth, int maxHealth)
+        {
+            if (!isActiveAndEnabled || _hitClip == null || maxHealth <= 0)
+            {
+                return;
+            }
+
+            float lostHealthRatio = 1f - (float)currentHealth / maxHealth;
+            float volume = Mathf.Lerp(Mathf.Min(_minHitVolume, _maxHitVolume), _maxHitVolume, lostHealthRatio);
+            _audioSource.PlayOneShot(_hitClip, volume);
+        }
+
+        public void PlayFootStep()
+        {
+            if (isActiveAndEnabled && _footStepClip != null)
+            {
+                _audioSource.PlayOneShot(_footStepClip, _footStepVolume);
+            }
+        }
+
+        // 플레이어의 효과음 소스로 재생해 거리 감쇠를 피한다. By_Codex
+        // public void PlayNearMiss(AudioClip clip, float volume)
+        // {
+        // if (isActiveAndEnabled && clip != null)
+        // {
+        // _audioSource.PlayOneShot(clip, volume);
+        // }
+        // }
+
+        // 무기 효과음과 독립적으로 배경음을 반복 재생한다. By_Codex
+        public void PlayBackgroundSound()
+        {
+            if (_backgroundClip == null || !isActiveAndEnabled)
+            {
+                return;
+            }
+
+            if (_backgroundSource == null)
+            {
+                _backgroundSource = gameObject.AddComponent<AudioSource>();
+                _backgroundSource.playOnAwake = false;
+                _backgroundSource.loop = true;
+                _backgroundSource.spatialBlend = 0f;
+            }
+
+            _backgroundSource.volume = _backgroundVolume;
+            if (_backgroundSource.clip != _backgroundClip || !_backgroundSource.isPlaying)
+            {
+                _backgroundSource.clip = _backgroundClip;
+                _backgroundSource.Play();
+            }
+        }
+
+#if UNITY_EDITOR
+        private void Update()
+        {
+            if (_backgroundSource != null && _backgroundSource.volume != _backgroundVolume)
+            {
+                _backgroundSource.volume = _backgroundVolume;
+            }
+        }
+#endif
 
         // *** 공격이 실제로 성공한 시점에 호출한다.
         public void PlayFireSound()
@@ -82,6 +220,10 @@ namespace MIssionOfMercenary
         private void OnDisable()
         {
             StopReloadSound();
+            if (_backgroundSource != null)
+            {
+                _backgroundSource.Stop();
+            }
         }
 
         private void StartReloadSound(ReloadSoundStep[] steps, WeaponType weaponType)

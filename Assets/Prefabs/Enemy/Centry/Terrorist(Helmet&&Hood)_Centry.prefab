@@ -162,7 +162,7 @@ MonoBehaviour:
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 0
-  _weaponRecoil: {fileID: 0}
+  _weaponRecoil: {fileID: 6040504938772732676}
   _damage: 30
   _attackRange: 30
   _maxAmmo: 30
@@ -177,8 +177,8 @@ MonoBehaviour:
   _ammoSpeed: 500
   _nearDistance: 10
   _farDistance: 50
-  _nearSpreadRadius: 0.05
-  _farSpreadRadius: 0.5
+  _nearSpreadRadius: 0
+  _farSpreadRadius: 0.01
 --- !u!114 &6258738981963422440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -578,6 +578,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6222668753350949747, guid: a471dd46042c13c4180e17240f5b38b5, type: 3}
   m_PrefabInstance: {fileID: 462244675853190076}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6040504938772732676 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6178400106363033784, guid: a471dd46042c13c4180e17240f5b38b5, type: 3}
+  m_PrefabInstance: {fileID: 462244675853190076}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14d0a941cf436a44480a4c5ee4980bf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6744882231722899272 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6624966240771536116, guid: a471dd46042c13c4180e17240f5b38b5, type: 3}

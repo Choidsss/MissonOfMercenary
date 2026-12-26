@@ -23,6 +23,9 @@ namespace MIssionOfMercenary
 
         [Header("Gunshot Audio")]
         [SerializeField] AudioSource _gunshotSource;
+        // [Header("Near Miss Sound")]
+        // [SerializeField] AudioClip _nearMissClip;
+        // [SerializeField, Range(0f, 1f)] float _nearMissVolume = 0.5f;
 
         [Header("Muzzle")]
         [SerializeField] Transform _muzzle;
@@ -64,6 +67,7 @@ namespace MIssionOfMercenary
             _currentAmmo = _maxAmmo; 
         }
 
+        // public void Attack(Vector3 targetPosition, Transform player = null)
         public void Attack(Vector3 targetPosition)
         {
             if (_isReloading || Time.time < _nextAttackTime) { return; }
@@ -118,6 +122,10 @@ namespace MIssionOfMercenary
             if (enemyBullet != null)
             {
                 enemyBullet.Initialize(_damage);
+        // if (player != null && _nearMissClip != null)
+        // {
+        // enemyBullet.SetNearMissSound(player, _targetOffset, direction, _nearMissClip, _nearMissVolume);
+        // }
             }
 
             Rigidbody bulletRigidbody = bullet.GetComponent<Rigidbody>();

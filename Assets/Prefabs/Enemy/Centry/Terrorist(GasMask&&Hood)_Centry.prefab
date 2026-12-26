@@ -163,7 +163,7 @@ MonoBehaviour:
   _obstacleMask:
     serializedVersion: 2
     m_Bits: 8388608
-  _weaponRecoil: {fileID: 0}
+  _weaponRecoil: {fileID: 4672660157925243457}
   _damage: 30
   _attackRange: 30
   _maxAmmo: 30
@@ -178,8 +178,8 @@ MonoBehaviour:
   _ammoSpeed: 500
   _nearDistance: 10
   _farDistance: 50
-  _nearSpreadRadius: 0.05
-  _farSpreadRadius: 0.5
+  _nearSpreadRadius: 0
+  _farSpreadRadius: 0.01
 --- !u!114 &1005914110279221759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -512,6 +512,17 @@ CapsuleCollider:
   m_CorrespondingSourceObject: {fileID: 1044933681009392258, guid: 82107492143f45646b6f3890422441ce, type: 3}
   m_PrefabInstance: {fileID: 3680505721009903956}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4672660157925243457 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8343859336431772437, guid: 82107492143f45646b6f3890422441ce, type: 3}
+  m_PrefabInstance: {fileID: 3680505721009903956}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14d0a941cf436a44480a4c5ee4980bf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!65 &4744508827204708999 stripped
 BoxCollider:
   m_CorrespondingSourceObject: {fileID: 8269780823208326099, guid: 82107492143f45646b6f3890422441ce, type: 3}

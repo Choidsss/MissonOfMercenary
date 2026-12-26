@@ -16,6 +16,7 @@ namespace MIssionOfMercenary
         bool _sentryDetectedPlayer = false;
 
         public bool SentryDetectedPlayer { get { return _sentryDetectedPlayer; }  }
+        // public Transform Player { get { return _player; } }
 
         public Vector3 DetectedTarget => _sentryDetectedPlayer ? _player.position: Vector3.zero;
 

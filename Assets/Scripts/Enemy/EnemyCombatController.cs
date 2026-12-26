@@ -141,6 +141,7 @@ namespace MIssionOfMercenary
                 return;
             }
 
+        // _attack.Attack(_player.position, _player);
             _attack.Attack(_player.position);
         }
     }
