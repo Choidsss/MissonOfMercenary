@@ -21,6 +21,9 @@ namespace MIssionOfMercenary
         [Header("Object Pool")]
         [SerializeField] EnemyBulletPooling _bulletPool;
 
+        [Header("Gunshot Audio")]
+        [SerializeField] AudioSource _gunshotSource;
+
         [Header("Muzzle")]
         [SerializeField] Transform _muzzle;
         [SerializeField] GameObject _muzzleFlash;
@@ -135,6 +138,12 @@ namespace MIssionOfMercenary
 
             _nextAttackTime = Time.time + Mathf.Max(_delayAttack, 0.01f); 
             PlayMuzzleFlash();
+
+            // *** Play one spatial shot for each bullet successfully fired.
+            if (_gunshotSource != null && _gunshotSource.clip != null)
+            {
+                _gunshotSource.PlayOneShot(_gunshotSource.clip);
+            }
 
             //Needed for Animation
             _firedAction?.Invoke();

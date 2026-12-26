@@ -24,6 +24,20 @@ namespace MIssionOfMercenary
         [SerializeField] Collider _pelvis;
         [SerializeField] Collider _chest;
         [SerializeField] Collider _head;
+        [SerializeField] BoxCollider _aimModeHead;
+
+        // *** Called on the inactive aim target before Awake registers its body parts.
+        public void UseAimModeHead()
+        {
+            if (_aimModeHead == null)
+            {
+                return;
+            }
+
+            _head.enabled = false;
+            _head = _aimModeHead;
+            _head.enabled = true;
+        }
 
         Dictionary<Collider, BodyPart> _dicPartName = new Dictionary<Collider, BodyPart>();
         // *** 에임 모드에서 적중 부위를 집계할 수 있도록 알린다.

@@ -52,14 +52,15 @@ namespace MIssionOfMercenary
 
         public float AttackRange { get { return _fireDef.Range; }}
 
-        public int CurrentAmmo { get { return _hgCurrentAmmo; }  }
+        public int CurrentAmmo { get { return Ammo.Loaded; }  }
         // *** 픽업 시 씬 인스턴스가 아닌 원본 프리팹을 찾는 데 사용한다.
         public FirearmDefinition Definition => _fireDef;
         public bool IsShot { get; private set;} = false;
 
         Coroutine _reloadRoutine;
 
-        int _hgCurrentAmmo = 1;
+        FirearmAmmo _ammo;
+        public FirearmAmmo Ammo => _ammo ??= new FirearmAmmo(_fireDef);
         bool _isReloading = false;
         float _nextFireTime;
 
@@ -83,7 +84,6 @@ namespace MIssionOfMercenary
                 _aimHit = GetComponentInParent<TryGetAimHit>();
             }
 
-            _hgCurrentAmmo = _fireDef.MagazineCapacity;
         }
 
         private void ExecuteShot()
@@ -129,7 +129,7 @@ namespace MIssionOfMercenary
         bool TryFire()
         {
             if (_muzzle == null || _fireDef == null) { return false; }
-            if (_isReloading || _hgCurrentAmmo <= 0) { return false; }
+            if (_isReloading || CurrentAmmo <= 0) { return false; }
             if (!isActiveAndEnabled) { return false; }
             if (Time.time < _nextFireTime) { return false; }
 
@@ -145,7 +145,7 @@ namespace MIssionOfMercenary
             _soundPlayManager?.PlayFireSound();
 
             ExecuteShot();
-            _hgCurrentAmmo--;
+            Ammo.ConsumeRound();
             IsShot = true;
             _weaponRecoil?.WeaponRecoilApply();
 
@@ -156,9 +156,8 @@ namespace MIssionOfMercenary
         {
             if (_isReloading) { return; }
 
-            if (_hgCurrentAmmo <= 0)
+            if (CurrentAmmo <= 0)
             {
-                _hgCurrentAmmo = 0;
                 TriggeredReleased();
                 return;
             }
@@ -173,7 +172,7 @@ namespace MIssionOfMercenary
 
         public void TryReload()
         {
-            if (_hgCurrentAmmo >= _fireDef.MagazineCapacity || _isReloading) { return; }
+            if (!Ammo.CanReload || _isReloading) { return; }
             _isReloading = true;
 
             _soundPlayManager?.PlayHGReloadSound();
@@ -193,7 +192,7 @@ namespace MIssionOfMercenary
             }
 
             // 모션이 끝난 뒤에만 탄약을 채운다. By Codex
-            _hgCurrentAmmo = _fireDef.MagazineCapacity;
+            Ammo.FinishReload();
 
             _isReloading = false;
             _reloadRoutine = null;

@@ -15,7 +15,43 @@ namespace MIssionOfMercenary
         [SerializeField] TextMeshProUGUI _ammo;
         [SerializeField] TextMeshProUGUI _weaponType;
 
+        [SerializeField] TextMeshProUGUI _reserveAmmo;
+        Text _legacyReserve;
+        int _shownReserve = int.MinValue;
         IWeapons _currentWeapon;
+
+        private void Awake()
+        {
+            // *** The main scene adds ReserveAmmo alongside AmmoTMP on the shared HUD.
+            Transform panel = _ammo.transform.parent;
+            if (_reserveAmmo == null)
+            {
+                _reserveAmmo = panel.Find("ReserveAmmo")?.GetComponent<TextMeshProUGUI>();
+            }
+            _legacyReserve = panel.Find("Reserve")?.GetComponent<Text>();
+            if (_reserveAmmo != null && _legacyReserve != null)
+            {
+                _legacyReserve.enabled = false;
+            }
+        }
+
+        private void ShowReserve(int rounds)
+        {
+            if (rounds == _shownReserve)
+            {
+                return;
+            }
+            _shownReserve = rounds;
+            string label = rounds >= 0 ? "/" + rounds : string.Empty;
+            if (_reserveAmmo != null)
+            {
+                _reserveAmmo.text = label;
+            }
+            else if (_legacyReserve != null)
+            {
+                _legacyReserve.text = label;
+            }
+        }
 
         void Update()
         {
@@ -58,6 +94,7 @@ namespace MIssionOfMercenary
         {
             if (_currentWeapon == null)
             {
+                ShowReserve(-1);
                 _ammo.text = "--";
                 _weaponType.text = "None";
                 return;
@@ -65,10 +102,12 @@ namespace MIssionOfMercenary
             _weaponType.text = _currentWeapon.WeaponType.ToString();
             if(_currentWeapon is IFirearm firearm)
             {
+                ShowReserve(firearm.Ammo.Reserve);
                 _ammo.text = firearm.CurrentAmmo.ToString();
             }
             else
             {
+                ShowReserve(-1);
                 _ammo.text = "-- / --";
             }
         }

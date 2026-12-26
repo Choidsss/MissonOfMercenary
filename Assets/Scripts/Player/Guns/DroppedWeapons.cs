@@ -12,6 +12,9 @@ namespace MIssionOfMercenary
         [SerializeField] GameObject _enEquipedWeaponPrefab;
         [SerializeField] string _displayName;
 
+        // *** Keep magazine and reserve counts when a dropped weapon is picked up again.
+        public FirearmAmmo SavedAmmo { get; set; }
+
         public WeaponSlot Slot => _slot;
         public GameObject EnEquipedWeaponPrefab
         {

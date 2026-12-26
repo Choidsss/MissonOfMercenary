@@ -626,8 +626,8 @@ MonoBehaviour:
   _cameraTransform: {fileID: 2543910628095086680}
   _cameraSpeed: 0.4
   _cameraPitchSpeed: 0.3
-  _upperMovement: -80
-  _lowerMovement: 90
+  _upperMovement: -120
+  _lowerMovement: 120
 --- !u!114 &4032807633238968760
 MonoBehaviour:
   m_ObjectHideFlags: 0

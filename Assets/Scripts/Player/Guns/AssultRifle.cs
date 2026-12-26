@@ -23,11 +23,12 @@ namespace MIssionOfMercenary
         Coroutine _autoFireCoroutine;
         Coroutine _reloadRoutine;
 
-        int _currentAmmo;
+        FirearmAmmo _ammo;
+        public FirearmAmmo Ammo => _ammo ??= new FirearmAmmo(_firearmDefinition);
         float _reloadDelay = 2.0f;
         bool _isReloading = false;
         
-        public bool CanReload => !_isReloading && _currentAmmo<_firearmDefinition.MagazineCapacity;
+        public bool CanReload => !_isReloading && Ammo.CanReload;
     
         public bool IsShot { get; private set; } = false;
 
@@ -39,7 +40,7 @@ namespace MIssionOfMercenary
 
         public float AttackRange { get { return _firearmDefinition.Range; } }
 
-        public int CurrentAmmo { get { return _currentAmmo; } }
+        public int CurrentAmmo { get { return Ammo.Loaded; } }
 
         // *** 픽업 시 씬 인스턴스가 아닌 원본 프리팹을 찾는 데 사용한다.
         public FirearmDefinition Definition => _firearmDefinition;
@@ -86,11 +87,6 @@ namespace MIssionOfMercenary
             {
                 _getAimRay = GetComponentInParent<TryGetAimHit>();
             }
-        }
-        private void Start()
-        {
-            _currentAmmo = _firearmDefinition.MagazineCapacity;
-            
         }
 
         void OnDisable()
@@ -153,7 +149,7 @@ namespace MIssionOfMercenary
 
         IEnumerator AutoFireRoutine()
         {
-            while (_currentAmmo > 0 && !_isReloading)
+            while (CurrentAmmo > 0 && !_isReloading)
             {
                 TryFire();
 
@@ -164,7 +160,7 @@ namespace MIssionOfMercenary
 
         bool TryFire()
         {
-            if (_isReloading || _currentAmmo <= 0) { return false; }
+            if (_isReloading || CurrentAmmo <= 0) { return false; }
             if (_muzzle == null || _getAimRay == null) { return false; }
             if (!isActiveAndEnabled) { return false; }
             if (Time.time < _nextFireTime) { return false; } //시간이 지나야만 다음 입력을 받음
@@ -181,7 +177,7 @@ namespace MIssionOfMercenary
             _soundPlayManager?.PlayFireSound();
             ExecuteShot();
 
-            _currentAmmo--;
+            Ammo.ConsumeRound();
             _weaponRecoil?.WeaponRecoilApply();
             _shell?.Ejector();
 
@@ -192,9 +188,8 @@ namespace MIssionOfMercenary
         {
             if (_isReloading) return;
 
-            if (_currentAmmo <= 0)
+            if (CurrentAmmo <= 0)
             {
-                _currentAmmo = 0;
                 TriggeredReleased();
                 return;
             }
@@ -243,7 +238,7 @@ namespace MIssionOfMercenary
                 yield return new WaitForSeconds(_reloadDelay);
             }
 
-            _currentAmmo = _firearmDefinition.MagazineCapacity;
+            Ammo.FinishReload();
             _isReloading = false;
             _reloadRoutine = null;
         }

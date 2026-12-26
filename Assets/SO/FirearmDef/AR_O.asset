@@ -14,12 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _weaponPrefab: {fileID: 8609571142284620566, guid: c3e82067129c1184bb25997b1b2c3380, type: 3}
   _weaponIcon: {fileID: 21300000, guid: 62152b01c48244f4fb0f56f851fdfa9d, type: 3}
+  _fireSound: {fileID: 0}
   _weaponType: 0
   _aimType: 0
   _gunName: AR_O
-  _damage: 0
-  _magazineCapacity: 0
-  _range: 0
-  _fireInterval: 0
-  _defaultSpreadAngle: 0
+  _damage: 30
+  _magazineCapacity: 30
+  _range: 300
+  _fireInterval: 0.15
+  _defaultSpreadAngle: 3.5
   _aimSpreadAngle: 0

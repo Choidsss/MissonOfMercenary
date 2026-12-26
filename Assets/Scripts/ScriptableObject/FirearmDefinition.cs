@@ -26,6 +26,10 @@ namespace MIssionOfMercenary
         [Header("Magazine Capacity")]
         [SerializeField] int _magazineCapacity;
 
+        // *** Starting total includes the rounds loaded in the magazine.
+        [SerializeField, Min(0)] int _totalAmmo = 210;
+        public int TotalAmmo => Mathf.Max(0, _totalAmmo);
+
         [Header("Attack Range Definition")]
         [SerializeField] float _range;
 

@@ -20,7 +20,7 @@ MonoBehaviour:
   _gunName: AR_U
   _damage: 45
   _magazineCapacity: 30
-  _range: 130
-  _fireInterval: 0.1
-  _defaultSpreadAngle: 10
-  _aimSpreadAngle: 10
+  _range: 300
+  _fireInterval: 0.17
+  _defaultSpreadAngle: 3.5
+  _aimSpreadAngle: 0.05

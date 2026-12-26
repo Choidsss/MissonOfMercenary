@@ -18,6 +18,9 @@ namespace MIssionOfMercenary
         [SerializeField] GameObject _muzzle;
         [SerializeField] GameObject _muzzleFire;
 
+        [Header("Gunshot Audio")]
+        [SerializeField] AudioSource _gunshotSource;
+
         public AimType aimType { get; } = AimType.None;
 
         public WeaponType weaponType { get; set; } = WeaponType.SR;
@@ -77,6 +80,11 @@ namespace MIssionOfMercenary
 
             ammoRb.useGravity = false;
             ammoRb.linearVelocity = direction * _bulletSpeed;
+            // *** 실제로 탄환이 발사된 프레임에 총구에서 효과음을 재생한다.
+            if (_gunshotSource != null && _gunshotSource.clip != null)
+            {
+                _gunshotSource.PlayOneShot(_gunshotSource.clip);
+            }
             Debug.Log("PatrolEnemy Fire!");
         }
     }

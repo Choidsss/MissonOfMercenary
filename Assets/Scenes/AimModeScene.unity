@@ -1243,10 +1243,6 @@ PrefabInstance:
       propertyPath: _playerAimController
       value: 
       objectReference: {fileID: 900000000000000005}
-    - target: {fileID: 3593679106242810730, guid: b457496d9a25c3849a4673c6042fbac1, type: 3}
-      propertyPath: _weaponIKController
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 7419260731707568730, guid: b457496d9a25c3849a4673c6042fbac1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 8.92
@@ -1647,18 +1643,6 @@ PrefabInstance:
       propertyPath: _weaponPivot
       value: 
       objectReference: {fileID: 2037854482}
-    - target: {fileID: -7000516059477612585, guid: dfc4d87131163204eb41e8626f81e196, type: 3}
-      propertyPath: _weaponPivot
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 2386947494158630100, guid: dfc4d87131163204eb41e8626f81e196, type: 3}
-      propertyPath: _weaponIKController
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 5176508456158195461, guid: dfc4d87131163204eb41e8626f81e196, type: 3}
-      propertyPath: _shellEjector
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 5176508456158195461, guid: dfc4d87131163204eb41e8626f81e196, type: 3}
       propertyPath: _soundPlayManager
       value: 
@@ -2336,6 +2320,10 @@ PrefabInstance:
       propertyPath: _playerAimController
       value: 
       objectReference: {fileID: 900000000000000005}
+    - target: {fileID: 2870335624723799082, guid: 1fb4839dd904cbb4c8c7efb2340212f7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.10470581
+      objectReference: {fileID: 0}
     - target: {fileID: 5021052753263413953, guid: 1fb4839dd904cbb4c8c7efb2340212f7, type: 3}
       propertyPath: m_Name
       value: GamePlayUI
@@ -2741,10 +2729,6 @@ PrefabInstance:
       propertyPath: _playerAimController
       value: 
       objectReference: {fileID: 900000000000000005}
-    - target: {fileID: 8733865654698504721, guid: 9a6080cd2e05bd045be9af4ce6467c2e, type: 3}
-      propertyPath: _weaponIKController
-      value: 
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3923,7 +3907,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.076335564, y: 0.09142858}
   m_AnchorMax: {x: 0.61, y: 0.19714285}
-  m_AnchoredPosition: {x: -2.838005, y: 0.3000183}
+  m_AnchoredPosition: {x: -2.838005, y: 0.30004883}
   m_SizeDelta: {x: -3.2170029, y: -2.8083}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1813266079

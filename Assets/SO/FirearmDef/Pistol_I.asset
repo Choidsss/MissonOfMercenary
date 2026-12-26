@@ -19,8 +19,8 @@ MonoBehaviour:
   _aimType: 0
   _gunName: Pistol_I
   _damage: 15
-  _magazineCapacity: 12
-  _range: 50
-  _fireInterval: 0.2
+  _magazineCapacity: 10
+  _range: 70
+  _fireInterval: 0.1
   _defaultSpreadAngle: 0
   _aimSpreadAngle: 0

@@ -18,8 +18,8 @@ MonoBehaviour:
   _weaponType: 3
   _aimType: 0
   _gunName: Pistol_G
-  _damage: 15
-  _magazineCapacity: 12
+  _damage: 50
+  _magazineCapacity: 6
   _range: 50
   _fireInterval: 0.2
   _defaultSpreadAngle: 0

@@ -1032,6 +1032,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _reloadHandMotion: {fileID: 3754227955756068834}
+  _soundPlayManager: {fileID: 0}
   _firearmDefinition: {fileID: 11400000, guid: f57e645e1a32c0140a007e40b7f96a9d, type: 2}
   _weaponEffectDefinition: {fileID: 11400000, guid: 5f19822b3170e92439b30188203a9742, type: 2}
   _weaponMuzzleFlashEffect: {fileID: 188507098136583946}
@@ -1103,11 +1104,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _weaponPivot: {fileID: 0}
-  _recoilKickBack: 10
-  _recoilUpDown: 10
-  _recoilVibration: 10
-  _snapSpeed: 10
-  _recoverySpeed: 10
+  _recoilKickBack: 0.25
+  _recoilUpDown: 6
+  _recoilVibration: 6
+  _snapSpeed: 9
+  _recoverySpeed: 14
 --- !u!114 &3754227955756068834
 MonoBehaviour:
   m_ObjectHideFlags: 0

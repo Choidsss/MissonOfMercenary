@@ -47,6 +47,12 @@ namespace MIssionOfMercenary
             GameObject enemy = Instantiate(enemyPrefab, position, rotation, staging.transform);
 
             // *** 에임 모드 표적은 한 발에 처치되도록 체력을 1로 설정한다.
+            EnemyBodyPart bodyParts = enemy.GetComponent<EnemyBodyPart>();
+            if (bodyParts != null)
+            {
+                bodyParts.UseAimModeHead();
+            }
+
             EnemyHealth enemyHealth = enemy.GetComponent<EnemyHealth>();
             if (enemyHealth != null)
             {

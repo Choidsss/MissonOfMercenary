@@ -233,7 +233,7 @@ namespace MIssionOfMercenary
         // 새 무기를 비활성 상태로 생성한 뒤 Player 참조를 연결한다.
         // 연결 실패 시 새 인스턴스만 제거하며 기존 슬롯과 무기는 유지한다.
         // 연결 성공 후에는 기존 드롭 처리를 유지하고 새 무기를 장착한다. By Codex
-        bool ReplacedWeapon(WeaponSlot slot, GameObject newWeaponPrefab, Vector3 dropPosition, Quaternion dropRotation, Transform recordedPose)
+        bool ReplacedWeapon(WeaponSlot slot, GameObject newWeaponPrefab, Vector3 dropPosition, Quaternion dropRotation, Transform recordedPose, FirearmAmmo pickedAmmo)
         {
             if (newWeaponPrefab == null || _weaponMount == null || _weaponContext == null)
             {
@@ -264,17 +264,28 @@ namespace MIssionOfMercenary
             DroppedWeapons newDroppedWeapon = newWeapon.GetComponentInChildren<DroppedWeapons>(true);
             newDroppedWeapon?.SetEquippedState(); 
 
+            if (pickedAmmo != null && newWeapon.TryGetComponent(out IFirearm pickedFirearm))
+            {
+                pickedFirearm.Ammo.CopyFrom(pickedAmmo);
+            }
+
             _weapons[index] = newWeapon;
 
             if(oldWeapon != null)
             {
                 // *** 재장전 중이면 기존 탄창을 원래 위치로 돌린 다음 바닥용 무기를 만든다.
                 oldWeapon.SetActive(false);
+                FirearmAmmo oldAmmo = oldWeapon.GetComponent<IFirearm>()?.Ammo;
                 EquippedWeaponDropData dropData = oldWeapon.GetComponentInChildren<EquippedWeaponDropData>(true);
 
                 if(dropData != null && dropData.DroppedWeaponPrefab != null)
                 {
-                    Instantiate(dropData.DroppedWeaponPrefab, dropPosition, dropRotation);
+                    GameObject dropped = Instantiate(dropData.DroppedWeaponPrefab, dropPosition, dropRotation);
+                    DroppedWeapons pickup = dropped.GetComponentInChildren<DroppedWeapons>(true);
+                    if (pickup != null)
+                    {
+                        pickup.SavedAmmo = oldAmmo;
+                    }
                 }
                 else
                 {
@@ -288,6 +299,7 @@ namespace MIssionOfMercenary
                         GameObject droppedClone = Instantiate(oldWeapon, dropPosition + Vector3.up * 0.5f, dropRotation, staging.transform);
                         droppedClone.SetActive(false);
                         DroppedWeapons droppedCloneData = droppedClone.GetComponentInChildren<DroppedWeapons>(true);
+                        droppedCloneData.SavedAmmo = oldAmmo;
                         droppedCloneData.SetDroppedState();
                         droppedClone.transform.SetParent(null, true);
                         droppedClone.SetActive(true);
@@ -309,7 +321,7 @@ namespace MIssionOfMercenary
         // 변경: Player 참조, 장착 부모, 슬롯 범위와 무기 구성을 생성 전에 검사한다.
         // 검사를 통과하면 실제 교체 결과를 그대로 반환한다.
         // 픽업 호출부는 true일 때만 바닥 무기를 제거한다. By Codex
-        public bool TryReplacedWeapon(WeaponSlot slot, GameObject newWeaponPrefab, Vector3 droppedPosition, Quaternion dropRotation, Transform recordedPose = null)
+        public bool TryReplacedWeapon(WeaponSlot slot, GameObject newWeaponPrefab, Vector3 droppedPosition, Quaternion dropRotation, Transform recordedPose = null, FirearmAmmo pickedAmmo = null)
         {
             int index = (int)slot;
 
@@ -330,7 +342,7 @@ namespace MIssionOfMercenary
                 return false;
             }
 
-            return ReplacedWeapon(slot, newWeaponPrefab, droppedPosition, dropRotation, recordedPose);
+            return ReplacedWeapon(slot, newWeaponPrefab, droppedPosition, dropRotation, recordedPose, pickedAmmo);
         }
 
         // *** 자식 TransformRemind의 로컬 값을 무기의 장착 자세 값으로 사용한다.

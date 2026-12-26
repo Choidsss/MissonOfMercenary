@@ -18,9 +18,9 @@ MonoBehaviour:
   _weaponType: 0
   _aimType: 0
   _gunName: AR_N
-  _damage: 10
-  _magazineCapacity: 10
-  _range: 10
-  _fireInterval: 0.1
-  _defaultSpreadAngle: 10
-  _aimSpreadAngle: 10
+  _damage: 30
+  _magazineCapacity: 30
+  _range: 300
+  _fireInterval: 0.07
+  _defaultSpreadAngle: 2.5
+  _aimSpreadAngle: 0

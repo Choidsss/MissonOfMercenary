@@ -753,6 +753,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fd6d8b62b59a9041a59343cc0b4fc3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _soundPlayManager: {fileID: 0}
   _fireDef: {fileID: 11400000, guid: e073d7c7a57d4ba4eb150bf44a6251c3, type: 2}
   _weaponDef: {fileID: 11400000, guid: 1958dfe6d16330e4c971ed1235778f1a, type: 2}
   _bulletMarkPooling: {fileID: 0}
@@ -854,11 +855,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _weaponPivot: {fileID: 0}
-  _recoilKickBack: 10
-  _recoilUpDown: 10
-  _recoilVibration: 10
+  _recoilKickBack: 4
+  _recoilUpDown: 40
+  _recoilVibration: 8
   _snapSpeed: 10
-  _recoverySpeed: 10
+  _recoverySpeed: 20
 --- !u!114 &-8352384717893984257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -872,11 +873,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _weaponPivot: {fileID: 0}
-  _recoilKickBack: 10
-  _recoilUpDown: 10
-  _recoilVibration: 10
+  _recoilKickBack: 1.5
+  _recoilUpDown: 60
+  _recoilVibration: 8
   _snapSpeed: 10
-  _recoverySpeed: 10
+  _recoverySpeed: 15
 --- !u!114 &6036535188978470684
 MonoBehaviour:
   m_ObjectHideFlags: 0

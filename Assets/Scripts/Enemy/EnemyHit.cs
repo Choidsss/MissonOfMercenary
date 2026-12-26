@@ -7,6 +7,7 @@ namespace MIssionOfMercenary
     public class EnemyHit : MonoBehaviour, IHitReceiver
     {
         [SerializeField] Rigidbody _pelivisRb;
+        [SerializeField] ParticleSystem _bloodEffectPrefab;
         EnemyBodyPart _part;
         EnemyHealth  _health;
         EnemyAnimation _enemyAnimation;
@@ -80,6 +81,12 @@ namespace MIssionOfMercenary
             if (hit.collider.gameObject.layer == 10)
             {
                 BodyPart hitPart = _part.GiveHitPart(hit);
+
+                // *** Spawn the assigned effect at the bullet impact, facing away from the surface.
+                if (_bloodEffectPrefab != null)
+                {
+                    Instantiate(_bloodEffectPrefab, hit.point, Quaternion.LookRotation(hit.normal));
+                }
 
                 Debug.Log($"맞은 부위 : {hitPart}");
 
