@@ -215,6 +215,19 @@ namespace MIssionOfMercenary
             //WeaponRecoil recoil = CurrentWeapon.GetComponentInChildren<WeaponRecoil>(true);
         }
 
+        public void RefillAllAmmo()
+        {
+            if (_weapons == null) { return; }
+
+            foreach (GameObject weapon in _weapons)
+            {
+                if (weapon != null && weapon.TryGetComponent(out IFirearm firearm))
+                {
+                    firearm.Ammo.Refill();
+                }
+            }
+        }
+
         public void EquipPrimary()
         {
             EquipWeapon(WeaponSlot.Primary);

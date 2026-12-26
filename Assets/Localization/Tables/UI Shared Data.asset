@@ -63,6 +63,10 @@ MonoBehaviour:
     m_Key: settings_main_menu
     m_Metadata:
       m_Items: []
+  - m_Id: 810930755743744
+    m_Key: startpanel_reset
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

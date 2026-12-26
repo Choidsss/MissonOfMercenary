@@ -6,6 +6,7 @@ namespace MIssionOfMercenary
 {
     public class TitleSceneManager : MonoBehaviour
     {
+        private const string MAIN_SCENE_NAME = "MissionOfMercnary";
         // *** 씬에서 만든 설정창과 슬라이더를 사용한다.
         [SerializeField] GameObject _settingsPanel;
         [SerializeField] Slider _sensitivitySlider;
@@ -61,7 +62,15 @@ namespace MIssionOfMercenary
         public void StartGame()
         {
             // *** 실제 씬 파일 이름으로 메인 게임을 불러온다.
-            SceneManager.LoadScene("MissionOfMercnary");
+            SceneManager.LoadScene(MAIN_SCENE_NAME);
+        }
+
+        // 메인 미션의 저장 위치를 지우고 시작 지점에서 다시 시작한다. By_Codex
+        public void RestartMission()
+        {
+            GameplaySettingsMenu.ClearSavedPlayerPosition(MAIN_SCENE_NAME);
+            Time.timeScale = 1f;
+            StartGame();
         }
 
         public void StartAimMode()

@@ -25,6 +25,7 @@ namespace MissionOfMercenary
         InputAction _equipSecondaryAction;
         InputAction _equipMeleeAction;
         InputAction _pickUpAction;
+        InputAction _interactionAction;
 
         public event Action<Vector2> OnMoveEvent;
         public event Action OnRunToggleEvent;
@@ -39,6 +40,7 @@ namespace MissionOfMercenary
         public event Action OnEquipSecondaryAction;
         public event Action OnEquipMeleeAction;
         public event Action OnPickedUpAction;
+        public event Action OnInteraction;
 
         private void OnEnable()
         {
@@ -55,6 +57,7 @@ namespace MissionOfMercenary
             _equipSecondaryAction = _inputActionAsset.FindAction("EquipSecondary");
             _equipMeleeAction = _inputActionAsset.FindAction("EquipMelee");
             _pickUpAction = _inputActionAsset.FindAction("PickUp");
+            _interactionAction = _inputActionAsset.FindAction("Player/Interaction", true);
 
             _moveAction.Enable();
             _runAction.Enable();
@@ -68,6 +71,7 @@ namespace MissionOfMercenary
             _equipSecondaryAction.Enable();
             _equipMeleeAction.Enable();
             _pickUpAction.Enable();
+            _interactionAction.Enable();
 
             // 이벤트 콜백 등록
             _moveAction.performed += MoveEventCallback;
@@ -93,6 +97,7 @@ namespace MissionOfMercenary
             _equipSecondaryAction.performed += EquipSecondaryActionCallBack;
             _equipMeleeAction.performed += EquipMeleeActionCallBack;
             _pickUpAction.performed += PickUpActionCallBack;
+            _interactionAction.performed += HandleInteraction;
         }
 
         private void OnDisable()
@@ -116,6 +121,7 @@ namespace MissionOfMercenary
             _equipMeleeAction.Disable();
 
             _pickUpAction.Disable();
+            _interactionAction.Disable();
 
             //이벤트 콜백 해제
             _moveAction.performed -= MoveEventCallback;
@@ -141,6 +147,7 @@ namespace MissionOfMercenary
             _equipMeleeAction.performed -= EquipMeleeActionCallBack;
 
             _pickUpAction.performed -= PickUpActionCallBack;
+            _interactionAction.performed -= HandleInteraction;
         }
 
         //*************이벤트 처리 함수들*******************
@@ -213,6 +220,11 @@ namespace MissionOfMercenary
         void EquipMeleeActionCallBack(InputAction.CallbackContext context)
         {
             OnEquipMeleeAction?.Invoke();
+        }
+
+        private void HandleInteraction(InputAction.CallbackContext context)
+        {
+            OnInteraction?.Invoke();
         }
 
         void PickUpActionCallBack(InputAction.CallbackContext context)

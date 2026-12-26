@@ -5,6 +5,7 @@ namespace MIssionOfMercenary
     public sealed class FirearmAmmo
     {
         private readonly int _capacity;
+        private readonly int _totalAmmo;
         public int Loaded { get; private set; }
         public int Reserve { get; private set; }
         public bool CanReload => Reserve > 0 && Loaded < _capacity;
@@ -12,8 +13,14 @@ namespace MIssionOfMercenary
         public FirearmAmmo(FirearmDefinition definition)
         {
             _capacity = Mathf.Max(0, definition.MagazineCapacity);
-            Loaded = Mathf.Min(_capacity, definition.TotalAmmo);
-            Reserve = definition.TotalAmmo - Loaded;
+            _totalAmmo = definition.TotalAmmo;
+            Refill();
+        }
+
+        public void Refill()
+        {
+            Loaded = Mathf.Min(_capacity, _totalAmmo);
+            Reserve = _totalAmmo - Loaded;
         }
 
         public void ConsumeRound()

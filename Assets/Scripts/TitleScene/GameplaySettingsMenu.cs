@@ -41,7 +41,14 @@ namespace MIssionOfMercenary
             }
         }
 
-        private string PositionKey => "Progress.PlayerPose." + gameObject.scene.name;
+        private const string POSITION_KEY_PREFIX = "Progress.PlayerPose.";
+        private string PositionKey { get { return POSITION_KEY_PREFIX + gameObject.scene.name; } }
+
+        public static void ClearSavedPlayerPosition(string sceneName)
+        {
+            PlayerPrefs.DeleteKey(POSITION_KEY_PREFIX + sceneName);
+            PlayerPrefs.Save();
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void RegisterSceneHandler()
