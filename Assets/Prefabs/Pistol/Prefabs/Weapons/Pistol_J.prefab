@@ -100,6 +100,8 @@ GameObject:
   - component: {fileID: 733872036379800873}
   - component: {fileID: -4884108647561610813}
   - component: {fileID: 4050392313733747136}
+  - component: {fileID: -8427743356830813640}
+  - component: {fileID: -1413673624766265474}
   m_Layer: 0
   m_Name: Pistol_J
   m_TagString: Untagged
@@ -151,19 +153,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fd6d8b62b59a9041a59343cc0b4fc3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _soundPlayManager: {fileID: 0}
   _fireDef: {fileID: 11400000, guid: eee0d8826a1d1d847bdd39f4a3c01002, type: 2}
-  _weaponDef: {fileID: 0}
+  _weaponDef: {fileID: 11400000, guid: cd63256b474da3846a2301611ac5c0c0, type: 2}
   _bulletMarkPooling: {fileID: 0}
-  _weaponRecoil: {fileID: 0}
-  _reloadHandMotion: {fileID: 0}
-  _weaponMuzzleFlashEffect: {fileID: 0}
-  _inputReader: {fileID: 0}
+  _weaponRecoil: {fileID: 733872036379800873}
+  _reloadHandMotion: {fileID: -8427743356830813640}
+  _weaponMuzzleFlashEffect: {fileID: -1413673624766265474}
+  _inputReader: {fileID: 11400000, guid: 9cb87594dcc63a54f8541ec5c009a2be, type: 2}
   _muzzle: {fileID: 5509856043587052780}
-  _bullet: {fileID: 0}
-  _bulletTrail: {fileID: 0}
+  _bullet: {fileID: 3747547390997080610, guid: 89dc1d49d9a711f4cbb9a3d04fca0ca6, type: 3}
+  _bulletTrail: {fileID: 1604896179436244731, guid: a6fbbf3c38fda814593cbde6967ceb1a, type: 3}
   _bulletTrailPooling: {fileID: 0}
-  _shellEjector: {fileID: 0}
-  _bulletMark: {fileID: 0}
+  _shellEjector: {fileID: 3426125103010513971}
+  _bulletMark: {fileID: 179232, guid: b2ac1383a96f94a50b7ed458be173bbd, type: 3}
   _playerAimController: {fileID: 0}
   _reloadDelay: 2
   _trailSpeeds: 1
@@ -181,7 +184,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _leftGripPoint: {fileID: 4808787475424908712}
   _rightGripPoint: {fileID: 3872058606678521434}
-  _useLeftHandIK: 0
+  _useLeftHandIK: 1
   _weaponAimPoint: {fileID: 8800000000000000001}
 --- !u!114 &733872036379800873
 MonoBehaviour:
@@ -196,11 +199,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _weaponPivot: {fileID: 0}
-  _recoilKickBack: 0
-  _recoilUpDown: 0
-  _recoilVibration: 0
-  _snapSpeed: 0
-  _recoverySpeed: 0
+  _recoilKickBack: 1
+  _recoilUpDown: 12
+  _recoilVibration: 8
+  _snapSpeed: 7
+  _recoverySpeed: 12
 --- !u!114 &-4884108647561610813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230,6 +233,47 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _triggerObjectName: PickupTrigger
   _padding: 0.1
+--- !u!114 &-8427743356830813640
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 88317814946030486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 133c06991ea2b7f4fb7a6700e9eab8e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _useDefaultReloadMotion: 1
+  _defaultLowerOffset: {x: 0, y: -0.3, z: 0}
+  _defaultTransitionDuration: 0.2
+  _reachMagazineTimeWeight: 1
+  _pullOutTimeWeight: 1
+  _insertTimeWeight: 1
+  _returnHandTimeWeight: 1
+  _weaponIKController: {fileID: 0}
+  _normalGripPoint: {fileID: 0}
+  _magazineGrapPoint: {fileID: 0}
+  _reloadHandTarget: {fileID: 0}
+  _magazine: {fileID: 0}
+  _magazinePullOutPoint: {fileID: 0}
+--- !u!114 &-1413673624766265474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 88317814946030486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 149e50822b9c3f047812dddcdac5de36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _firearmDef: {fileID: 11400000, guid: eee0d8826a1d1d847bdd39f4a3c01002, type: 2}
+  _weaponEffectDef: {fileID: 11400000, guid: cd63256b474da3846a2301611ac5c0c0, type: 2}
+  _muzzle: {fileID: 5509856043587052780}
+  _duration: 0.09
 --- !u!1 &161212910179854645
 GameObject:
   m_ObjectHideFlags: 0
@@ -565,13 +609,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3073691725191182914}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0561, y: 0, z: -0.0604}
+  m_LocalRotation: {x: 0.42331234, y: 0.7085656, z: 0.46134067, w: 0.3254325}
+  m_LocalPosition: {x: 0.1617, y: -0.1915, z: 0.0778}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 752686323466385708}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -22.226, y: 113.055, z: 76.51}
 --- !u!1 &3426125103010513971
 GameObject:
   m_ObjectHideFlags: 0
@@ -744,13 +788,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7157292732678594568}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.0108, z: -0.0599}
+  m_LocalRotation: {x: 0.460117, y: -0.5342936, z: -0.3297597, w: 0.6277589}
+  m_LocalPosition: {x: 0.0565, y: -0.0608, z: -0.0364}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 752686323466385708}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 13.021, y: -89.668, z: -68.372}
 --- !u!1 &7214275528454487580
 GameObject:
   m_ObjectHideFlags: 0
@@ -979,7 +1023,7 @@ Transform:
   m_GameObject: {fileID: 8800000000000000000}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.04, z: 0}
+  m_LocalPosition: {x: 0, y: 0.035, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1041,7 +1085,7 @@ Transform:
   m_GameObject: {fileID: 8800000000000000004}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.3355, z: -0.06999999}
+  m_LocalPosition: {x: 0, y: -0.305, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

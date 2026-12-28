@@ -919,7 +919,7 @@ MonoBehaviour:
   _weaponManager: {fileID: 8316585890996079863}
   _audioSource: {fileID: 746579674033402983}
   _backgroundClip: {fileID: 8300000, guid: a22523206ef64ae4689de0ebfd1bfe7a, type: 3}
-  _backgroundVolume: 0.2
+  _backgroundVolume: 0.1
   _footStepClip: {fileID: 8300000, guid: 620cc173734a77040a02edea8046c28d, type: 3}
   _footStepVolume: 0.5
   _hitClip: {fileID: 8300000, guid: db870e7b42bf34c41aaae832fe813001, type: 3}
@@ -1657,6 +1657,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 9
       objectReference: {fileID: 0}
+    - target: {fileID: 4683721846578919024, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4722664711186537388, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
       propertyPath: m_Layer
       value: 9
@@ -1669,6 +1673,26 @@ PrefabInstance:
       propertyPath: _weaponAimPoint
       value: 
       objectReference: {fileID: 48035047432471884}
+    - target: {fileID: 6197140266163960066, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
+      propertyPath: _snapSpeed
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197140266163960066, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
+      propertyPath: _recoilUpDown
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197140266163960066, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
+      propertyPath: _recoverySpeed
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197140266163960066, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
+      propertyPath: _recoilKickBack
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6197140266163960066, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
+      propertyPath: _recoilVibration
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 6223274018111780103, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.4999999
@@ -1819,7 +1843,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6707638940327227325, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6737743835872694651, guid: 13c46916fa552fb4e846d566e8b3a073, type: 3}
       propertyPath: m_IsActive

@@ -8,6 +8,7 @@ namespace MIssionOfMercenary
     public class PlayerHealth : MonoBehaviour
     {
         public event Action<int, int> HealthChanged;
+        public event Action Died;
 
         [SerializeField] CameraShaker _cameraShaker;
         [SerializeField] EnemyAttack _enemyAttack;
@@ -24,6 +25,15 @@ namespace MIssionOfMercenary
         public int CurrentHealth { get { return _currentHealth; } }
         public int MaxHealth { get { return _maxHealth; } }
 
+
+        private void Awake()
+        {
+            // *** Attach the death sequence to existing player instances.
+            if (!TryGetComponent<PlayerDeathSequence>(out _))
+            {
+                gameObject.AddComponent<PlayerDeathSequence>();
+            }
+        }
 
         private void Start()
         {
@@ -47,6 +57,12 @@ namespace MIssionOfMercenary
 
             _currentHealth = Mathf.Clamp(_currentHealth - damaged, 0, _maxHealth);//여기서 바로 체력까고, Clamp까지
             HealthChanged?.Invoke(_currentHealth, _maxHealth);
+            if (_currentHealth == 0)
+            {
+                _cameraShaker?.StartShake();
+                Died?.Invoke();
+                return;
+            }
 
             if (TryGetComponent(out SoundPlayManager soundPlayManager))
             {
@@ -77,8 +93,9 @@ namespace MIssionOfMercenary
         // *** The projectile supplies the damage before it returns to its pool.
         public void ReceiveEnemyBulletHit(int damage)
         {
+            if (_currentHealth <= 0) { return; }
             PlayerChangeHealth(damage);
-            _cameraShaker?.StartShake();
+            if (_currentHealth > 0) { _cameraShaker?.StartShake(); }
         }
     }
 }

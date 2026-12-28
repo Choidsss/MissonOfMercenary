@@ -20,6 +20,7 @@ MonoBehaviour:
   _gunName: Pistol_I
   _damage: 15
   _magazineCapacity: 10
+  _totalAmmo: 60
   _range: 70
   _fireInterval: 0.1
   _defaultSpreadAngle: 0

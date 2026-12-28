@@ -29,6 +29,7 @@ namespace MIssionOfMercenary
         float _currentPitch; //상하 각도 누적
         float _yRotation;
 
+        public Transform ViewPivot => _cameraTransform;
         public Vector3 LookDirection { get; set; }
 
         private void Awake()

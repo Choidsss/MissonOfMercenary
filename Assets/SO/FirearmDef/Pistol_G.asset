@@ -20,6 +20,7 @@ MonoBehaviour:
   _gunName: Pistol_G
   _damage: 50
   _magazineCapacity: 6
+  _totalAmmo: 60
   _range: 50
   _fireInterval: 0.2
   _defaultSpreadAngle: 0

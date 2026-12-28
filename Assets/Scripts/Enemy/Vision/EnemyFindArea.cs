@@ -60,9 +60,11 @@ namespace MIssionOfMercenary
             //시야각 안에 있는지
             bool isInSight = fov <= _degree && direction.sqrMagnitude <= _eyeSightDistance * _eyeSightDistance ? true : false;
             //벽에 막혔는지
+            // *** Keep a target lock inside weapon range even when cover blocks direct vision.
+            bool isInsideWeaponRange = Vector3.Distance(transform.position, playerPosition) <= GetComponent<EnemyAttack>().AttackRange;
             bool isBlocked = IsBlockedByObtacles(playerPosition);
 
-            if(isInSight && !isBlocked)
+            if (isInsideWeaponRange || isInSight && !isBlocked)
             {
                 Debug.Log($"InSight");
                 _isDetected = true;
