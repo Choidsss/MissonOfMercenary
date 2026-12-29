@@ -16,6 +16,8 @@ namespace MIssionOfMercenary
 
         bool _hastriggered;
 
+        public bool HasTriggered => _hastriggered;
+
         public void PlayDialogue()
         {
             if(_dialoguePlayer == null)
