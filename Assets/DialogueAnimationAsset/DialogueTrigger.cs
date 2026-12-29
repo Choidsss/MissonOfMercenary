@@ -11,6 +11,8 @@ namespace MIssionOfMercenary
 
         [Header("Trigger Options")]
         [SerializeField] bool _triggerOnce = true;
+        [UnityEngine.Serialization.FormerlySerializedAs("_activateOnCompletion")]
+        [SerializeField] GameObject _activateOnStart;
 
         bool _hastriggered;
 
@@ -30,6 +32,11 @@ namespace MIssionOfMercenary
 
             _hastriggered = true;
             _dialoguePlayer.Play(_dialogueSequence);
+
+            if (_activateOnStart != null && !_activateOnStart.activeSelf)
+            {
+                _activateOnStart.SetActive(true);
+            }
         }
 
         public void ResetTrigger()

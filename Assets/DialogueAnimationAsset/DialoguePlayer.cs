@@ -23,17 +23,21 @@ namespace MIssionOfMercenary
         }
 
 
-        public void Play(DialogueSequence sequence)
+        public void Play(DialogueSequence sequence) => Play(sequence, null);
+
+        public void Play(DialogueSequence sequence, Action onCompleted)
         {
             if(sequence == null)
             {
                 return;
             }
 
-            PlayLines(sequence.Lines);
+            PlayLines(sequence.Lines, onCompleted);
         }
 
-        public void PlayLines(IReadOnlyList<DialogueLine> lines)
+        public void PlayLines(IReadOnlyList<DialogueLine> lines) => PlayLines(lines, null);
+
+        void PlayLines(IReadOnlyList<DialogueLine> lines, Action onCompleted)
         {
             if(lines == null || lines.Count == 0)
             {
@@ -41,7 +45,7 @@ namespace MIssionOfMercenary
             }
 
             Stop();
-            _playRoutine = StartCoroutine(PlayRoutine(lines));
+            _playRoutine = StartCoroutine(PlayRoutine(lines, onCompleted));
         }
 
         public void Stop()
@@ -71,7 +75,7 @@ namespace MIssionOfMercenary
             //LineEnded?.Invoke();
         }
 
-        IEnumerator PlayRoutine(IReadOnlyList<DialogueLine> lines)
+        IEnumerator PlayRoutine(IReadOnlyList<DialogueLine> lines, Action onCompleted)
         {
             foreach (DialogueLine line in lines)
             {
@@ -114,6 +118,7 @@ namespace MIssionOfMercenary
             _playRoutine = null;
 
             DialogueCompleted?.Invoke();
+            onCompleted?.Invoke();
         }
     }
 }

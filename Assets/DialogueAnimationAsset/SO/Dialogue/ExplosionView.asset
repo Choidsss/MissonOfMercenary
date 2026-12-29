@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f3e15f0c72f40945b8c3eaab61c6898, type: 3}
+  m_Name: ExplosionView
+  m_EditorClassIdentifier: 
+  _lines:
+  - _speaker: Sgt.H
+    _message: "xx, \uAC00\uC9C0\uAC00\uC9C0 \uD558\uB124!"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _speaker: Sgt.H
+    _message: "\uACF1\uAC8C\uC880 \uBCF4\uB0B4\uC8FC\uBA74 \uC548\uB418\uB0D0, xx"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _speaker: Player
+    _message: "\uAE38\uC774 \uB9C9\uD614\uC2B5\uB2C8\uB2E4!"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 0
+    _delayAfter: 0
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _speaker: Sgt.H
+    _message: "\uC67C\uCABD \uAE38\uB85C!"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _speaker: Sgt.H
+    _message: "\uB6F0\uC5B4!!"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
