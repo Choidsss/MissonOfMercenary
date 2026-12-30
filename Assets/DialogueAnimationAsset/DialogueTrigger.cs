@@ -11,16 +11,27 @@ namespace MIssionOfMercenary
 
         [Header("Trigger Options")]
         [SerializeField] bool _triggerOnce = true;
+        [SerializeField] bool _destroyAfterDialogue;
         [UnityEngine.Serialization.FormerlySerializedAs("_activateOnCompletion")]
         [SerializeField] GameObject _activateOnStart;
 
-        bool _hastriggered;
+        bool _hasTriggered;
+        bool _destroyPending;
 
-        public bool HasTriggered => _hastriggered;
+        public bool HasTriggered => _hasTriggered;
+        public DialoguePlayer Player => _dialoguePlayer;
+
+        // 대사가 실제로 시작된 경우에만 연출을 함께 시작하도록 알린다.
+        public event System.Action DialogueStarted;
 
         public void PlayDialogue()
         {
-            if(_dialoguePlayer == null)
+            if (_destroyPending || (_triggerOnce && _hasTriggered))
+            {
+                return;
+            }
+
+            if (_dialoguePlayer == null)
             {
                 Debug.LogWarning("DialoguePlayer가 연결되지 않았습니다");
                 return;
@@ -32,27 +43,55 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            _hastriggered = true;
-            _dialoguePlayer.Play(_dialogueSequence);
+            _hasTriggered = true;
+            if (_destroyAfterDialogue)
+            {
+                _dialoguePlayer.Play(_dialogueSequence, ScheduleDestruction);
+            }
+            else
+            {
+                _dialoguePlayer.Play(_dialogueSequence);
+            }
 
             if (_activateOnStart != null && !_activateOnStart.activeSelf)
             {
                 _activateOnStart.SetActive(true);
             }
+
+            DialogueStarted?.Invoke();
         }
 
-        public void ResetTrigger()
+        // 저장 지점에서 이어 할 때 대사와 연출을 다시 재생한다.
+        public void ReplayDialogue()
         {
-            _hastriggered = false;
+            _hasTriggered = false;
+            PlayDialogue();
         }
 
-        private void OnTriggerEnter(Collider other)
+        void ScheduleDestruction()
         {
-            if (_triggerOnce && _hastriggered)
+            if (this == null || _destroyPending)
             {
                 return;
             }
 
+            _destroyPending = true;
+            Destroy(gameObject, 2f);
+        }
+
+        public void RestoreVisited()
+        {
+            _hasTriggered = true;
+            if (_activateOnStart != null) _activateOnStart.SetActive(true);
+        }
+
+        public void ResetTrigger()
+        {
+            _hasTriggered = false;
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
             PlayerMove player = other.GetComponentInParent<PlayerMove>();
 
             if (player == null)
@@ -60,7 +99,12 @@ namespace MIssionOfMercenary
                 return;
             }
 
+            bool firstVisit = !_hasTriggered;
             PlayDialogue();
+            if (firstVisit && _hasTriggered && player.TryGetComponent(out PlayerDeathSequence respawn))
+            {
+                respawn.RecordCheckpoint(this);
+            }
         }
     }
 }

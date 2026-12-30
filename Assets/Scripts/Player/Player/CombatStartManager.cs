@@ -13,6 +13,12 @@ namespace MIssionOfMercenary
 
         public bool HasStarted { get; private set; }
 
+        // 이미 끝낸 전투는 다시 시작하지 않는다.
+        public void RestoreCompleted()
+        {
+            HasStarted = true;
+        }
+
         void Reset()
         {
             GetComponent<BoxCollider>().isTrigger = true;

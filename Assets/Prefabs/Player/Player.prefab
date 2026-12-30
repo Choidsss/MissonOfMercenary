@@ -576,6 +576,24 @@ MonoBehaviour:
   _primaryWeapon: {fileID: 456440153435638232}
   _secondaryWeapon: {fileID: 1998516045955665941}
   _meleeWeapon: {fileID: 1957715090523696851}
+  _savableWeapons:
+  - {fileID: 11400000, guid: 78de8b5f2a93ee84d80169d6f2b4317d, type: 2}
+  - {fileID: 11400000, guid: 3044f1468e32d7a4785d0286aee0159e, type: 2}
+  - {fileID: 11400000, guid: 741cd9ae39052f4489491b7988e8f7ea, type: 2}
+  - {fileID: 11400000, guid: 667f78c4efd74bb4d82873ba6fc3fc9c, type: 2}
+  - {fileID: 11400000, guid: c005b16c5f64c814f8d84f7d0240e242, type: 2}
+  - {fileID: 11400000, guid: f57e645e1a32c0140a007e40b7f96a9d, type: 2}
+  - {fileID: 11400000, guid: e073d7c7a57d4ba4eb150bf44a6251c3, type: 2}
+  - {fileID: 11400000, guid: 696b54e17bde5e3478f16d3a0321f51c, type: 2}
+  - {fileID: 11400000, guid: 187919356b91d6944b5558faaf5cae07, type: 2}
+  - {fileID: 11400000, guid: eee0d8826a1d1d847bdd39f4a3c01002, type: 2}
+  - {fileID: 11400000, guid: 1bac5d2dbcb0f79419fae5d34b9f7f26, type: 2}
+  - {fileID: 11400000, guid: f5bcc1c53ceec5c4facb36089f579344, type: 2}
+  - {fileID: 11400000, guid: 2ab1970872fc7314899f0b8415f9376b, type: 2}
+  - {fileID: 11400000, guid: 0ec5d7050afc2b0469a49920796680fb, type: 2}
+  - {fileID: 11400000, guid: 0ed58237beeb16b4b866e534921ffe4e, type: 2}
+  - {fileID: 11400000, guid: 55af975e62a2e6f419d8842b47861dca, type: 2}
+  - {fileID: 11400000, guid: 0be7bc79e6f2c7447bfaebe6bf4bfd1e, type: 2}
 --- !u!114 &5665385604745818946
 MonoBehaviour:
   m_ObjectHideFlags: 0

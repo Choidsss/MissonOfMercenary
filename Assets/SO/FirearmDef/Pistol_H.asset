@@ -14,12 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _weaponPrefab: {fileID: 814340701941695064, guid: 65d4bfa286fab474b943deee58acedb1, type: 3}
   _weaponIcon: {fileID: 21300000, guid: 309f40ddd2d0f3844a40111475cc41a5, type: 3}
+  _fireSound: {fileID: 0}
   _weaponType: 3
   _aimType: 0
   _gunName: Pistol_H
   _damage: 15
   _magazineCapacity: 12
-  _range: 50
+  _totalAmmo: 210
+  _range: 1000
   _fireInterval: 0.2
   _defaultSpreadAngle: 0
   _aimSpreadAngle: 0

@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f3e15f0c72f40945b8c3eaab61c6898, type: 3}
+  m_Name: Run5
+  m_EditorClassIdentifier: 
+  _lines:
+  - _speaker: Sgt.H
+    _message: "\uD6C4...."
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12637548580864
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _speaker: Sgt.H
+    _message: "\uBBF8\uCE5C\uB188\uB4E4..."
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12637548580864
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _speaker: Sgt.H
+    _message: "\uC544\uC608 \uAE30\uC9C0\uB97C \uBC15\uC0B4\uC744 \uB0B4\uBC84\uB9AC\uB2E4\uB2C8"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12637548580864
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _speaker: Sgt.H
+    _message: "\uC560\uCD08\uC5D0 \uC774\uC815\uB3C4\uC758 \uD3ED\uC57D\uC744"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12637548580864
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _speaker: Sgt.H
+    _message: "\uC5B4\uB514\uC11C \uB09C\uAC70\uC57C?"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12637548580864
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

@@ -108,10 +108,20 @@ namespace MIssionOfMercenary
             }
 
             _isCleared = true;
-            if (!_clearDialoguePlayedByMission && _clearDialoguePlayer != null && _clearDialogue != null)
+            TryPlayClearDialogue(null);
+        }
+
+        public bool TryPlayClearDialogue(Action onCompleted)
+        {
+            if (_clearDialoguePlayedByMission || _clearDialoguePlayer == null || !_clearDialoguePlayer.isActiveAndEnabled ||
+                _clearDialogue == null || _clearDialogue.Lines.Count == 0)
             {
-                _clearDialoguePlayer.Play(_clearDialogue);
+                return false;
             }
+
+            _clearDialoguePlayedByMission = true;
+            _clearDialoguePlayer.Play(_clearDialogue, onCompleted);
+            return true;
         }
 
         public void StartSpawning()

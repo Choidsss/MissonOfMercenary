@@ -399,7 +399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _player: {fileID: 0}
-  _degree: 70
+  _degree: 80
   _eyeSightDistance: 10
   _backsideDegree: 70
   _backsideDistance: 3

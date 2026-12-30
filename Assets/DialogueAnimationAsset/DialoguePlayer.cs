@@ -10,6 +10,7 @@ namespace MIssionOfMercenary
         [SerializeField] AudioSource _voiceSource;
 
         Coroutine _playRoutine;
+        Action _pendingCompletion;
 
         public event Action<DialogueLine> LineStarted;
         public event Action<DialogueLine> LineEnded;
@@ -44,13 +45,26 @@ namespace MIssionOfMercenary
                 return;
             }
 
+            // 다른 대사에 끊겨도 이전 대사의 완료 처리(다음 목표 해금 등)는 잃지 않는다.
+            Action interruptedCompletion = _pendingCompletion;
             Stop();
-            _playRoutine = StartCoroutine(PlayRoutine(lines, onCompleted));
+            _pendingCompletion = onCompleted;
+            _playRoutine = StartCoroutine(PlayRoutine(lines));
+            interruptedCompletion?.Invoke();
+        }
+
+        // 대사를 바로 끝낸다. 끝까지 본 것과 같도록 완료 처리는 실행한다.
+        public void Skip()
+        {
+            Action skippedCompletion = _pendingCompletion;
+            Stop();
+            skippedCompletion?.Invoke();
         }
 
         public void Stop()
         {
             bool wasPlaying = _playRoutine != null;
+            _pendingCompletion = null;
             if(_playRoutine != null)
             {
                 StopCoroutine(_playRoutine);
@@ -75,7 +89,7 @@ namespace MIssionOfMercenary
             //LineEnded?.Invoke();
         }
 
-        IEnumerator PlayRoutine(IReadOnlyList<DialogueLine> lines, Action onCompleted)
+        IEnumerator PlayRoutine(IReadOnlyList<DialogueLine> lines)
         {
             foreach (DialogueLine line in lines)
             {
@@ -116,9 +130,17 @@ namespace MIssionOfMercenary
             }
 
             _playRoutine = null;
+            Action onCompleted = _pendingCompletion;
+            _pendingCompletion = null;
 
-            DialogueCompleted?.Invoke();
-            onCompleted?.Invoke();
+            try
+            {
+                DialogueCompleted?.Invoke();
+            }
+            finally
+            {
+                onCompleted?.Invoke();
+            }
         }
     }
 }

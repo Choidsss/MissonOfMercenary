@@ -151,8 +151,17 @@ namespace MIssionOfMercenary
             _isReloadMotionActive = isActive;
         }
 
+        void RestoreOutgoingWeaponPose(Transform nextWeapon)
+        {
+            if (_canAim && _aimingWeapon != null && _aimingWeapon != nextWeapon)
+            {
+                _aimingWeapon.SetLocalPositionAndRotation(_normalLocalPosition, _normalLocalRotation);
+            }
+        }
+
         public void SetCurrentWeapon(Transform weapon, Transform weaponAimPoint, bool canAim)
         {
+            RestoreOutgoingWeaponPose(weapon);
             _aimingWeapon = weapon;
             _weaponAimPoint = weaponAimPoint;
             _canAim = canAim && weapon != null && weaponAimPoint != null;

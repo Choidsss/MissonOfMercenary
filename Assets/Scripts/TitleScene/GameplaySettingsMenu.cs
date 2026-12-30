@@ -73,6 +73,11 @@ namespace MIssionOfMercenary
             Canvas canvas = canvasObject.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 100;
+            // 타이틀 설정창과 같은 기준으로 확대/축소해 해상도가 달라도 비율을 유지한다.
+            CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
             canvasObject.AddComponent<GameplaySettingsMenu>();
         }
 
@@ -96,7 +101,7 @@ namespace MIssionOfMercenary
 
             // *** Restore this mode's player before its first physics update.
             PlayerMove player = FindFirstObjectByType<PlayerMove>();
-            if (player != null && player.TryGetComponent(out _playerBody) && PlayerPrefs.HasKey(PositionKey))
+            if (gameObject.scene.name != MissionCheckpointSave.SceneName && player != null && player.TryGetComponent(out _playerBody) && PlayerPrefs.HasKey(PositionKey))
             {
                 SavedPlayerPose pose = JsonUtility.FromJson<SavedPlayerPose>(PlayerPrefs.GetString(PositionKey));
                 pose?.Restore(_playerBody);
@@ -115,7 +120,7 @@ namespace MIssionOfMercenary
 
         private void Update()
         {
-            if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (!IsMenuKeyTriggered())
             {
                 return;
             }
@@ -134,6 +139,17 @@ namespace MIssionOfMercenary
             {
                 OpenSettings();
             }
+        }
+
+        // 건너뛸 수 있는 연출 중에는 Esc를 짧게 눌렀다 뗐을 때만 설정창을 연다.
+        private bool IsMenuKeyTriggered()
+        {
+            if (!_isOpen && CutsceneSkip.IsSkippable)
+            {
+                return CutsceneSkip.LastTapFrame == Time.frameCount;
+            }
+
+            return Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
         }
 
         private void OpenSettings()

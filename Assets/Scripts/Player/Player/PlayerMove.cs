@@ -42,6 +42,9 @@ namespace MissionOfMercenary
 
         private void OnDisable()
         {
+            _move = Vector2.zero;
+            walkSpeed = 0f;
+            DoRun = false;
             _inputReader.OnMoveEvent -= HandledMove;
             _inputReader.OnRunToggleEvent -= HandledRunToggle;
             //_inputReader.OnshotEvent -= HandledShot;

@@ -40,6 +40,10 @@ namespace MIssionOfMercenary
         [SerializeField] GameObject _secondaryWeapon; //보조무기
         [SerializeField] GameObject _meleeWeapon; //근접무기
 
+        // 저장된 총 이름으로 프리팹을 찾을 때 사용한다. 새 총을 추가하면 여기에도 등록해야 한다.
+        [Header("Savable Weapons")]
+        [SerializeField] List<FirearmDefinition> _savableWeapons = new List<FirearmDefinition>();
+
         GameObject[] _weapons; //내가 들고있는 무기
         WeaponSlot _currentSlot; //현재 슬롯
         GameObject _equippedObject;
@@ -228,6 +232,153 @@ namespace MIssionOfMercenary
             }
         }
 
+        // 체크포인트에 저장할 현재 무기와 탄약 상태를 만든다.
+        public WeaponLoadout CaptureLoadout()
+        {
+            WeaponLoadout loadout = new WeaponLoadout { _currentSlot = _currentSlot };
+
+            for (int i = 0; i < _weapons.Length; i++)
+            {
+                GameObject weapon = _weapons[i];
+                if (weapon == null || !weapon.TryGetComponent(out IFirearm firearm) || firearm.Definition == null)
+                {
+                    continue;
+                }
+
+                WeaponState state = new WeaponState
+                {
+                    _slot = (WeaponSlot)i,
+                    _gunName = firearm.Definition.GunName,
+                    _loaded = firearm.Ammo.Loaded,
+                    _reserve = firearm.Ammo.Reserve
+                };
+
+                Transform recordedPose = weapon.transform.Find("TransformRemind");
+                if (recordedPose != null)
+                {
+                    state._hasPose = true;
+                    state._posePosition = recordedPose.localPosition;
+                    state._poseRotation = recordedPose.localRotation;
+                    state._poseScale = recordedPose.localScale;
+                }
+
+                loadout._weapons.Add(state);
+            }
+
+            return loadout;
+        }
+
+        // 저장된 무기와 탄약으로 되돌린다. dropCurrent가 true면 이후에 주운 총은 앞에 내려놓는다.
+        public void RestoreLoadout(WeaponLoadout loadout, bool dropCurrent)
+        {
+            if (loadout == null || loadout._weapons == null || loadout._weapons.Count == 0)
+            {
+                return;
+            }
+
+            // 진행 중이던 재장전이 복원한 탄약을 바꾸지 않도록 먼저 끈다.
+            if (_equippedObject != null)
+            {
+                _equippedObject.SetActive(false);
+            }
+
+            foreach (WeaponState state in loadout._weapons)
+            {
+                RestoreWeapon(state, dropCurrent);
+            }
+
+            EquipWeapon(loadout._currentSlot);
+        }
+
+        void RestoreWeapon(WeaponState state, bool dropCurrent)
+        {
+            int index = (int)state._slot;
+            if (index < 0 || index >= _weapons.Length)
+            {
+                return;
+            }
+
+            if (!IsSameGun(_weapons[index], state._gunName) && !ReplaceWithSavedGun(state, dropCurrent))
+            {
+                Debug.LogWarning($"저장된 무기를 복원하지 못했습니다: {state._gunName}. Savable Weapons 목록을 확인하세요.", this);
+                return;
+            }
+
+            _weapons[index].GetComponent<IFirearm>().Ammo.Restore(state._loaded, state._reserve);
+        }
+
+        bool IsSameGun(GameObject weapon, string gunName)
+        {
+            return weapon != null && weapon.TryGetComponent(out IFirearm firearm) &&
+                firearm.Definition != null && firearm.Definition.GunName == gunName;
+        }
+
+        bool ReplaceWithSavedGun(WeaponState state, bool dropCurrent)
+        {
+            FirearmDefinition definition = _savableWeapons.Find(item => item != null && item.GunName == state._gunName);
+            if (definition == null)
+            {
+                return false;
+            }
+
+            Transform recordedPose = null;
+            if (state._hasPose)
+            {
+                recordedPose = new GameObject("Saved Weapon Pose").transform;
+                recordedPose.SetLocalPositionAndRotation(state._posePosition, state._poseRotation);
+                recordedPose.localScale = state._poseScale;
+            }
+
+            bool isReplaced = TryReplacedWeapon(state._slot, definition.WeaponPrefab, transform.position + transform.forward,
+                transform.rotation, recordedPose, null, dropCurrent);
+
+            if (recordedPose != null)
+            {
+                Destroy(recordedPose.gameObject);
+            }
+
+            return isReplaced;
+        }
+
+        void DropWeapon(GameObject oldWeapon, Vector3 dropPosition, Quaternion dropRotation)
+        {
+            FirearmAmmo oldAmmo = oldWeapon.GetComponent<IFirearm>()?.Ammo;
+            EquippedWeaponDropData dropData = oldWeapon.GetComponentInChildren<EquippedWeaponDropData>(true);
+
+            if(dropData != null && dropData.DroppedWeaponPrefab != null)
+            {
+                GameObject dropped = Instantiate(dropData.DroppedWeaponPrefab, dropPosition, dropRotation);
+                DroppedWeapons pickup = dropped.GetComponentInChildren<DroppedWeapons>(true);
+                if (pickup != null)
+                {
+                    pickup.SavedAmmo = oldAmmo;
+                }
+            }
+            else
+            {
+                DroppedWeapons oldDroppedData = oldWeapon.GetComponentInChildren<DroppedWeapons>(true);
+
+                if(oldDroppedData != null)
+                {
+                    // *** 바닥에 겹치지 않도록 위에서 생성하고, 떨어뜨릴 설정을 마친 뒤 활성화한다.
+                    GameObject staging = new GameObject("Dropped Weapon Setup");
+                    staging.SetActive(false);
+                    GameObject droppedClone = Instantiate(oldWeapon, dropPosition + Vector3.up * 0.5f, dropRotation, staging.transform);
+                    droppedClone.SetActive(false);
+                    DroppedWeapons droppedCloneData = droppedClone.GetComponentInChildren<DroppedWeapons>(true);
+                    droppedCloneData.SavedAmmo = oldAmmo;
+                    droppedCloneData.SetDroppedState();
+                    droppedClone.transform.SetParent(null, true);
+                    droppedClone.SetActive(true);
+                    Destroy(staging);
+                }
+                else
+                {
+                    Debug.LogWarning($"{oldWeapon.name}: DroppedWeapons 또는 Dropped Weapon Prefab이 없습니다.", oldWeapon); 
+                }
+            }
+        }
+
         public void EquipPrimary()
         {
             EquipWeapon(WeaponSlot.Primary);
@@ -246,7 +397,7 @@ namespace MIssionOfMercenary
         // 새 무기를 비활성 상태로 생성한 뒤 Player 참조를 연결한다.
         // 연결 실패 시 새 인스턴스만 제거하며 기존 슬롯과 무기는 유지한다.
         // 연결 성공 후에는 기존 드롭 처리를 유지하고 새 무기를 장착한다. By Codex
-        bool ReplacedWeapon(WeaponSlot slot, GameObject newWeaponPrefab, Vector3 dropPosition, Quaternion dropRotation, Transform recordedPose, FirearmAmmo pickedAmmo)
+        bool ReplacedWeapon(WeaponSlot slot, GameObject newWeaponPrefab, Vector3 dropPosition, Quaternion dropRotation, Transform recordedPose, FirearmAmmo pickedAmmo, bool dropOldWeapon)
         {
             if (newWeaponPrefab == null || _weaponMount == null || _weaponContext == null)
             {
@@ -288,40 +439,9 @@ namespace MIssionOfMercenary
             {
                 // *** 재장전 중이면 기존 탄창을 원래 위치로 돌린 다음 바닥용 무기를 만든다.
                 oldWeapon.SetActive(false);
-                FirearmAmmo oldAmmo = oldWeapon.GetComponent<IFirearm>()?.Ammo;
-                EquippedWeaponDropData dropData = oldWeapon.GetComponentInChildren<EquippedWeaponDropData>(true);
-
-                if(dropData != null && dropData.DroppedWeaponPrefab != null)
+                if (dropOldWeapon)
                 {
-                    GameObject dropped = Instantiate(dropData.DroppedWeaponPrefab, dropPosition, dropRotation);
-                    DroppedWeapons pickup = dropped.GetComponentInChildren<DroppedWeapons>(true);
-                    if (pickup != null)
-                    {
-                        pickup.SavedAmmo = oldAmmo;
-                    }
-                }
-                else
-                {
-                    DroppedWeapons oldDroppedData = oldWeapon.GetComponentInChildren<DroppedWeapons>(true);
-
-                    if(oldDroppedData != null)
-                    {
-                        // *** 바닥에 겹치지 않도록 위에서 생성하고, 떨어뜨릴 설정을 마친 뒤 활성화한다.
-                        GameObject staging = new GameObject("Dropped Weapon Setup");
-                        staging.SetActive(false);
-                        GameObject droppedClone = Instantiate(oldWeapon, dropPosition + Vector3.up * 0.5f, dropRotation, staging.transform);
-                        droppedClone.SetActive(false);
-                        DroppedWeapons droppedCloneData = droppedClone.GetComponentInChildren<DroppedWeapons>(true);
-                        droppedCloneData.SavedAmmo = oldAmmo;
-                        droppedCloneData.SetDroppedState();
-                        droppedClone.transform.SetParent(null, true);
-                        droppedClone.SetActive(true);
-                        Destroy(staging);
-                    }
-                    else
-                    {
-                        Debug.LogWarning($"{oldWeapon.name}: DroppedWeapons 또는 Dropped Weapon Prefab이 없습니다.", oldWeapon); 
-                    }
+                    DropWeapon(oldWeapon, dropPosition, dropRotation);
                 }
 
                 Destroy(oldWeapon);
@@ -334,7 +454,7 @@ namespace MIssionOfMercenary
         // 변경: Player 참조, 장착 부모, 슬롯 범위와 무기 구성을 생성 전에 검사한다.
         // 검사를 통과하면 실제 교체 결과를 그대로 반환한다.
         // 픽업 호출부는 true일 때만 바닥 무기를 제거한다. By Codex
-        public bool TryReplacedWeapon(WeaponSlot slot, GameObject newWeaponPrefab, Vector3 droppedPosition, Quaternion dropRotation, Transform recordedPose = null, FirearmAmmo pickedAmmo = null)
+        public bool TryReplacedWeapon(WeaponSlot slot, GameObject newWeaponPrefab, Vector3 droppedPosition, Quaternion dropRotation, Transform recordedPose = null, FirearmAmmo pickedAmmo = null, bool dropOldWeapon = true)
         {
             int index = (int)slot;
 
@@ -355,7 +475,7 @@ namespace MIssionOfMercenary
                 return false;
             }
 
-            return ReplacedWeapon(slot, newWeaponPrefab, droppedPosition, dropRotation, recordedPose, pickedAmmo);
+            return ReplacedWeapon(slot, newWeaponPrefab, droppedPosition, dropRotation, recordedPose, pickedAmmo, dropOldWeapon);
         }
 
         // *** 자식 TransformRemind의 로컬 값을 무기의 장착 자세 값으로 사용한다.

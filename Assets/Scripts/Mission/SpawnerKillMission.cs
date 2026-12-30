@@ -19,9 +19,11 @@ namespace MIssionOfMercenary
         [Header("Mission Completion Dialogue")]
         [SerializeField] DialoguePlayer _completionDialoguePlayer;
         [SerializeField] DialogueSequence _completionDialogue;
+        [SerializeField] bool _destroyAfterCompletion;
+        [SerializeField] GameObject _nextObjective;
 
         KillMIssion _mission;
-        bool _completionDialoguePlayed;
+        bool _completionHandled;
 
         private void OnEnable()
         {
@@ -103,19 +105,59 @@ namespace MIssionOfMercenary
         }
 
         // *** Play once on completion; prevent the spawner's legacy dialogue from repeating.
-        void PlayCompletionDialogue()
+        void FinishMissionIfComplete()
         {
-            if (_completionDialoguePlayed || _mission == null || !_mission.IsComplete ||
-                _completionDialoguePlayer == null || _completionDialogue == null ||
-                !_completionDialoguePlayer.isActiveAndEnabled)
+            if (_completionHandled || _mission == null || !_mission.IsComplete)
             {
                 return;
             }
 
-            _completionDialoguePlayed = true;
-            _spawner.NotifyMissionDialoguePlayed();
-            _completionDialoguePlayer.Play(_completionDialogue);
+            _completionHandled = true;
+            // 완료 대사를 기다리지 않고 다음 목표를 바로 보여준다.
+            CompleteObjective();
+
+            if (_completionDialoguePlayer != null && _completionDialoguePlayer.isActiveAndEnabled &&
+                _completionDialogue != null && _completionDialogue.Lines.Count > 0)
+            {
+                _spawner.NotifyMissionDialoguePlayed();
+                _completionDialoguePlayer.Play(_completionDialogue);
+                return;
+            }
+
+            _spawner.TryPlayClearDialogue(null);
         }
+
+        // 저장된 완료 상태를 되돌려 전투가 다시 시작되지 않게 한다.
+        public void RestoreCompleted()
+        {
+            _completionHandled = true;
+            if (TryGetComponent(out CombatStartManager combatStart))
+            {
+                combatStart.RestoreCompleted();
+            }
+        }
+
+        void CompleteObjective()
+        {
+            if (this == null)
+            {
+                return;
+            }
+
+            MissionCheckpointSave.CompleteMission(gameObject);
+
+            if (_nextObjective != null)
+            {
+                _nextObjective.SetActive(true);
+                MissionCheckpointSave.Unlock(_nextObjective);
+            }
+
+            if (_destroyAfterCompletion)
+            {
+                Destroy(gameObject, 2f);
+            }
+        }
+
         void HandleEnemyDied(EnemyHealth enemy)
         {
             if (!_registEnemies.Remove(enemy))
@@ -125,7 +167,7 @@ namespace MIssionOfMercenary
 
             enemy.Died -= HandleEnemyDied;
             _mission.RegistKill();
-            PlayCompletionDialogue();
+            FinishMissionIfComplete();
         }
     }
 }

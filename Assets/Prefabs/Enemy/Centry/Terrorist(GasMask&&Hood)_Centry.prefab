@@ -209,7 +209,7 @@ MonoBehaviour:
   _attack: {fileID: 8595058170392017034}
   _turnSpeed: 180
   _fireAngle: 1
-  _engageDistance: 15
+  _engageDistance: 20
   _engageHalfAngle: 70
   _sightOffset: {x: 0, y: 1.5, z: 0}
   _playerSightOffset: {x: 0, y: 1, z: 0}

@@ -37,6 +37,11 @@ namespace MIssionOfMercenary
 
         private void Start()
         {
+            RestoreFullHealth();
+        }
+
+        public void RestoreFullHealth()
+        {
             _currentHealth = _maxHealth;
 
             HealthChanged?.Invoke(_currentHealth, _maxHealth);

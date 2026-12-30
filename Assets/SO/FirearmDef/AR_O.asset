@@ -20,7 +20,8 @@ MonoBehaviour:
   _gunName: AR_O
   _damage: 30
   _magazineCapacity: 30
-  _range: 300
+  _totalAmmo: 210
+  _range: 1000
   _fireInterval: 0.15
   _defaultSpreadAngle: 3.5
   _aimSpreadAngle: 0

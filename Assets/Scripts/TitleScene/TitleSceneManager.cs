@@ -68,6 +68,7 @@ namespace MIssionOfMercenary
         // 메인 미션의 저장 위치를 지우고 시작 지점에서 다시 시작한다. By_Codex
         public void RestartMission()
         {
+            MissionCheckpointSave.Clear();
             GameplaySettingsMenu.ClearSavedPlayerPosition(MAIN_SCENE_NAME);
             Time.timeScale = 1f;
             StartGame();

@@ -64,7 +64,10 @@ namespace MIssionOfMercenary
             bool isInsideWeaponRange = Vector3.Distance(transform.position, playerPosition) <= GetComponent<EnemyAttack>().AttackRange;
             bool isBlocked = IsBlockedByObtacles(playerPosition);
 
-            if (isInsideWeaponRange || isInSight && !isBlocked)
+            // 처음 발견할 때는 전방 시야각 안이어야 하고, 이미 발견한 상태라면 사거리 안에서 계속 추적한다.
+            bool isWeaponRangeDetected = isInsideWeaponRange && (wasDetected || fov <= _degree);
+
+            if (isWeaponRangeDetected || isInSight && !isBlocked)
             {
                 Debug.Log($"InSight");
                 _isDetected = true;

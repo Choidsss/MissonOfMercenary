@@ -5,6 +5,7 @@ namespace MIssionOfMercenary
     public enum WeaponType
     {
         AR,
+        MG,
         SG,
         SR,
         HG,

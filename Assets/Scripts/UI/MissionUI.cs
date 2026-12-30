@@ -69,6 +69,19 @@ namespace MIssionOfMercenary
             _localizedProgress.StringChanged += UpdateProgressText;
         }
 
+        // 부활한 뒤 진행 중인 미션과 현재 처치 수를 다시 보여준다.
+        public void ShowCurrentMission()
+        {
+            if (_mission == null || _mission.IsComplete)
+            {
+                return;
+            }
+
+            _missionPanel.SetActive(true);
+            PlayEnterAnimation();
+            Refresh();
+        }
+
         private void OnDestroy()
         {
             ClearMission();

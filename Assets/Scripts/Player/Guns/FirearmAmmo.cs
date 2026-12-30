@@ -36,6 +36,12 @@ namespace MIssionOfMercenary
             Reserve -= rounds;
         }
 
+        public void Restore(int loaded, int reserve)
+        {
+            Loaded = Mathf.Clamp(loaded, 0, _capacity);
+            Reserve = Mathf.Max(0, reserve);
+        }
+
         public void CopyFrom(FirearmAmmo previous)
         {
             Loaded = previous.Loaded;

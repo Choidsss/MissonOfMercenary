@@ -21,7 +21,7 @@ MonoBehaviour:
   _damage: 50
   _magazineCapacity: 6
   _totalAmmo: 60
-  _range: 50
+  _range: 1000
   _fireInterval: 0.2
   _defaultSpreadAngle: 0
   _aimSpreadAngle: 0
