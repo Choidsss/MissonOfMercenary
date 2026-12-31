@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace MIssionOfMercenary
 {
-    // 컨테이너가 무너질 때 폭발시키고, 연출이 끝나면 지정한 위치에서 차례대로 폭발을 일으킨다.
+    // 컨테이너 주변을 폭발시켜 길을 막는 연출을 만들고, 연출이 끝나면 지정한 위치 중 무작위로 폭발을 일으킨다.
     public class EscapeExplosions : MonoBehaviour
     {
         [Header("Explosion")]
@@ -14,7 +14,8 @@ namespace MIssionOfMercenary
 
         [Header("Explosion Sound")]
         [SerializeField] AudioClip _explosionSound;
-        [SerializeField, Range(0f, 1f)] float _volume = 1f;
+        // 1이 원본 크기이고, 2면 근처에서 총소리의 약 1.5배로 들린다.
+        [SerializeField, Range(0f, 4f)] float _loudness = 2f;
         [SerializeField, Min(1f)] float _soundDistance = 150f;
 
         // 폭발 중심에서 최대 피해를 주고, 반경 끝으로 갈수록 줄어든다.
@@ -28,18 +29,22 @@ namespace MIssionOfMercenary
         [SerializeField, Min(0.1f)] float _shakeDistance = 40f;
         [SerializeField, Range(0f, 1f)] float _minShakeStrength = 0.3f;
 
+        // 컨테이너 주변의 폭발 위치. 이 폭발에 밀려 컨테이너가 떨어지며 길을 막는다.
         [Header("Container Collapse")]
         [SerializeField] List<Transform> _collapsePoints = new List<Transform>();
         [SerializeField, Min(0f)] float _collapseDelay = 28f / 60f;
 
-        // 리스트의 위에서부터 순서대로 하나씩 터진다.
+        // 플레이어 근처의 지점 중 하나를 무작위로 골라 계속 터트린다.
         [Header("Escape")]
         [SerializeField] List<Transform> _escapePoints = new List<Transform>();
         [SerializeField, Min(0f)] float _firstDelay = 0.5f;
         [SerializeField, Min(0.1f)] float _interval = 2f;
-        [SerializeField] bool _isLooping = true;
+        [SerializeField, Min(1f)] float _nearDistance = 45f;
         [SerializeField] DialogueTrigger _stopTrigger;
 
+        const int MIN_CANDIDATE_COUNT = 2;
+
+        readonly List<Transform> _candidates = new List<Transform>();
         Coroutine _routine;
         PlayerHealth _playerHealth;
 
@@ -93,7 +98,8 @@ namespace MIssionOfMercenary
 
             foreach (Transform point in _collapsePoints)
             {
-                Explode(point);
+                // 여러 곳이 동시에 터지므로 소리 크기를 나눈다.
+                Explode(point, _loudness / _collapsePoints.Count);
             }
 
             _routine = null;
@@ -103,28 +109,63 @@ namespace MIssionOfMercenary
         {
             yield return new WaitForSeconds(_firstDelay);
 
-            int index = 0;
-            while (index < _escapePoints.Count)
+            Transform point = null;
+            while (true)
             {
-                if (Explode(_escapePoints[index]))
+                point = GetNearbyPoint(point);
+                if (Explode(point, _loudness))
                 {
-                    AffectPlayer(_escapePoints[index].position);
-                }
-
-                index++;
-
-                if (_isLooping && index >= _escapePoints.Count)
-                {
-                    index = 0;
+                    AffectPlayer(point.position);
                 }
 
                 yield return new WaitForSeconds(_interval);
             }
-
-            _routine = null;
         }
 
-        private bool Explode(Transform point)
+        // 플레이어 근처 지점 중 바로 전에 터진 곳을 빼고 무작위로 고른다.
+        private Transform GetNearbyPoint(Transform previousPoint)
+        {
+            _candidates.Clear();
+            foreach (Transform point in _escapePoints)
+            {
+                if (point != null) _candidates.Add(point);
+            }
+
+            PlayerHealth player = FindPlayer();
+            if (player != null)
+            {
+                Vector3 center = player.transform.position;
+                _candidates.Sort((a, b) => (a.position - center).sqrMagnitude.CompareTo((b.position - center).sqrMagnitude));
+
+                // 근처에 지점이 부족하면 가장 가까운 지점들을 사용해 폭발이 끊기지 않게 한다.
+                int count = Mathf.Min(MIN_CANDIDATE_COUNT, _candidates.Count);
+                while (count < _candidates.Count && Vector3.Distance(_candidates[count].position, center) <= _nearDistance)
+                {
+                    count++;
+                }
+
+                _candidates.RemoveRange(count, _candidates.Count - count);
+            }
+
+            if (_candidates.Count > 1)
+            {
+                _candidates.Remove(previousPoint);
+            }
+
+            return _candidates.Count > 0 ? _candidates[Random.Range(0, _candidates.Count)] : null;
+        }
+
+        private PlayerHealth FindPlayer()
+        {
+            if (_playerHealth == null)
+            {
+                _playerHealth = FindFirstObjectByType<PlayerHealth>();
+            }
+
+            return _playerHealth;
+        }
+
+        private bool Explode(Transform point, float loudness)
         {
             if (point == null || _explosionPrefabs.Count == 0)
             {
@@ -139,51 +180,55 @@ namespace MIssionOfMercenary
 
             GameObject explosion = Instantiate(prefab, point.position, point.rotation);
             explosion.transform.localScale *= _explosionScale;
-            PlaySound(explosion);
+            PlaySound(explosion, loudness);
             Destroy(explosion, _lifeTime);
             return true;
         }
 
         private void AffectPlayer(Vector3 explosionPosition)
         {
-            if (_playerHealth == null)
-            {
-                _playerHealth = FindFirstObjectByType<PlayerHealth>();
-            }
-
-            if (_playerHealth == null || _playerHealth.CurrentHealth <= 0)
+            PlayerHealth player = FindPlayer();
+            if (player == null || player.CurrentHealth <= 0)
             {
                 return;
             }
 
-            float distance = Vector3.Distance(_playerHealth.transform.position, explosionPosition);
+            float distance = Vector3.Distance(player.transform.position, explosionPosition);
+            if (distance < _damageRadius)
+            {
+                player.PlayerChangeHealth(Mathf.CeilToInt(_maxDamage * (1f - distance / _damageRadius)));
+            }
 
-            if (_playerHealth.TryGetComponent(out CameraShaker cameraShaker))
+            // 피격 흔들림이 폭발 흔들림을 덮어쓰지 않도록 피해를 준 다음에 흔든다.
+            if (player.CurrentHealth > 0 && player.TryGetComponent(out CameraShaker cameraShaker))
             {
                 float strength = Mathf.Lerp(1f, _minShakeStrength, distance / _shakeDistance);
                 cameraShaker.StartShake(_shakeProfile, strength);
             }
-
-            if (distance < _damageRadius)
-            {
-                _playerHealth.PlayerChangeHealth(Mathf.CeilToInt(_maxDamage * (1f - distance / _damageRadius)));
-            }
         }
 
-        private void PlaySound(GameObject explosion)
+        // AudioSource 하나의 음량은 1을 넘을 수 없으므로, 더 크게 낼 때는 여러 개를 겹쳐 재생한다.
+        private void PlaySound(GameObject explosion, float loudness)
         {
-            if (_explosionSound == null)
+            if (_explosionSound == null || loudness <= 0f)
             {
                 return;
             }
 
-            AudioSource source = explosion.AddComponent<AudioSource>();
-            source.clip = _explosionSound;
-            source.volume = _volume;
-            source.spatialBlend = 1f;
-            source.minDistance = _soundDistance * 0.1f;
-            source.maxDistance = _soundDistance;
-            source.Play();
+            int count = Mathf.CeilToInt(loudness);
+            for (int i = 0; i < count; i++)
+            {
+                AudioSource source = explosion.AddComponent<AudioSource>();
+                source.clip = _explosionSound;
+                source.volume = loudness / count;
+                source.priority = 0;
+                source.dopplerLevel = 0f;
+                source.spatialBlend = 1f;
+                // 근처 폭발은 거리로 작아지지 않게 한다.
+                source.minDistance = _nearDistance;
+                source.maxDistance = Mathf.Max(_soundDistance, _nearDistance + 1f);
+                source.Play();
+            }
         }
 
         private void OnDrawGizmosSelected()
@@ -194,15 +239,12 @@ namespace MIssionOfMercenary
                 if (point != null) Gizmos.DrawWireSphere(point.position, 1.5f);
             }
 
-            // 터지는 순서를 선으로 이어서 보여준다.
+            // 탈출 폭발의 피해 반경을 보여준다.
             Gizmos.color = Color.yellow;
-            Transform previous = null;
             foreach (Transform point in _escapePoints)
             {
                 if (point == null) continue;
                 Gizmos.DrawWireSphere(point.position, _damageRadius);
-                if (previous != null) Gizmos.DrawLine(previous.position, point.position);
-                previous = point;
             }
         }
 
@@ -212,7 +254,7 @@ namespace MIssionOfMercenary
 
         const string SHAKE_PROFILE_PATH = "Assets/SO/CameraShakerEscape.asset";
 
-        // 컴포넌트를 처음 추가할 때 기본 프리팹, 소리, 컨테이너 위치를 채운다.
+        // 컴포넌트를 처음 추가할 때 기본 프리팹, 소리, 흔들림 SO, 멈추는 지점을 채운다.
         private void Reset()
         {
             _explosionPrefabs.Clear();
@@ -228,13 +270,6 @@ namespace MIssionOfMercenary
             foreach (DialogueTrigger trigger in FindObjectsByType<DialogueTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
                 if (trigger.name == "End") _stopTrigger = trigger;
-            }
-
-            _collapsePoints.Clear();
-            foreach (Transform item in FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-            {
-                // 연출 화면의 좌우에 쌓인 컨테이너 더미의 아래쪽 컨테이너.
-                if (item.name == "Container2 (17)_Drop" || item.name == "Container3 (27)_Drop") _collapsePoints.Add(item);
             }
         }
 #endif
