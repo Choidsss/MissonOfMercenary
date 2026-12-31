@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Playables;
+using System.Collections;
 using System.Collections.Generic;
 
 namespace MIssionOfMercenary
@@ -31,6 +32,20 @@ namespace MIssionOfMercenary
         {
             _dialogueTrigger = GetComponent<DialogueTrigger>();
             _cutsceneSkip = gameObject.AddComponent<CutsceneSkip>();
+        }
+
+        // 연출을 이미 본 저장에서 이어 하면 컨테이너가 무너져 길이 막힌 상태로 시작한다.
+        private IEnumerator Start()
+        {
+            // 저장된 진행 상태가 모두 복원될 때까지 기다린다.
+            yield return null;
+
+            if (_dialogueTrigger.HasTriggered && !_isViewing)
+            {
+                _director.Play();
+                _director.time = _director.duration;
+                _director.Evaluate();
+            }
         }
 
         private void OnEnable()

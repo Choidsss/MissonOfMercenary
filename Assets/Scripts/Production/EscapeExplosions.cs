@@ -66,6 +66,20 @@ namespace MIssionOfMercenary
             StopExplosions();
         }
 
+        // 탈출 도중의 저장에서 이어 하면 컨테이너 연출이 다시 나오지 않으므로 여기서 폭발을 이어간다.
+        private IEnumerator Start()
+        {
+            // 저장된 진행 상태가 모두 복원될 때까지 기다린다.
+            yield return null;
+
+            bool isEscaping = TryGetComponent(out DialogueTrigger startTrigger) && startTrigger.HasTriggered;
+            bool isEnding = _stopTrigger != null && _stopTrigger.HasTriggered;
+            if (isEscaping && !isEnding && _routine == null)
+            {
+                BeginEscape();
+            }
+        }
+
         public void PlayCollapse()
         {
             StopExplosions();
