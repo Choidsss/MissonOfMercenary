@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _lines:
   - _speaker: Terrorist
-    _message: "\uC7E4\uB4E4\uC740 \uB204\uAD6C\uC57C?"
+    _message: "\uBB50\uC57C? \uC800\uB188\uB4E4\uC740 \uB204\uAD6C\uC57C?"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
@@ -55,7 +55,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC5BC\uB9C8 \uC548\uB418\uB124"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -69,7 +69,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC804\uBD80 \uCC98\uB9AC\uD558\uACE0 \uAC04\uB2E4"
     _voiceClip: {fileID: 0}
     _displayDuration: 1

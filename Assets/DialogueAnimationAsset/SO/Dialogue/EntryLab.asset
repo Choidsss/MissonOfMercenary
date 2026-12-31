@@ -27,7 +27,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uBC29\uC2EC\uD558\uC9C0\uB9C8"
     _voiceClip: {fileID: 0}
     _displayDuration: 1

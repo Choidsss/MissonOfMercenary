@@ -20,3 +20,5 @@ MonoBehaviour:
     _color: {r: 0, g: 0.8106227, b: 1, a: 1}
   - _speakerName: Terrorist
     _color: {r: 1, g: 0.10423423, b: 0, a: 1}
+  - _speakerName: Cpt.H
+    _color: {r: 0, g: 0.86389875, b: 1, a: 1}

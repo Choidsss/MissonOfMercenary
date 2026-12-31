@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 324544423792640
-    m_Localized: MouseSensitivity
+    m_Localized: Mouse Sensitivity
     m_Metadata:
       m_Items: []
   - m_Id: 327590587404288
@@ -39,11 +39,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 327898172493824
-    m_Localized: MainGame
+    m_Localized: Main Game
     m_Metadata:
       m_Items: []
   - m_Id: 327995190939648
-    m_Localized: AimMode
+    m_Localized: Aim Mode
     m_Metadata:
       m_Items: []
   - m_Id: 328039285657600
@@ -51,7 +51,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 328069719527424
-    m_Localized: QuitGame
+    m_Localized: Quit Game
     m_Metadata:
       m_Items: []
   - m_Id: 328631785623552

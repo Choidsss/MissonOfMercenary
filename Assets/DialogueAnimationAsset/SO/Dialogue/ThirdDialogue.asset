@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ThirdDialogue
   m_EditorClassIdentifier: 
   _lines:
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uD074\uB9AC\uC5B4"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -41,7 +41,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uD14C\uB7EC\uC870\uC9C1 \uAC19\uC544 \uBCF4\uC774\uB294\uB370..."
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -55,7 +55,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC6B0\uB9AC\uCABD \uC5B8\uC5B4\uB294 \uC544\uB2C8\uC5C8\uC5B4"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -83,7 +83,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uAE00\uC384...\uC77C\uC774 \uC0DD\uAC01\uBCF4\uB2E4 \uCEE4\uC9C0\uACA0\uB294\uB370"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -97,8 +97,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
-    _message: "\uC548\uCABD\uC5D0 \uBB54\uAC00 \uB354 \uC788\uC744\uAC70\uC57C "
+  - _speaker: Cpt.H
+    _message: "\uC548\uCABD\uC5D0 \uBB54\uAC00 \uB354 \uC788\uC744\uAC70\uC57C"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
@@ -111,8 +111,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
-    _message: "\uC774\uB3D9\uD55C\uB2E4 "
+  - _speaker: Cpt.H
+    _message: "\uC774\uB3D9\uD55C\uB2E4"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1

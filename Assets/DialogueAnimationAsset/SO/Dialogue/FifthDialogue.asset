@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: FifthDialogue
   m_EditorClassIdentifier: 
   _lines:
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC7A0\uAE50"
     _voiceClip: {fileID: 0}
-    _displayDuration: 0.6
+    _displayDuration: 1
     _delayAfter: 0.6
     _localizedMessage:
       m_TableReference:
@@ -27,10 +27,10 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "xx, \uC800\uAC8C \uBB50\uC57C?"
     _voiceClip: {fileID: 0}
-    _displayDuration: 0.6
+    _displayDuration: 1
     _delayAfter: 0.6
     _localizedMessage:
       m_TableReference:
@@ -42,7 +42,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
   - _speaker: Player
-    _message: "\uC800\uAC70 \uC800\uAC70 \uACF5\uACA9\uC6A9 \uD734\uBA38\uB178\uC774\uB4DC\uC785\uB2C8\uAE4C?"
+    _message: "\uACF5\uACA9\uC6A9 \uB85C\uBD07\uC785\uB2C8\uAE4C?"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
@@ -55,10 +55,10 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC5B4\uC774\uAC00 \uC5C6\uAD70."
     _voiceClip: {fileID: 0}
-    _displayDuration: 0.5
+    _displayDuration: 1
     _delayAfter: 0.5
     _localizedMessage:
       m_TableReference:
@@ -83,8 +83,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
-    _message: "\uAC74\uBB3C\uC5D0\uC11C \uB098\uC62C\uB54C\uAC00 \uC704\uD5D8\uD574"
+  - _speaker: Cpt.H
+    _message: "\uB2F9\uC5F0\uD55C\uAC78 \uBB3B\uC9C0\uB9C8\uB77C"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
@@ -97,8 +97,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
-    _message: "\uC804\uBD80 \uCC98\uB9AC\uD55C\uB2E4 "
+  - _speaker: Cpt.H
+    _message: "\uC804\uBD80 \uCC98\uB9AC\uD55C\uB2E4"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
@@ -112,7 +112,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
   - _speaker: Player
-    _message: "\uC5B4\uB5BB\uAC8C\uC694?"
+    _message: "\uC800\uAC78 \uB9D0\uC785\uB2C8\uAE4C?"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
@@ -125,8 +125,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
-    _message: "\uB4B7\uBD80\uBD84\uC5D0 \uC804\uC6D0\uC7A5\uCE58\uB97C \uB178\uB824 "
+  - _speaker: Cpt.H
+    _message: "\uB4B7\uBD80\uBD84\uC5D0 \uC804\uC6D0\uC7A5\uCE58\uAC00 \uBCF4\uC774\uB294\uAD70"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
@@ -139,9 +139,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
-    _message: "\uC544\uB2C8\uBA74 \uCD1D\uC744 \uCD5C\uB300\uD55C \uBA38\uB9AC\uCABD\uC73C\uB85C
-      \uC3D8\uB358\uAC00"
+  - _speaker: Cpt.H
+    _message: "\uB4A4\uC5D0\uC11C \uBAB0\uB798 \uC811\uADFC\uD574 \uC800\uAC78 \uB178\uB9B0\uB2E4"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
@@ -154,8 +153,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
-    _message: "\uC544\uB9C8 \uD55C\uD0C4\uCC3D \uB2E4 \uC4F0\uBA74 \uB418\uAE34 \uD560\uAC70\uB2E4 "
+  - _speaker: Cpt.H
+    _message: "\uC544\uB2C8\uBA74 \uC67C\uCABD\uC5D0"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1
@@ -164,6 +163,62 @@ MonoBehaviour:
         m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
       m_TableEntryReference:
         m_KeyId: 12638278389770
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _speaker: Cpt.H
+    _message: "\uBCF4\uAE09\uD488\uB4E4\uB85C \uC2F8\uC6CC\uBCF4\uB358\uAC00"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12640841110000
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _speaker: Cpt.H
+    _message: "\uC54C\uC544\uC11C \uC798 \uC120\uD0DD\uD574\uB77C"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12640841110001
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _speaker: Cpt.H
+    _message: "\uCC38\uACE0\uB85C \uC800\uB188\uB4E4\uC740"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12640841110002
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _speaker: Cpt.H
+    _message: "\uC18C\uB9AC\uB3C4 \uB4E3\uB294\uAC70 \uAC19\uC73C\uB2C8 \uC870\uC2EC\uD558\uACE0"
+    _voiceClip: {fileID: 0}
+    _displayDuration: 1
+    _delayAfter: 1
+    _localizedMessage:
+      m_TableReference:
+        m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
+      m_TableEntryReference:
+        m_KeyId: 12640841110003
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0

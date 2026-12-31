@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Run1
   m_EditorClassIdentifier: 
   _lines:
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC67C\uCABD \uAE38\uB85C!!"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -22,7 +22,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
       m_TableEntryReference:
-        m_KeyId: 12637548580864
+        m_KeyId: 12640841110009
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0

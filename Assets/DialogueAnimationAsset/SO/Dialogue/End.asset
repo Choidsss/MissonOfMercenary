@@ -41,7 +41,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uD558\uB098 \uC788\uC796\uC544."
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -50,12 +50,12 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
       m_TableEntryReference:
-        m_KeyId: 12637548580865
+        m_KeyId: 12637548580866
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uD14C\uB7EC\uB9AC\uC2A4\uD2B8\uB4E4."
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -64,12 +64,12 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
       m_TableEntryReference:
-        m_KeyId: 12637548580865
+        m_KeyId: 12637548580867
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uBC18\uB4DC\uC2DC \uCC3E\uC544\uB0B8\uB2E4..."
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -78,7 +78,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
       m_TableEntryReference:
-        m_KeyId: 12637548580865
+        m_KeyId: 12637548580868
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0

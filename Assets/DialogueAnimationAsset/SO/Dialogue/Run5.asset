@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Run5
   m_EditorClassIdentifier: 
   _lines:
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uD6C4...."
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -22,12 +22,12 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
       m_TableEntryReference:
-        m_KeyId: 12637548580864
+        m_KeyId: 12640841110013
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uBBF8\uCE5C\uB188\uB4E4..."
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -36,12 +36,12 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
       m_TableEntryReference:
-        m_KeyId: 12637548580864
+        m_KeyId: 12640841110014
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC544\uC608 \uAE30\uC9C0\uB97C \uBC15\uC0B4\uC744 \uB0B4\uBC84\uB9AC\uB2E4\uB2C8"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -50,12 +50,12 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
       m_TableEntryReference:
-        m_KeyId: 12637548580864
+        m_KeyId: 12640841110015
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC560\uCD08\uC5D0 \uC774\uC815\uB3C4\uC758 \uD3ED\uC57D\uC744"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -64,12 +64,12 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
       m_TableEntryReference:
-        m_KeyId: 12637548580864
+        m_KeyId: 12640841110016
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC5B4\uB514\uC11C \uB09C\uAC70\uC57C?"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -78,7 +78,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:46d58f1f13cfa244e863e2f6e71b8fd4
       m_TableEntryReference:
-        m_KeyId: 12637548580864
+        m_KeyId: 12640841110017
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0

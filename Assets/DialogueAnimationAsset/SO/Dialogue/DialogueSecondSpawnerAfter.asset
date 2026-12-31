@@ -27,7 +27,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC548\uC5D0 \uC788\uB358 \uC794\uB2F9\uB4E4\uC774\uC57C."
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -41,7 +41,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC18C\uB9AC\uB97C \uB4E3\uACE0 \uB098\uC654\uB098\uBCF4\uAD70."
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -69,8 +69,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
-    _message: "\uADF8\uB7EC\uAE38 \uBC14\uB798\uC57C\uC9C0.\n"
+  - _speaker: Cpt.H
+    _message: "\uADF8\uB7EC\uAE38 \uBC14\uB798\uC57C\uC9C0."
     _voiceClip: {fileID: 0}
     _displayDuration: 1
     _delayAfter: 1

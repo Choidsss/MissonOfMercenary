@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SixthDialogue
   m_EditorClassIdentifier: 
   _lines:
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC801\uC774\uB2E4!"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
@@ -27,7 +27,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _speaker: Sgt.H
+  - _speaker: Cpt.H
     _message: "\uC548\uC5D0 \uC788\uB358 \uB188\uB4E4\uC774\uC57C!"
     _voiceClip: {fileID: 0}
     _displayDuration: 1
