@@ -25,6 +25,8 @@ namespace MIssionOfMercenary
 
         private void Start()
         {
+            // 불타는 소리는 설정창의 효과음 크기를 따른다.
+            gameObject.AddComponent<SoundCategoryGroup>();
             _playerHealth = FindFirstObjectByType<PlayerHealth>();
             foreach (Transform fire in transform)
             {

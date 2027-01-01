@@ -70,6 +70,114 @@ MonoBehaviour:
     m_Localized: Reset
     m_Metadata:
       m_Items: []
+  - m_Id: 2876559607730176
+    m_Localized: Sound Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644736
+    m_Localized: Key Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644737
+    m_Localized: Master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644738
+    m_Localized: Guns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644739
+    m_Localized: Background
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644740
+    m_Localized: Footsteps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644741
+    m_Localized: Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644742
+    m_Localized: Forward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644743
+    m_Localized: Backward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644744
+    m_Localized: Left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644745
+    m_Localized: Right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644746
+    m_Localized: Fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644747
+    m_Localized: Aim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644748
+    m_Localized: Pick Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644749
+    m_Localized: Assassinate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644750
+    m_Localized: Reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644751
+    m_Localized: 'Press a key (ESC: Cancel)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644752
+    m_Localized: This key is already in use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2879211196387328
+    m_Localized: Help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2879211234136064
+    m_Localized: '1. Robot enemies can see far. Approach only when they have clearly
+      turned their backs to you.
+
+
+      2. You cannot assassinate while running.
+      Behind the enemy, make sure you are walking, then press the assassinate button
+      repeatedly.
+
+
+      3. When facing patrol robots in the main game, search the area carefully. There are supplies to find.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2879211234136065
+    m_Localized: '<align=center>Default Keys</align>
+
+      <pos=4%>Move<pos=25%>W
+      A S D<pos=54%>Reload<pos=78%>R
+
+      <pos=4%>Run<pos=25%>Shift<pos=54%>Fire
+      Mode<pos=78%>V
+
+      <pos=4%>Fire<pos=25%>Mouse Left<pos=54%>Pick Up<pos=78%>E
+
+      <pos=4%>Aim<pos=25%>Mouse
+      Right<pos=54%>Supply Ammo<pos=78%>G
+
+      <pos=4%>Weapons<pos=25%>1, 2, 3<pos=54%>Assassinate<pos=78%>F
+
+      <pos=4%>Settings<pos=25%>ESC'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

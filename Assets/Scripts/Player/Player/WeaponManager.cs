@@ -48,6 +48,10 @@ namespace MIssionOfMercenary
         WeaponSlot _currentSlot; //현재 슬롯
         GameObject _equippedObject;
 
+        // 씬에 놓여 있던 총은 주워도 삭제하지 않고 숨겨 두어 체크포인트로 돌아갈 때 다시 보여준다.
+        readonly List<DroppedWeapons> _takenSceneWeapons = new List<DroppedWeapons>();
+        readonly List<DroppedWeapons> _playerDroppedWeapons = new List<DroppedWeapons>();
+
         public Knife WeaponKnife { get { return _knife; } }
         public IFirearm Weapon { get { return _weapon; } }
         // *** 발사 방식이 바뀌면 UI에 현재 방식을 알려준다.
@@ -245,33 +249,166 @@ namespace MIssionOfMercenary
                     continue;
                 }
 
-                WeaponState state = new WeaponState
-                {
-                    _slot = (WeaponSlot)i,
-                    _gunName = firearm.Definition.GunName,
-                    _loaded = firearm.Ammo.Loaded,
-                    _reserve = firearm.Ammo.Reserve
-                };
-
-                Transform recordedPose = weapon.transform.Find("TransformRemind");
-                if (recordedPose != null)
-                {
-                    state._hasPose = true;
-                    state._posePosition = recordedPose.localPosition;
-                    state._poseRotation = recordedPose.localRotation;
-                    state._poseScale = recordedPose.localScale;
-                }
-
-                loadout._weapons.Add(state);
+                loadout._weapons.Add(CreateWeaponState((WeaponSlot)i, weapon.transform, firearm.Definition, firearm.Ammo));
             }
 
+            CaptureGroundWeapons(loadout);
             return loadout;
         }
 
-        // 저장된 무기와 탄약으로 되돌린다. dropCurrent가 true면 이후에 주운 총은 앞에 내려놓는다.
-        public void RestoreLoadout(WeaponLoadout loadout, bool dropCurrent)
+        WeaponState CreateWeaponState(WeaponSlot slot, Transform weapon, FirearmDefinition definition, FirearmAmmo ammo)
         {
-            if (loadout == null || loadout._weapons == null || loadout._weapons.Count == 0)
+            WeaponState state = new WeaponState
+            {
+                _slot = slot,
+                _gunName = definition.GunName,
+                _loaded = ammo.Loaded,
+                _reserve = ammo.Reserve
+            };
+
+            Transform recordedPose = weapon.Find("TransformRemind");
+            if (recordedPose != null)
+            {
+                state._hasPose = true;
+                state._posePosition = recordedPose.localPosition;
+                state._poseRotation = recordedPose.localRotation;
+                state._poseScale = recordedPose.localScale;
+            }
+
+            return state;
+        }
+
+        void CaptureGroundWeapons(WeaponLoadout loadout)
+        {
+            foreach (DroppedWeapons weapon in _takenSceneWeapons)
+            {
+                if (weapon != null)
+                {
+                    loadout._takenSceneWeapons.Add(GetScenePath(weapon.transform));
+                }
+            }
+
+            foreach (DroppedWeapons weapon in _playerDroppedWeapons)
+            {
+                if (weapon == null || !weapon.TryGetComponent(out IFirearm firearm) || firearm.Definition == null)
+                {
+                    continue;
+                }
+
+                loadout._groundWeapons.Add(new GroundWeaponState
+                {
+                    _weapon = CreateWeaponState(weapon.Slot, weapon.transform, firearm.Definition, weapon.SavedAmmo ?? firearm.Ammo),
+                    _position = weapon.transform.position,
+                    _rotation = weapon.transform.rotation,
+                    _scale = weapon.transform.localScale
+                });
+            }
+        }
+
+        // 주운 총을 바닥에서 치운다. 씬에 놓여 있던 총은 되돌릴 수 있도록 숨기기만 한다.
+        public void RemoveFromGround(DroppedWeapons weapon)
+        {
+            weapon.gameObject.SetActive(false);
+
+            if (_playerDroppedWeapons.Remove(weapon))
+            {
+                Destroy(weapon.gameObject);
+                return;
+            }
+
+            _takenSceneWeapons.Add(weapon);
+        }
+
+        // 바닥에 놓인 총을 체크포인트 때의 상태로 되돌린다.
+        void RestoreGroundWeapons(WeaponLoadout loadout)
+        {
+            foreach (DroppedWeapons weapon in _playerDroppedWeapons)
+            {
+                if (weapon != null)
+                {
+                    weapon.gameObject.SetActive(false);
+                    Destroy(weapon.gameObject);
+                }
+            }
+            _playerDroppedWeapons.Clear();
+
+            foreach (DroppedWeapons weapon in _takenSceneWeapons)
+            {
+                if (weapon != null)
+                {
+                    weapon.gameObject.SetActive(true);
+                }
+            }
+            _takenSceneWeapons.Clear();
+
+            if (loadout._takenSceneWeapons.Count > 0)
+            {
+                foreach (DroppedWeapons weapon in FindObjectsByType<DroppedWeapons>(FindObjectsSortMode.None))
+                {
+                    if (loadout._takenSceneWeapons.Contains(GetScenePath(weapon.transform)))
+                    {
+                        RemoveFromGround(weapon);
+                    }
+                }
+            }
+
+            foreach (GroundWeaponState state in loadout._groundWeapons)
+            {
+                CreateGroundWeapon(state);
+            }
+        }
+
+        void CreateGroundWeapon(GroundWeaponState state)
+        {
+            FirearmDefinition definition = FindSavableWeapon(state._weapon._gunName);
+            if (definition == null)
+            {
+                Debug.LogWarning($"바닥에 있던 무기를 복원하지 못했습니다: {state._weapon._gunName}. Savable Weapons 목록을 확인하세요.", this);
+                return;
+            }
+
+            GameObject weapon = CreateInActiveWeapon(definition.WeaponPrefab);
+            if (!weapon.TryGetComponent(out DroppedWeapons pickup) || !BindWeaponToPlayer(weapon))
+            {
+                Destroy(weapon);
+                return;
+            }
+
+            Transform recordedPose = CreateSavedPose(state._weapon);
+            if (recordedPose != null)
+            {
+                CopyRecordedWeaponPose(recordedPose, weapon.transform);
+                Destroy(recordedPose.gameObject);
+            }
+
+            FirearmAmmo ammo = new FirearmAmmo(definition);
+            ammo.Restore(state._weapon._loaded, state._weapon._reserve);
+            pickup.SavedAmmo = ammo;
+            pickup.SetDroppedState();
+
+            weapon.transform.SetParent(null, false);
+            weapon.transform.SetPositionAndRotation(state._position, state._rotation);
+            weapon.transform.localScale = state._scale;
+            weapon.SetActive(true);
+            _playerDroppedWeapons.Add(pickup);
+        }
+
+        static string GetScenePath(Transform target)
+        {
+            return target.parent == null ? target.name : $"{GetScenePath(target.parent)}/{target.name}";
+        }
+
+        // 손에 든 무기와 탄약, 바닥에 놓인 총을 저장된 상태로 되돌린다.
+        public void RestoreLoadout(WeaponLoadout loadout)
+        {
+            if (loadout == null)
+            {
+                return;
+            }
+
+            RestoreGroundWeapons(loadout);
+
+            if (loadout._weapons == null || loadout._weapons.Count == 0)
             {
                 return;
             }
@@ -284,13 +421,13 @@ namespace MIssionOfMercenary
 
             foreach (WeaponState state in loadout._weapons)
             {
-                RestoreWeapon(state, dropCurrent);
+                RestoreWeapon(state);
             }
 
             EquipWeapon(loadout._currentSlot);
         }
 
-        void RestoreWeapon(WeaponState state, bool dropCurrent)
+        void RestoreWeapon(WeaponState state)
         {
             int index = (int)state._slot;
             if (index < 0 || index >= _weapons.Length)
@@ -298,7 +435,7 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            if (!IsSameGun(_weapons[index], state._gunName) && !ReplaceWithSavedGun(state, dropCurrent))
+            if (!IsSameGun(_weapons[index], state._gunName) && !ReplaceWithSavedGun(state))
             {
                 Debug.LogWarning($"저장된 무기를 복원하지 못했습니다: {state._gunName}. Savable Weapons 목록을 확인하세요.", this);
                 return;
@@ -313,24 +450,36 @@ namespace MIssionOfMercenary
                 firearm.Definition != null && firearm.Definition.GunName == gunName;
         }
 
-        bool ReplaceWithSavedGun(WeaponState state, bool dropCurrent)
+        FirearmDefinition FindSavableWeapon(string gunName)
         {
-            FirearmDefinition definition = _savableWeapons.Find(item => item != null && item.GunName == state._gunName);
+            return _savableWeapons.Find(item => item != null && item.GunName == gunName);
+        }
+
+        Transform CreateSavedPose(WeaponState state)
+        {
+            if (!state._hasPose)
+            {
+                return null;
+            }
+
+            Transform recordedPose = new GameObject("Saved Weapon Pose").transform;
+            recordedPose.SetLocalPositionAndRotation(state._posePosition, state._poseRotation);
+            recordedPose.localScale = state._poseScale;
+            return recordedPose;
+        }
+
+        bool ReplaceWithSavedGun(WeaponState state)
+        {
+            FirearmDefinition definition = FindSavableWeapon(state._gunName);
             if (definition == null)
             {
                 return false;
             }
 
-            Transform recordedPose = null;
-            if (state._hasPose)
-            {
-                recordedPose = new GameObject("Saved Weapon Pose").transform;
-                recordedPose.SetLocalPositionAndRotation(state._posePosition, state._poseRotation);
-                recordedPose.localScale = state._poseScale;
-            }
-
-            bool isReplaced = TryReplacedWeapon(state._slot, definition.WeaponPrefab, transform.position + transform.forward,
-                transform.rotation, recordedPose, null, dropCurrent);
+            // 들고 있던 총은 바닥의 원래 자리로 되돌아가므로 내려놓지 않는다.
+            Transform recordedPose = CreateSavedPose(state);
+            bool isReplaced = TryReplacedWeapon(state._slot, definition.WeaponPrefab, transform.position,
+                transform.rotation, recordedPose, null, false);
 
             if (recordedPose != null)
             {
@@ -352,6 +501,7 @@ namespace MIssionOfMercenary
                 if (pickup != null)
                 {
                     pickup.SavedAmmo = oldAmmo;
+                    _playerDroppedWeapons.Add(pickup);
                 }
             }
             else
@@ -370,6 +520,7 @@ namespace MIssionOfMercenary
                     droppedCloneData.SetDroppedState();
                     droppedClone.transform.SetParent(null, true);
                     droppedClone.SetActive(true);
+                    _playerDroppedWeapons.Add(droppedCloneData);
                     Destroy(staging);
                 }
                 else

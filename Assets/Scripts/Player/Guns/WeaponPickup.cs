@@ -129,7 +129,7 @@ namespace MIssionOfMercenary
             Debug.Log($"무기 픽업 성공: {pickedWeapon.name}", this);
             _targetWeapon = null;
             _canPickup = false;
-            Destroy(pickedWeapon.gameObject);
+            _weaponManager.RemoveFromGround(pickedWeapon);
         }
 
         void OnDrawGizmosSelected()

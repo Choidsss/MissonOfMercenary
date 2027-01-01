@@ -8,7 +8,7 @@ namespace MIssionOfMercenary
     public class GameplaySettingsPanel : MonoBehaviour
     {
         [SerializeField] Slider _sensitivitySlider;
-        [SerializeField] Slider _volumeSlider;
+        SettingsSubWindow[] _subWindows;
         GameplaySettingsMenu _menu;
         LanguageTest _language;
 
@@ -18,24 +18,32 @@ namespace MIssionOfMercenary
             _language = language;
             _sensitivitySlider.minValue = 0.1f;
             _sensitivitySlider.maxValue = 2f;
-            _volumeSlider.minValue = 0f;
-            _volumeSlider.maxValue = 1f;
-            _volumeSlider.onValueChanged.AddListener(PreviewVolume);
+            _subWindows = GetComponentsInChildren<SettingsSubWindow>(true);
         }
 
-        private void OnDestroy()
+        // Esc를 누르면 열려 있는 하위 창부터 하나씩 닫는다.
+        public void HandleEscape()
         {
-            if (_volumeSlider != null)
+            foreach (SettingsSubWindow window in _subWindows)
             {
-                _volumeSlider.onValueChanged.RemoveListener(PreviewVolume);
+                if (window.gameObject.activeSelf)
+                {
+                    if (!window.IsBusy)
+                    {
+                        window.Undo();
+                    }
+
+                    return;
+                }
             }
+
+            CancelSettings();
         }
 
         public void OpenSettings()
         {
             _language.BeginSettings();
             _sensitivitySlider.SetValueWithoutNotify(GameSettings.MouseSensitivity);
-            _volumeSlider.SetValueWithoutNotify(GameSettings.MasterVolume);
             gameObject.SetActive(true);
         }
 
@@ -43,7 +51,6 @@ namespace MIssionOfMercenary
         {
             _language.ApplyLanguage();
             GameSettings.SetMouseSensitivity(_sensitivitySlider.value);
-            GameSettings.SetMasterVolume(_volumeSlider.value);
             // *** 게임 도중에도 변경된 감도를 즉시 적용한다.
             PlayerMouseSensitivity sensitivity = FindFirstObjectByType<PlayerMouseSensitivity>();
             if (sensitivity != null)
@@ -56,7 +63,6 @@ namespace MIssionOfMercenary
         public void CancelSettings()
         {
             _language.Cancel();
-            AudioListener.volume = GameSettings.MasterVolume;
             _menu.CloseSettings();
         }
 
@@ -79,11 +85,6 @@ namespace MIssionOfMercenary
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
             SceneManager.LoadScene("Title");
-        }
-
-        private void PreviewVolume(float value)
-        {
-            AudioListener.volume = value;
         }
     }
 }

@@ -125,14 +125,14 @@ namespace MIssionOfMercenary
 
             float lostHealthRatio = 1f - (float)currentHealth / maxHealth;
             float volume = Mathf.Lerp(Mathf.Min(_minHitVolume, _maxHitVolume), _maxHitVolume, lostHealthRatio);
-            _audioSource.PlayOneShot(_hitClip, volume);
+            _audioSource.PlayOneShot(_hitClip, volume * SoundSettings.GetVolume(SoundCategory.Effect));
         }
 
         public void PlayFootStep()
         {
             if (isActiveAndEnabled && _footStepClip != null)
             {
-                _audioSource.PlayOneShot(_footStepClip, _footStepVolume);
+                _audioSource.PlayOneShot(_footStepClip, _footStepVolume * SoundSettings.GetVolume(SoundCategory.Footstep));
             }
         }
 
@@ -161,7 +161,7 @@ namespace MIssionOfMercenary
                 _backgroundSource.spatialBlend = 0f;
             }
 
-            _backgroundSource.volume = _backgroundVolume;
+            ApplyBackgroundVolume();
             if (_backgroundSource.clip != _backgroundClip || !_backgroundSource.isPlaying)
             {
                 _backgroundSource.clip = _backgroundClip;
@@ -169,15 +169,19 @@ namespace MIssionOfMercenary
             }
         }
 
-#if UNITY_EDITOR
+        // 설정창이나 인스펙터에서 음량을 바꾸면 바로 반영한다.
         private void Update()
         {
-            if (_backgroundSource != null && _backgroundSource.volume != _backgroundVolume)
+            ApplyBackgroundVolume();
+        }
+
+        private void ApplyBackgroundVolume()
+        {
+            if (_backgroundSource != null)
             {
-                _backgroundSource.volume = _backgroundVolume;
+                _backgroundSource.volume = _backgroundVolume * SoundSettings.GetVolume(SoundCategory.Background);
             }
         }
-#endif
 
         // *** 공격이 실제로 성공한 시점에 호출한다.
         public void PlayFireSound()
@@ -193,7 +197,7 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            _audioSource.PlayOneShot(definition.FireSound);
+            _audioSource.PlayOneShot(definition.FireSound, SoundSettings.GetVolume(SoundCategory.Gun));
         }
 
         // *** 재장전 시작 시 해당 무기에 맞는 함수를 한 번 호출한다.
@@ -273,7 +277,7 @@ namespace MIssionOfMercenary
 
                 if (step.Clip != null)
                 {
-                    _audioSource.PlayOneShot(step.Clip);
+                    _audioSource.PlayOneShot(step.Clip, SoundSettings.GetVolume(SoundCategory.Gun));
                 }
             }
 

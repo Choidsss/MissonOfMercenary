@@ -150,7 +150,7 @@ namespace MIssionOfMercenary
             // *** Play one spatial shot for each bullet successfully fired.
             if (_gunshotSource != null && _gunshotSource.clip != null)
             {
-                _gunshotSource.PlayOneShot(_gunshotSource.clip);
+                _gunshotSource.PlayOneShot(_gunshotSource.clip, SoundSettings.GetVolume(SoundCategory.Gun));
             }
 
             //Needed for Animation

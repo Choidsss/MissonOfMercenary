@@ -133,7 +133,7 @@ namespace MIssionOfMercenary
 
             if (_isOpen)
             {
-                _panel.CancelSettings();
+                _panel.HandleEscape();
             }
             else
             {

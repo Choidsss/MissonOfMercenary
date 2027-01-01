@@ -44,6 +44,9 @@ namespace MissionOfMercenary
 
         private void OnEnable()
         {
+            // 사용자가 바꾼 키를 적용한다.
+            MIssionOfMercenary.KeyBindings.Load(_inputActionAsset);
+
             //캐싱
             _moveAction = _inputActionAsset.FindAction("Move");
             _shotAction = _inputActionAsset.FindAction("Shot");

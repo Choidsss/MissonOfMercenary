@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/AimModeScene.unity
     guid: 176dbd0146c0d0b458877e7c45988082
+  - enabled: 1
+    path: Assets/Scenes/LoadingScene/LoadingScene.unity
+    guid: 0d1381547c4faa742b71dc00b7db1d1a
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 57de49c76741eaf40a9bafcd180a03b1, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

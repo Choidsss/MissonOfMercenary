@@ -39,7 +39,7 @@ namespace MIssionOfMercenary
         private IEnumerator ResumeSavedProgress()
         {
             yield return null;
-            RestoreCheckpointState(false);
+            RestoreCheckpointState();
         }
 
         private WeaponLoadout CaptureLoadout()
@@ -47,12 +47,12 @@ namespace MIssionOfMercenary
             return TryGetComponent(out WeaponManager weaponManager) ? weaponManager.CaptureLoadout() : null;
         }
 
-        // 체크포인트의 무기와 탄약을 되돌리고, 그 지점의 대사와 연출을 다시 시작한다.
-        private void RestoreCheckpointState(bool dropCurrentWeapons)
+        // 체크포인트의 무기와 탄약, 바닥에 놓인 총을 되돌리고, 그 지점의 대사와 연출을 다시 시작한다.
+        private void RestoreCheckpointState()
         {
             if (TryGetComponent(out WeaponManager weaponManager))
             {
-                weaponManager.RestoreLoadout(_checkpointLoadout, dropCurrentWeapons);
+                weaponManager.RestoreLoadout(_checkpointLoadout);
             }
 
             if (_checkpointPoint != null)
@@ -192,7 +192,7 @@ namespace MIssionOfMercenary
             Time.timeScale = 1f;
             Respawn(pivot, originalView);
             Destroy(image.canvas.gameObject);
-            RestoreCheckpointState(true);
+            RestoreCheckpointState();
             ShowProgressAgain();
         }
 

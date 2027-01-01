@@ -27,20 +27,34 @@ namespace MIssionOfMercenary
         {
             _dialogueTrigger = GetComponent<DialogueTrigger>();
             _cutsceneSkip = gameObject.AddComponent<CutsceneSkip>();
+
+            // 켜진 채로 시작하면 다른 연출 화면을 덮으므로 연출 전까지 꺼 둔다.
+            if (_overViewCam != null) _overViewCam.enabled = false;
         }
 
         private void OnEnable()
         {
-            _dialogueTrigger.DialogueStarted += StartView;
+            SubscribeStart();
             _dialoguePlayer.DialogueCompleted += CompleteView;
             _dialoguePlayer.DialogueStopped += SetDefaultView;
         }
 
         private void OnDisable()
         {
-            _dialogueTrigger.DialogueStarted -= StartView;
+            UnsubscribeStart();
             _dialoguePlayer.DialogueCompleted -= CompleteView;
             _dialoguePlayer.DialogueStopped -= SetDefaultView;
+        }
+
+        // 화면을 전환하는 시점. 기본은 대사가 시작될 때이다.
+        protected virtual void SubscribeStart()
+        {
+            _dialogueTrigger.DialogueStarted += StartView;
+        }
+
+        protected virtual void UnsubscribeStart()
+        {
+            _dialogueTrigger.DialogueStarted -= StartView;
         }
 
         // 끝까지 본 연출만 다음부터 건너뛸 수 있다.
@@ -90,7 +104,7 @@ namespace MIssionOfMercenary
         }
 
         // 트리거 재진입이 아니라 대사 시작에 맞춰 연출한다. 대사 없이 연출 화면에 갇히는 것을 막는다.
-        private void StartView()
+        protected void StartView()
         {
             _isViewing = true;
             _cutsceneSkip.Begin(SkipView);

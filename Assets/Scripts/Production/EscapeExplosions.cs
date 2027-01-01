@@ -234,7 +234,7 @@ namespace MIssionOfMercenary
             {
                 AudioSource source = explosion.AddComponent<AudioSource>();
                 source.clip = _explosionSound;
-                source.volume = loudness / count;
+                source.volume = loudness / count * SoundSettings.GetVolume(SoundCategory.Effect);
                 source.priority = 0;
                 source.dopplerLevel = 0f;
                 source.spatialBlend = 1f;

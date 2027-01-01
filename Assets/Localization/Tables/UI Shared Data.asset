@@ -67,6 +67,90 @@ MonoBehaviour:
     m_Key: startpanel_reset
     m_Metadata:
       m_Items: []
+  - m_Id: 2876559607730176
+    m_Key: settings_sound_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644736
+    m_Key: settings_key_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644737
+    m_Key: settings_volume_master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644738
+    m_Key: settings_volume_gun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644739
+    m_Key: settings_volume_background
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644740
+    m_Key: settings_volume_footstep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644741
+    m_Key: settings_volume_effect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644742
+    m_Key: settings_key_forward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644743
+    m_Key: settings_key_backward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644744
+    m_Key: settings_key_left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644745
+    m_Key: settings_key_right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644746
+    m_Key: settings_key_shot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644747
+    m_Key: settings_key_zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644748
+    m_Key: settings_key_pickup
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644749
+    m_Key: settings_key_assassinate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644750
+    m_Key: settings_default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644751
+    m_Key: settings_key_press
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2876559670644752
+    m_Key: settings_key_used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2879211196387328
+    m_Key: help_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2879211234136064
+    m_Key: help_body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2879211234136065
+    m_Key: aim_key_guide
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
