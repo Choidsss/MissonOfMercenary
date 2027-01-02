@@ -156,7 +156,8 @@ MonoBehaviour:
       repeatedly.
 
 
-      3. When facing patrol robots in the main game, search the area carefully. There are supplies to find.'
+      3. When facing patrol robots in the main game, search the
+      area carefully. There are supplies to find.'
     m_Metadata:
       m_Items: []
   - m_Id: 2879211234136065
@@ -176,6 +177,49 @@ MonoBehaviour:
       <pos=4%>Weapons<pos=25%>1, 2, 3<pos=54%>Assassinate<pos=78%>F
 
       <pos=4%>Settings<pos=25%>ESC'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765897064448
+    m_Localized: Press {0} to assassinate the enemy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367616
+    m_Localized: Press {0} to swap to {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367617
+    m_Localized: Press {0} to resupply ammo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367618
+    m_Localized: 'Fire Mode: Single'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367619
+    m_Localized: 'Fire Mode: Auto'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367620
+    m_Localized: Press ESC to close this panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367621
+    m_Localized: Hold ESC to Skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367622
+    m_Localized: Reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367623
+    m_Localized: 'Are you sure you want to reset?
+
+      Your saved progress will
+      be erased and the game will start over.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367624
+    m_Localized: Confirm
     m_Metadata:
       m_Items: []
   references:

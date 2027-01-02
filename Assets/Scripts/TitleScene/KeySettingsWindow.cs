@@ -53,7 +53,7 @@ namespace MIssionOfMercenary
 
             public void Refresh()
             {
-                _keyText.text = GetDisplayName(Path);
+                _keyText.text = KeyBindings.GetDisplayName(Path);
             }
         }
 
@@ -242,17 +242,6 @@ namespace MIssionOfMercenary
         private static bool IsSamePath(string a, string b)
         {
             return string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
-        }
-
-        private static string GetDisplayName(string path)
-        {
-            switch (path)
-            {
-                case "<Mouse>/leftButton": return "Mouse Left";
-                case "<Mouse>/rightButton": return "Mouse Right";
-                case "<Mouse>/middleButton": return "Mouse Middle";
-                default: return InputControlPath.ToHumanReadableString(path, InputControlPath.HumanReadableStringOptions.OmitDevice);
-            }
         }
     }
 }

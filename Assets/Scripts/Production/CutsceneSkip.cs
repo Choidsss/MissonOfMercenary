@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 
 namespace MIssionOfMercenary
@@ -150,7 +151,7 @@ namespace MIssionOfMercenary
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
             TextMeshProUGUI text = CreateChild<TextMeshProUGUI>("Text", _hint.transform);
-            text.text = "Hold ESC to Skip";
+            text.text = LocalizationSettings.StringDatabase.GetLocalizedString("UI", "prompt_skip");
             text.fontSize = 28f;
             text.alignment = TextAlignmentOptions.Right;
             text.raycastTarget = false;

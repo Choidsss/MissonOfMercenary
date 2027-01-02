@@ -151,6 +151,46 @@ MonoBehaviour:
     m_Key: aim_key_guide
     m_Metadata:
       m_Items: []
+  - m_Id: 3221765897064448
+    m_Key: prompt_assassinate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367616
+    m_Key: prompt_swap_weapon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367617
+    m_Key: prompt_supply_ammo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367618
+    m_Key: prompt_fire_single
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367619
+    m_Key: prompt_fire_auto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367620
+    m_Key: prompt_close_result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367621
+    m_Key: prompt_skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367622
+    m_Key: reset_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367623
+    m_Key: reset_question
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221765968367624
+    m_Key: reset_confirm
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

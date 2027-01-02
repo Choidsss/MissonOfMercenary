@@ -1,5 +1,4 @@
 using MissionOfMercenary;
-using TMPro;
 using UnityEngine;
 
 namespace MIssionOfMercenary
@@ -9,8 +8,8 @@ namespace MIssionOfMercenary
         [Header("Needed Asset")]
         [SerializeField] PlayerAssasinEnemy _assasinToEnemy;
 
+        // 문구는 패널 안의 KeyPromptText가 표시한다.
         [Header("Show Text")]
-        [SerializeField] TextMeshProUGUI _tmp;
         [SerializeField] GameObject _assasinUIPanel;
 
         private void Start()
@@ -31,7 +30,6 @@ namespace MIssionOfMercenary
             }
             else
             {
-                _tmp.text = "Press 'F', You Can Assasin Enemy";
                 _assasinUIPanel.SetActive(true);
             }
         }
