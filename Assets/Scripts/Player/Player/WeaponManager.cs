@@ -135,6 +135,7 @@ namespace MIssionOfMercenary
 
             if (_equippedObject != null)
             {
+                CancelReloadMotion(_equippedObject);
                 _equippedObject.SetActive(false);
             }
 
@@ -178,6 +179,14 @@ namespace MIssionOfMercenary
 
             _equipMotion?.Play(slot);
             _weaponIKController.BlindWeapon(CurrentWeaponIKData);
+        }
+
+        void CancelReloadMotion(GameObject weapon)
+        {
+            foreach (ReloadHandMotion reloadMotion in weapon.GetComponentsInChildren<ReloadHandMotion>(true))
+            {
+                reloadMotion.Cancel();
+            }
         }
 
         public void RefillAllAmmo()
@@ -368,6 +377,7 @@ namespace MIssionOfMercenary
 
             if (_equippedObject != null)
             {
+                CancelReloadMotion(_equippedObject);
                 _equippedObject.SetActive(false);
             }
 
@@ -533,6 +543,7 @@ namespace MIssionOfMercenary
 
             if(oldWeapon != null)
             {
+                CancelReloadMotion(oldWeapon);
                 oldWeapon.SetActive(false);
                 if (dropOldWeapon)
                 {
