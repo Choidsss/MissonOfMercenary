@@ -13,10 +13,9 @@ namespace MIssionOfMercenary
 
         [SerializeField] MissionUI _missionUI;
         [SerializeField] Transform _playerRoot;
-        [SerializeField] string _description = "¼øÂû ·Îº¿À» Ã³¸®ÇÏ¼¼¿ä";
+        [SerializeField] string _description = "ìˆœì°° ë¡œë´‡ì„ ì²˜ë¦¬í•˜ì„¸ìš”";
         [SerializeField] List<EnemyHealth> _enemies = new List<EnemyHealth>();
 
-        // *** Completion dialogue is optional and configured per mission.
         [Header("Mission Completion Dialogue")]
         [SerializeField] DialoguePlayer _completionDialoguePlayer;
         [SerializeField] DialogueSequence _completionDialogue;
@@ -27,18 +26,17 @@ namespace MIssionOfMercenary
         bool _completionHandled;
         bool _hasStarted;
 
-
         private void StartMission()
         {
             if(_missionUI == null)
             {
-                Debug.LogWarning("Mission UI¸¦ ¿¬°áÇØ ÁÖ¼¼¿ä");
+                Debug.LogWarning("Mission UIë¥¼ ì—°ê²°í•´ ì£¼ì„¸ìš”");
                 return;
             }
 
             if (_missionDataBase == null)
             {
-                Debug.LogWarning("Mission Data Base¸¦ ¿¬°áÇØ ÁÖ¼¼¿ä", this);
+                Debug.LogWarning("Mission Data Baseë¥¼ ì—°ê²°í•´ ì£¼ì„¸ìš”", this);
                 return;
             }
 
@@ -50,7 +48,7 @@ namespace MIssionOfMercenary
 
             if (data.type != "kill")
             {
-                Debug.LogWarning($"Ã³Ä¡ ¹Ì¼ÇÀÌ ¾Æ´Õ´Ï´Ù: {data.id}", this);
+                Debug.LogWarning($"ì²˜ì¹˜ ë¯¸ì…˜ì´ ì•„ë‹™ë‹ˆë‹¤: {data.id}", this);
                 return;
             }
 
@@ -64,13 +62,13 @@ namespace MIssionOfMercenary
 
             if (_registerEnemies.Count == 0)
             {
-                Debug.LogWarning("¹Ì¼Ç ´ë»ó ÀûÀ» µî·ÏÇØ ÁÖ¼¼¿ä", this);
+                Debug.LogWarning("ë¯¸ì…˜ ëŒ€ìƒ ì ì„ ë“±ë¡í•´ ì£¼ì„¸ìš”", this);
                 return;
             }
 
             if (data.targetCount <= 0 || data.targetCount != _registerEnemies.Count)
             {
-                Debug.LogWarning($"¹Ì¼Ç ¸ñÇ¥ ¼ö({data.targetCount}) ¿Í µî·ÏµÈ ·Îº¿ ¼ö({_registerEnemies.Count})¸¦ È®ÀÎÇØ ÁÖ¼¼¿ä");
+                Debug.LogWarning($"ë¯¸ì…˜ ëª©í‘œ ìˆ˜({data.targetCount}) ì™€ ë“±ë¡ëœ ë¡œë´‡ ìˆ˜({_registerEnemies.Count})ë¥¼ í™•ì¸í•´ ì£¼ì„¸ìš”");
                 return;
             }
 
@@ -98,11 +96,9 @@ namespace MIssionOfMercenary
             }
 
             _missionUI.SetMission(_mission, data.id);
-            // *** Also handle a mission already complete when its trigger starts.
             FinishMissionIfComplete();
         }
 
-        // *** Play the assigned dialogue once after the mission completes.
         void FinishMissionIfComplete()
         {
             if (_completionHandled || _mission == null || !_mission.IsComplete)
@@ -111,7 +107,6 @@ namespace MIssionOfMercenary
             }
 
             _completionHandled = true;
-            // ¿Ï·á ´ë»ç¸¦ ±â´Ù¸®Áö ¾Ê°í ´ÙÀ½ ¸ñÇ¥¸¦ ¹Ù·Î º¸¿©ÁØ´Ù.
             CompleteObjective();
 
             if (_completionDialoguePlayer != null && _completionDialoguePlayer.isActiveAndEnabled &&
@@ -121,7 +116,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // ÀúÀåµÈ ¿Ï·á »óÅÂ¸¦ µÇµ¹¸®°í, ÀÌ¹Ì Ã³Ä¡ÇÑ ÀûÀ» Ä¡¿î´Ù.
         public void RestoreCompleted()
         {
             _hasStarted = true;

@@ -26,7 +26,6 @@ namespace MIssionOfMercenary
         [SerializeField] Collider _head;
         [SerializeField] BoxCollider _aimModeHead;
 
-        // *** Called on the inactive aim target before Awake registers its body parts.
         public void UseAimModeHead()
         {
             if (_aimModeHead == null)
@@ -40,7 +39,6 @@ namespace MIssionOfMercenary
         }
 
         Dictionary<Collider, BodyPart> _dicPartName = new Dictionary<Collider, BodyPart>();
-        // *** 에임 모드에서 적중 부위를 집계할 수 있도록 알린다.
         public event System.Action<BodyPart> HitRegistered;
 
         private void Awake()
@@ -65,7 +63,6 @@ namespace MIssionOfMercenary
 
         public BodyPart GiveHitPart(RaycastHit muzzleHit)
         {
-            // 등록되지 않은 Collider에서는 예외가 발생하므로 TryGetValue(muzzleHit.collider, out BodyPart hitPart)로 확인한 뒤 hitPart 또는 기본 부위를 반환해야 한다. By Codex
             BodyPart hitPart = _dicPartName[muzzleHit.collider];
             HitRegistered?.Invoke(hitPart);
             return hitPart;

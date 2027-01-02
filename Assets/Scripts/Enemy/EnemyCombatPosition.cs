@@ -11,13 +11,6 @@ namespace MIssionOfMercenary
         public bool HasArrived { get; private set; }
 
         bool _isMoveing = false;
-        
-
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
-        //void Start()
-        //{
-        //    MoveToFirePoint();
-        //}
 
         private void Update()
         {
@@ -31,13 +24,11 @@ namespace MIssionOfMercenary
 
             if(_agent == null || _firePoint == null)
             {
-                Debug.Log("Agent ¶Ç´Â FirePoint ¿¬°áÀÌ ÇÊ¿äÇÕ´Ï´Ù");
                 return false;
             }
 
             if(!_agent.isActiveAndEnabled || !_agent.isOnNavMesh)
             {
-                Debug.Log("ÀûÀÌ È°¼ºÈ­µÈ NavMeshÀ§¿¡ ÀÖ¾î¾ß ÇÕ´Ï´Ù");
                 return false;
             }
 
@@ -49,11 +40,7 @@ namespace MIssionOfMercenary
             if (!_isMoveing)
             {
                 _agent.isStopped = true;
-
-                Debug.Log("»ç°İÀ§Ä¡·Î ÀÌµ¿ ¿äÃ»À» º¸³»Áö ¸øÇß½À´Ï´Ù");
             }
-
-            //HasArrived = true;
 
             return _isMoveing;
         }
@@ -79,7 +66,7 @@ namespace MIssionOfMercenary
                 _agent.ResetPath();
                 _isMoveing = false;
 
-                Debug.LogWarning("FirePoint±îÁö µµ´Ş °¡´ÉÇÑ °æ·Î°¡ ¾ø½À´Ï´Ù.", this);
+                Debug.LogWarning("FirePointê¹Œì§€ ë„ë‹¬ ê°€ëŠ¥í•œ ê²½ë¡œê°€ ì—†ìŠµë‹ˆë‹¤.", this);
                 return;
             }
 
@@ -95,8 +82,6 @@ namespace MIssionOfMercenary
 
             _isMoveing = false;
             HasArrived = true;
-
-            Debug.Log("»ç°İÀ§Ä¡¿¡ µµ´Ş ÇÏ¿´½À´Ï´Ù");
         }
 
         public void SetFirePosition(Transform firePoint)

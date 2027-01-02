@@ -7,7 +7,6 @@ using UnityEngine.UI;
 
 namespace MIssionOfMercenary
 {
-    // *** 메인 게임과 에임 모드에서만 설정창을 생성한다.
     [DefaultExecutionOrder(1000)]
     public class GameplaySettingsMenu : MonoBehaviour
     {
@@ -73,7 +72,6 @@ namespace MIssionOfMercenary
             Canvas canvas = canvasObject.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.sortingOrder = 100;
-            // 타이틀 설정창과 같은 기준으로 확대/축소해 해상도가 달라도 비율을 유지한다.
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
@@ -92,14 +90,12 @@ namespace MIssionOfMercenary
             }
 
             _panel = Instantiate(prefab, transform, false);
-            // *** 패널을 닫은 뒤에도 언어 복원 코루틴이 끝나도록 캔버스에 둔다.
             _panel.Initialize(this, gameObject.AddComponent<LanguageTest>());
             _panel.gameObject.SetActive(false);
             _resultUI = FindFirstObjectByType<AimModeResultUI>();
             _weaponManager = FindFirstObjectByType<WeaponManager>();
             _crossHairUI = FindFirstObjectByType<CrossHairUI>();
 
-            // *** Restore this mode's player before its first physics update.
             PlayerMove player = FindFirstObjectByType<PlayerMove>();
             if (gameObject.scene.name != MissionCheckpointSave.SceneName && player != null && player.TryGetComponent(out _playerBody) && PlayerPrefs.HasKey(PositionKey))
             {
@@ -112,7 +108,6 @@ namespace MIssionOfMercenary
         {
             if (_playerBody != null)
             {
-                // *** Keep separate return positions for story and aim mode.
                 PlayerPrefs.SetString(PositionKey, JsonUtility.ToJson(new SavedPlayerPose(_playerBody)));
                 PlayerPrefs.Save();
             }
@@ -125,7 +120,6 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            // *** 결과창을 닫는 Esc가 같은 프레임에 설정창을 열지 않도록 한다.
             if (_resultUI != null && (_resultUI.IsShowing || _resultUI.LastClosedFrame == Time.frameCount))
             {
                 return;
@@ -141,7 +135,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 건너뛸 수 있는 연출 중에는 Esc를 짧게 눌렀다 뗐을 때만 설정창을 연다.
         private bool IsMenuKeyTriggered()
         {
             if (!_isOpen && CutsceneSkip.IsSkippable)
@@ -161,7 +154,6 @@ namespace MIssionOfMercenary
             Time.timeScale = 0f;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-            // *** 설정창에서 크로스헤어가 보이지 않게 한다.
             if (_crossHairUI != null)
             {
                 _crossHairUI.SetSettingsOpen(true);

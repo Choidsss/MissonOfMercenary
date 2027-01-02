@@ -2,18 +2,15 @@ using UnityEngine;
 
 namespace MIssionOfMercenary
 {
-    // 무기나 탄약이 있는 곳 위에 아이콘을 띄운다. 플레이어가 구역 안에 들어오면 아이콘을 숨긴다.
     public class SupplyMarker : MonoBehaviour
     {
         [SerializeField] SpriteRenderer[] _renderers;
 
         [Header("Area")]
         [SerializeField, Min(0f)] float _areaRadius = 5f;
-        // 이보다 멀면 화면이 복잡해지지 않게 아이콘을 숨긴다.
         [SerializeField, Min(0f)] float _visibleDistance = 60f;
 
         [Header("Icon")]
-        // 멀리서도 비슷한 크기로 보이도록 카메라와의 거리에 이 값을 곱한다.
         [SerializeField, Min(0f)] float _sizePerDistance = 0.05f;
         [SerializeField, Min(0f)] float _minSize = 0.5f;
         [SerializeField, Min(0.01f)] float _fadeTime = 0.3f;
@@ -42,7 +39,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 카메라가 움직인 뒤에 아이콘이 카메라를 바라보게 한다.
         private void LateUpdate()
         {
             Camera viewCamera = Camera.main;
@@ -68,7 +64,6 @@ namespace MIssionOfMercenary
                 return false;
             }
 
-            // 높이 차이는 빼고 바닥에서의 거리만 본다.
             Vector3 offset = _player.position - transform.position;
             offset.y = 0f;
             float distance = offset.magnitude;
@@ -86,7 +81,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 선택하면 아이콘이 꺼지는 구역을 보여준다.
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.cyan;

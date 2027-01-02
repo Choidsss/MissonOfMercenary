@@ -17,20 +17,17 @@ namespace MIssionOfMercenary
 
             if (jsonFile == null)
             {
-                Debug.LogError("Resouces¿¡¼­ missions.json ÆÄÀÏÀ» Ã£Áö ¸øÇß½À´Ï´Ù", this);
+                Debug.LogError("Resoucesì—ì„œ missions.json íŒŒì¼ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤", this);
                 return;
             }
 
-            //JSONÀ» C#¹®ÀÚ¿­·Î º¯È¯
             _misssionDataList = JsonUtility.FromJson<MissionDataList>(jsonFile.text);
 
             if (_misssionDataList == null || _misssionDataList.missions == null)
             {
-                Debug.LogError("¹Ì¼Çµ¥ÀÌÅÍ¸¦ ÀĞÁö ¸øÇß½À´Ï´Ù. JSON Çü½ÄÀ» È®ÀÎÇØÁÖ¼¼¿ä.", this);
+                Debug.LogError("ë¯¸ì…˜ë°ì´í„°ë¥¼ ì½ì§€ ëª»í–ˆìŠµë‹ˆë‹¤. JSON í˜•ì‹ì„ í™•ì¸í•´ì£¼ì„¸ìš”.", this);
                 return;
             }
-
-            Debug.Log($"¹Ì¼Ç µ¥ÀÌÅÍ {_misssionDataList.missions.Length}°³¸¦ ºÒ·¯¿Ô½À´Ï´Ù", this);
         }
 
         public MissionData FindMission(string missionID)
@@ -48,7 +45,7 @@ namespace MIssionOfMercenary
                 }
             }
 
-            Debug.LogWarning($"¹Ì¼ÇÀ» Ã£Áö ¸øÇß½À´Ï´Ù: {missionID}", this);
+            Debug.LogWarning($"ë¯¸ì…˜ì„ ì°¾ì§€ ëª»í–ˆìŠµë‹ˆë‹¤: {missionID}", this);
             return null;
         }
     }

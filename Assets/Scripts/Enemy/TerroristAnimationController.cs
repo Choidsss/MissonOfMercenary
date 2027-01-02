@@ -48,7 +48,6 @@ namespace MIssionOfMercenary
         {
             if (_animator == null || !_animator.isActiveAndEnabled)
             {
-                Debug.Log("애니메이션 실행 조건을 만족하지 않아 실행되지 않습니다");
                 return;
             }
 
@@ -61,11 +60,6 @@ namespace MIssionOfMercenary
 
             _animator.SetBool("IsMoving", isMoving);
         }
-
-        //void TerroristShootingAnimation()
-        //{
-
-        //}
 
         void UpdateCombatAnimation()
         {
@@ -88,9 +82,6 @@ namespace MIssionOfMercenary
             _animator.SetBool("IsFiring", isFiring);
         }
 
-        /// <summary>
-        /// 한 발이 나간 프레임에만 IsFiring = true로 만들면, 다음 발까지 기다리는 동안 false가 되어 Idle과 Shoot를 반복할 수 있어요. 그래서 다음 발이 나올 때까지 모션을 짧게 유지하고, 새 발사가 발생하면 시간을 연장합니다.
-        /// </summary>
         void HandleShotFired()
         {
             _firingUtil = Time.time + _enemyAttack.FireInterval + MOTION_DELAY;

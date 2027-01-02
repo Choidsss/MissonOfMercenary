@@ -14,8 +14,6 @@ using UnityEngine.UI;
 
 namespace MIssionOfMercenary
 {
-    // 타이틀과 게임 중 Settings 창에 소리 설정과 키 설정 창을 만든다.
-    // 기존 창의 슬라이더와 버튼을 복제해 같은 디자인을 사용하고, 이미 만든 창은 건드리지 않는다.
     public static class SettingsUIBuilder
     {
         const string TITLE = "Build Settings UI";
@@ -50,13 +48,11 @@ namespace MIssionOfMercenary
             { "settings_key_used", "이미 사용 중인 키입니다", "This key is already in use" }
         };
 
-        // 글자 키, SoundCategory 순서와 같다.
         static readonly string[] VOLUME_TEXTS =
         {
             "settings_volume_master", "settings_volume_gun", "settings_volume_background", "settings_volume_footstep", "settings_volume_effect"
         };
 
-        // 글자 키, 입력 동작 이름, 묶인 동작의 방향.
         static readonly string[,] KEY_ROWS =
         {
             { "settings_key_forward", "Move", "up" },
@@ -78,7 +74,6 @@ namespace MIssionOfMercenary
             EditorApplication.delayCall += AskOnce;
         }
 
-        // 아직 만들지 않았으면 에디터를 켠 동안 한 번만 물어본다.
         private static void AskOnce()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || SessionState.GetBool(ASKED_KEY, false))
@@ -116,7 +111,6 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            // 타이틀 씬을 편집 중이면 저장할지 먼저 물어본다.
             Scene titleScene = SceneManager.GetSceneByPath(TITLE_SCENE_PATH);
             bool wasOpen = titleScene.IsValid() && titleScene.isLoaded;
             if (wasOpen && titleScene.isDirty && !EditorSceneManager.SaveModifiedScenesIfUserWantsTo(new[] { titleScene }))
@@ -206,7 +200,6 @@ namespace MIssionOfMercenary
             KeySettingsWindow keyWindow = CreateWindow<KeySettingsWindow>(panel, main, KEY_WINDOW, "settings_key_title");
             FillKeyWindow(keyWindow, main, actions);
 
-            // 본래 창에는 소리 아이콘 옆 버튼과 키 설정 버튼만 남긴다.
             Button keyButton = CreateButton(main, main, "KeySettingsButton", "settings_key_title", new Rect(0.287f, 0.575f, 0.422f, 0.085f));
             UnityEventTools.AddPersistentListener(keyButton.onClick, keyWindow.Open);
             Button soundButton = CreateButton(main, main, "SoundSettingsButton", "settings_sound_title", new Rect(0.287f, 0.46f, 0.422f, 0.085f));
@@ -218,7 +211,6 @@ namespace MIssionOfMercenary
             return "만들었습니다.";
         }
 
-        // 본래 창을 복제한 뒤 제목, Undo, Apply, 초기화 버튼만 남긴다.
         private static T CreateWindow<T>(Transform panel, Transform main, string windowName, string titleKey) where T : SettingsSubWindow
         {
             GameObject windowObject = Object.Instantiate(main.gameObject, panel);
@@ -290,7 +282,6 @@ namespace MIssionOfMercenary
             int count = KEY_ROWS.GetLength(0);
             rows.arraySize = count;
 
-            // 왼쪽 줄에는 이동, 오른쪽 줄에는 나머지 동작을 놓는다.
             for (int i = 0; i < count; i++)
             {
                 int line = i % (count / 2);
@@ -316,7 +307,6 @@ namespace MIssionOfMercenary
             cover.layer = window.gameObject.layer;
             cover.transform.SetParent(window.transform, false);
             RectTransform coverRect = (RectTransform)cover.transform;
-            // 화면비가 달라도 화면 전체를 덮도록 넉넉하게 잡는다.
             coverRect.sizeDelta = new Vector2(8000f, 8000f);
             cover.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.9f);
 
@@ -353,7 +343,6 @@ namespace MIssionOfMercenary
             return text;
         }
 
-        // 글자 키가 없으면 실행 중에 코드가 채우는 글자이므로 번역 연결을 뗀다.
         private static void SetText(TMP_Text text, string textKey)
         {
             text.enableAutoSizing = true;
@@ -380,7 +369,6 @@ namespace MIssionOfMercenary
             return button.onClick;
         }
 
-        // 창 크기에 대한 비율로 위치를 정한다.
         private static void SetRect(Transform target, Rect rect)
         {
             RectTransform rectTransform = (RectTransform)target;
@@ -411,7 +399,6 @@ namespace MIssionOfMercenary
                 SharedTableData.SharedTableEntry entry = collection.SharedData.GetEntry(textKey) ?? collection.SharedData.AddKey(textKey);
                 _textIds[textKey] = entry.Id;
 
-                // 이미 있는 번역은 직접 고쳤을 수 있으므로 그대로 둔다.
                 foreach (StringTable table in collection.StringTables)
                 {
                     if (table.GetEntry(entry.Id) == null)

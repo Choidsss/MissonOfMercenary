@@ -6,7 +6,7 @@ namespace MIssionOfMercenary
     {
         [SerializeField] Vector3 _localOffset;
         [SerializeField] Transform _obj;
-        [SerializeField] float _lerpSpeed = 5f; // 기본값을 0 아닌 값으로
+        [SerializeField] float _lerpSpeed = 5f;
 
         public float OffsetX { get { return _localOffset.x; } }
         Vector3 _originalPosition;
@@ -16,8 +16,8 @@ namespace MIssionOfMercenary
         void Start()
         {
             _originalPosition = _obj.localPosition;
-            _targetOffset = _localOffset; // 시작할 때부터 목표값을 오프셋으로
-            _currentOffset = _localOffset; // 현재값도 처음부터 오프셋으로 (Lerp 안 거치고 즉시 적용)
+            _targetOffset = _localOffset;
+            _currentOffset = _localOffset;
         }
 
         void LateUpdate()

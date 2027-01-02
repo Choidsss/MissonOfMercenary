@@ -29,7 +29,6 @@ namespace MIssionOfMercenary
         CanvasGroup _canvasGroup;
         Vector2 _originalPosition;
 
-        //Sequence _animationSequence;
         DG.Tweening.Sequence _animationSequence;
         bool _completionAnimationStarted;
 
@@ -44,7 +43,6 @@ namespace MIssionOfMercenary
             }
 
             _originalPosition = _panelRect.anchoredPosition;
-            // *** Keep the panel hidden until the first mission starts.
             _missionPanel.SetActive(false);
         }
 
@@ -69,7 +67,6 @@ namespace MIssionOfMercenary
             _localizedProgress.StringChanged += UpdateProgressText;
         }
 
-        // 부활한 뒤 진행 중인 미션과 현재 처치 수를 다시 보여준다.
         public void ShowCurrentMission()
         {
             if (_mission == null || _mission.IsComplete)
@@ -107,10 +104,6 @@ namespace MIssionOfMercenary
             {
                 _missionPanel.SetActive(false);
             }
-
-            //PlayEnterAnimation();
-            //Refresh();
-            //_localizedProgress.StringChanged += UpdateProgressText;
         }
 
         void Refresh()
@@ -119,9 +112,6 @@ namespace MIssionOfMercenary
             {
                 return;
             }
-
-            //_descriptionText.text = _mission.Description;
-            //_progressText.text = _mission.IsComplete ? "미션 완료" : _mission.ProgressText;
 
             _localizedProgress.Arguments = new object[] { _mission.CurrentCount, _mission.TargetCount };
 

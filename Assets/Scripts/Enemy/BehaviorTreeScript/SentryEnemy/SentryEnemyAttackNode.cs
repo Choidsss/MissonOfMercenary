@@ -30,20 +30,14 @@ namespace MIssionOfMercenary
                 return State.Failure;
             }
 
-            //달리는 애니메이션 없이 쏘는 애니메이션만 필요함
-
-            // _sentryAttack.Attack(_sensor.DetectedTarget); // By_Codex
-        // _sentryAttack.Attack(_sensor.DetectedTarget, _sensor.Player);
             _sentryAttack.Attack(_sensor.DetectedTarget);
-            _enemyAnimation.PlayRobotEnemyShotAnim(); //함수 수정
+            _enemyAnimation.PlayRobotEnemyShotAnim();
 
             if (_sentryAttack.Ammo <= 0)
             {
-                //_enemyAnimation.ReloadAnimation();
             }
 
             return State.Running;
-
         }
     }
 }

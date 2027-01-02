@@ -5,14 +5,12 @@ namespace MIssionOfMercenary
 {
     public class DroppedWeapons : MonoBehaviour
     {
-        // *** 픽업 Trigger와 바닥 충돌용 Collider를 서로 구분한다.
         const string PhysicsColliderName = "DroppedWeaponPhysicsCollider";
 
         [SerializeField] WeaponSlot _slot;
         [SerializeField] GameObject _enEquipedWeaponPrefab;
         [SerializeField] string _displayName;
 
-        // *** Keep magazine and reserve counts when a dropped weapon is picked up again.
         public FirearmAmmo SavedAmmo { get; set; }
 
         public WeaponSlot Slot => _slot;
@@ -20,8 +18,6 @@ namespace MIssionOfMercenary
         {
             get
             {
-                // *** 프리팹 안의 자기 참조는 씬에 배치하면 인스턴스 자신을 가리킬 수 있다.
-                // SO가 가리키는 프리팹 에셋을 사용해 씬 Override가 복사되지 않게 한다.
                 if (_enEquipedWeaponPrefab != null && _enEquipedWeaponPrefab.scene.IsValid())
                 {
                     IFirearm firearm = _enEquipedWeaponPrefab.GetComponent<IFirearm>();
@@ -39,7 +35,6 @@ namespace MIssionOfMercenary
 
         public void SetDroppedState()
         {
-            // *** 장착 무기를 복제한 뒤에도 각 재장전 컴포넌트가 복제본 탄창을 바라보게 한다.
             foreach (ReloadHandMotion reloadMotion in GetComponentsInChildren<ReloadHandMotion>(true))
             {
                 reloadMotion.RefreshMagazineReference();
@@ -56,7 +51,7 @@ namespace MIssionOfMercenary
             }
 
             rigidbody.isKinematic = false;
-            rigidbody.useGravity = true; // 장착 무기 복제본을 바닥에서 물리 동작하는 무기로 전환합니다. By_Codex
+            rigidbody.useGravity = true;
             rigidbody.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         }
 
@@ -65,7 +60,6 @@ namespace MIssionOfMercenary
             SetWeaponBehavioursEnabled(true);
             SetPickupCollidersEnabled(false);
 
-            // *** 바닥에 있을 때만 사용하는 물리 충돌을 장착 중에는 끈다.
             Transform physicsCollider = transform.Find(PhysicsColliderName);
             if (physicsCollider != null)
             {
@@ -80,7 +74,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // *** 픽업용 Trigger는 바닥을 막지 못하므로 별도의 물리 Collider를 준비한다.
         void EnsurePhysicsCollider()
         {
             Transform existing = transform.Find(PhysicsColliderName);
@@ -127,7 +120,7 @@ namespace MIssionOfMercenary
             {
                 if(behaviour is IWeapons)
                 {
-                    behaviour.enabled = enabled; // 바닥 무기가 입력 이벤트를 받지 않도록 총기 동작 스크립트만 제어합니다. By_Codex
+                    behaviour.enabled = enabled;
                 }
             }
         }
@@ -140,9 +133,8 @@ namespace MIssionOfMercenary
             Collider[] colliders = pickupTrigger.GetComponentsInChildren<Collider>(true);
             foreach(Collider collider in colliders)
             {
-                collider.enabled = enabled; // 장착 중에는 자신의 Pickup Trigger를 감지하지 않도록 합니다. By_Codex
+                collider.enabled = enabled;
             }
         }
-
     }
 }

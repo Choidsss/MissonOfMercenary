@@ -16,7 +16,6 @@ namespace MIssionOfMercenary
             [SerializeField] public float _duration = 0.4f;
         }
 
-
         [Header("Reference")]
         [SerializeField] Transform _weaponPivot;
 
@@ -57,11 +56,10 @@ namespace MIssionOfMercenary
         {
             if (_weaponPivot == null)
             {
-                Debug.LogError("WeaponPivotÀ» ¿¬°áÇØÁÖ¼¼¿ä.", this);
+                Debug.LogError("WeaponPivotì„ ì—°ê²°í•´ì£¼ì„¸ìš”.", this);
                 return;
             }
 
-            // ÀåÂø ¸ğ¼ÇÀÌ ½ÃÀÛµÇ±â ÀüÀÇ ±âº» ÀÚ¼¼¸¦ ÇÑ ¹ø ÀúÀåÇÑ´Ù. By Codex
             _defaultPosition = _weaponPivot.localPosition;
             _defaultRotation = _weaponPivot.localRotation;
             _hasDefaultPose = true;
@@ -96,7 +94,6 @@ namespace MIssionOfMercenary
                     return;
             }
 
-            // À§Ä¡´Â ºÎ¸ğÀÇ ·ÎÄÃ Ãà, È¸ÀüÀº ±âº» ÀÚ¼¼ ±âÁØÀÇ Ãß°¡ È¸ÀüÀÌ´Ù. By Codex
             _startPosition = _defaultPosition + pose.PositionOffset;
             _startRotation =
                 _defaultRotation * Quaternion.Euler(pose.RotationOffset);
@@ -141,7 +138,6 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            // Áß°£ Ãë¼Ò¿Í Á¤»ó ¿Ï·á ¸ğµÎ ±âº» ÀÚ¼¼·Î Á¤È®È÷ º¹±¸ÇÑ´Ù. By Codex
             _weaponPivot.SetLocalPositionAndRotation(
                 _defaultPosition,
                 _defaultRotation);

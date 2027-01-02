@@ -12,9 +12,6 @@ namespace MIssionOfMercenary
         EnemyAnimation _enemyAnimation;
         NavMeshAgent _nav;
 
-        /*
-         * ToDo : FireAnimation Will be Implement;
-         */
         public EnemyFireNode(EnemyBT bt,EnemyHealth enemyHealth, EnemyAnimation enemyAnimation ,EnemyAttack enemyAttack, EnemyFindArea findArea, NavMeshAgent nav)
         {
             _enemyBT = bt;
@@ -27,7 +24,7 @@ namespace MIssionOfMercenary
 
         public override State Evaluate()
         {
-            if(_enemyAttack == null || _findArea == null) { Debug.Log("Can't Find A Component"); return State.Failure; }
+            if(_enemyAttack == null || _findArea == null) { return State.Failure; }
             if (_enemyHealth.IsDeath)
             {
                 return State.Failure;
@@ -35,10 +32,8 @@ namespace MIssionOfMercenary
 
             _nav.updateRotation = false;
 
-            //총알은 이벤트로 생성
             _enemyBT.LookAtPlayer();
             _enemyAnimation.PlayRobotEnemyShotAnim();
-
 
             return State.Running;
         }

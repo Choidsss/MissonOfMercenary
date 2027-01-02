@@ -5,13 +5,11 @@ namespace MIssionOfMercenary
 {
     public class ReloadHandMotion : MonoBehaviour, IPlayerWeaponBindable
     {
-        // *** 기본 모션은 탄창 포인트 없이 총과 손을 함께 내렸다가 올린다.
         [Header("Default Reload Motion")]
         [SerializeField] bool _useDefaultReloadMotion;
         [SerializeField] Vector3 _defaultLowerOffset = new Vector3(0f, -0.3f, 0f);
         [SerializeField, Min(0.01f)] float _defaultTransitionDuration = 0.2f;
 
-        // 값이 클수록 해당 구간에 더 많은 시간을 배분한다. By Codex
         [Header("Reload Phase Time Weights")]
         [SerializeField, Min(0.01f)] float _reachMagazineTimeWeight = 1f;
         [SerializeField, Min(0.01f)] float _pullOutTimeWeight = 1f;
@@ -28,7 +26,6 @@ namespace MIssionOfMercenary
         [SerializeField] Transform _magazine;
         [SerializeField] Transform _magazinePullOutPoint;
 
-        // *** 기본 모션은 손 모델과 무기가 함께 속한 Animator 계층이 필요하다.
         public bool IsReady => _useDefaultReloadMotion
             ? _defaultMotionRoot != null && _defaultMotionRoot.parent != null
             : _weaponIKController != null && _normalGripPoint != null && _magazineGrapPoint != null && _reloadHandTarget != null && _magazine != null
@@ -50,7 +47,6 @@ namespace MIssionOfMercenary
 
         private void Awake()
         {
-            // *** 기존 Player에 이미 장착된 총도 공유 참조를 자동으로 찾는다.
             PlayerWeaponContext weaponContext = GetComponentInParent<PlayerWeaponContext>();
             if (weaponContext != null)
             {
@@ -76,7 +72,6 @@ namespace MIssionOfMercenary
 
             duration = Mathf.Max(0.1f, duration);
 
-            // *** 기본 방식은 상세 탄창 모션과 별도로 처리한다.
             if (_useDefaultReloadMotion)
             {
                 yield return PlayDefaultReload(duration);
@@ -93,7 +88,6 @@ namespace MIssionOfMercenary
 
             _weaponIKController.SetLeftHandOverride(_reloadHandTarget);
 
-            // 1. 왼손이 탄창을 잡는 위치로 이동.
             yield return MoveTarget(
                 _normalGripPoint,
                 _magazineGrapPoint,
@@ -101,13 +95,11 @@ namespace MIssionOfMercenary
 
             AttachMagazine();
 
-            // 2. 손과 탄창을 함께 아래로 이동.
             yield return MoveTarget(
                 _magazineGrapPoint,
                 _magazinePullOutPoint,
                 timePerWeight * pullWeight);
 
-            // 3. 손과 탄창을 다시 삽입 위치로 이동.
             yield return MoveTarget(
                 _magazinePullOutPoint,
                 _magazineGrapPoint,
@@ -115,7 +107,6 @@ namespace MIssionOfMercenary
 
             RestoreMagazine();
 
-            // 4. 탄창은 총에 남기고 왼손만 기본 자세로 복귀. 
             yield return MoveTarget(
                 _magazineGrapPoint,
                 _normalGripPoint,
@@ -124,7 +115,6 @@ namespace MIssionOfMercenary
             Cancel();
         }
 
-        // *** 손 모델과 무기의 Animator 계층 전체를 내려 양손이 함께 이동한다.
         IEnumerator PlayDefaultReload(float duration)
         {
             _originalMotionParent = _defaultMotionRoot.parent;
@@ -200,11 +190,9 @@ namespace MIssionOfMercenary
         {
             if (weaponContext == null || weaponContext.WeaponIKController == null)
             {
-                Debug.Log("weaponContext is null");
                 return false;
             }
 
-            // *** 다른 무기에서 복사된 탄창 참조가 있다면 이 무기의 탄창으로 복구한다.
             RefreshMagazineReference();
             _weaponIKController = weaponContext.WeaponIKController;
             _weaponPivot = weaponContext.WeaponPivot;
@@ -213,15 +201,12 @@ namespace MIssionOfMercenary
 
             if (!IsReady)
             {
-                // *** 탄창 포인트가 아직 미완성이어도 무기 장착은 허용한다.
-                // 재장전 모션은 기존 IsReady 검사에 따라 설정 전까지 재생하지 않는다.
                 Debug.LogWarning($"{name}: 재장전 포인트가 완성되지 않아 재장전 손 모션을 생략합니다.", this);
             }
 
             return true;
         }
 
-        // *** 원본 무기가 삭제돼도 참조가 사라지지 않도록 자기 자식 탄창을 사용한다.
         public void RefreshMagazineReference()
         {
             if (_magazine != null && _magazine.IsChildOf(transform))
@@ -250,7 +235,6 @@ namespace MIssionOfMercenary
             _magazine = foundMagazine;
         }
 
-        // *** Player 본체 대신 총과 팔을 포함하는 자식 Animator만 이동 대상으로 사용한다.
         void ResolveDefaultMotionRoot(PlayerWeaponContext weaponContext)
         {
             _defaultMotionRoot = null;
@@ -270,7 +254,6 @@ namespace MIssionOfMercenary
         {
             RestoreMagazine();
 
-            // *** 재장전 중 무기 교체나 비활성화가 일어나도 부모와 조준을 복원한다.
             if (_defaultMotionParent != null)
             {
                 if (_defaultMotionRoot != null && _defaultMotionRoot.parent == _defaultMotionParent && _originalMotionParent != null)
@@ -290,6 +273,5 @@ namespace MIssionOfMercenary
                 _weaponIKController.ClearLeftHandOverride(_reloadHandTarget);
             }
         }
-
     }
 }

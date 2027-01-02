@@ -12,7 +12,7 @@ namespace MIssionOfMercenary
 
         public string Description { get { return _description; } }
 
-        public string ProgressText { get { return $" ÇöÀç¸ñÇ¥ : {_currentCount} / {_targetCount}"; } }
+        public string ProgressText { get { return $" í˜„ìž¬ëª©í‘œ : {_currentCount} / {_targetCount}"; } }
 
         public bool IsComplete { get { return _currentCount >= _targetCount; } }
 
@@ -33,7 +33,6 @@ namespace MIssionOfMercenary
         {
             if (IsComplete)
             {
-                Debug.Log("Àû ¼¶¸ê ¿Ï·á");
                 return;
             }
             _currentCount++;

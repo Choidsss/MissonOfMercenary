@@ -6,7 +6,6 @@ using UnityEngine.UI;
 
 namespace MIssionOfMercenary
 {
-    // 마지막 대사가 끝나면 화면을 서서히 어둡게 하고 타이틀로 돌아간다.
     [RequireComponent(typeof(DialogueTrigger))]
     public class EndingSequence : MonoBehaviour
     {
@@ -47,7 +46,6 @@ namespace MIssionOfMercenary
 
         private void OnDestroy()
         {
-            // 줄였던 음량을 타이틀에서 원래 설정으로 되돌린다.
             if (_isEnding)
             {
                 AudioListener.volume = GameSettings.MasterVolume;
@@ -59,7 +57,6 @@ namespace MIssionOfMercenary
             _isWaiting = true;
         }
 
-        // 대사가 중간에 끊긴 경우에는 엔딩으로 넘어가지 않는다.
         private void CancelWaiting()
         {
             _isWaiting = false;
@@ -74,7 +71,6 @@ namespace MIssionOfMercenary
 
             _isWaiting = false;
 
-            // 죽는 중이면 부활한 뒤 대사가 다시 재생되므로 그때 엔딩을 시작한다.
             GameObject player = _dialogueTrigger.Player.gameObject;
             if (player.TryGetComponent(out PlayerHealth health) && health.CurrentHealth <= 0)
             {
@@ -96,7 +92,6 @@ namespace MIssionOfMercenary
             DisableControl(player.GetComponent<PlayerMove>());
             DisableControl(player.GetComponent<PlayerLook>());
             DisableControl(player.GetComponent<PlayerWeaponController>());
-            // 암전 중에 설정창이 열려 시간이 멈추지 않게 한다.
             DisableControl(FindFirstObjectByType<GameplaySettingsMenu>());
 
             if (player.TryGetComponent(out Rigidbody body) && !body.isKinematic)
@@ -132,7 +127,6 @@ namespace MIssionOfMercenary
 
             yield return new WaitForSecondsRealtime(_blackDuration);
 
-            // 엔딩을 본 뒤에는 마지막 지점이 아니라 처음부터 새로 시작한다.
             MissionCheckpointSave.Clear();
             Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.None;
@@ -142,7 +136,6 @@ namespace MIssionOfMercenary
 
         private Image CreateCover()
         {
-            // 트리거 오브젝트의 크기 값이 UI에 영향을 주지 않도록 부모 없이 만든다.
             GameObject canvasObject = new GameObject("Ending Fade", typeof(Canvas));
             Canvas canvas = canvasObject.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;

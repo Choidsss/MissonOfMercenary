@@ -15,14 +15,12 @@ namespace MIssionOfMercenary
         public event Action<DialogueLine> LineStarted;
         public event Action<DialogueLine> LineEnded;
         public event Action DialogueCompleted;
-        // *** Notify the UI when playback is interrupted.
         public event Action DialogueStopped;
 
         private void OnDisable()
         {
             Stop();
         }
-
 
         public void Play(DialogueSequence sequence) => Play(sequence, null);
 
@@ -45,7 +43,6 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            // 다른 대사에 끊겨도 이전 대사의 완료 처리(다음 목표 해금 등)는 잃지 않는다.
             Action interruptedCompletion = _pendingCompletion;
             Stop();
             _pendingCompletion = onCompleted;
@@ -53,7 +50,6 @@ namespace MIssionOfMercenary
             interruptedCompletion?.Invoke();
         }
 
-        // 대사를 바로 끝낸다. 끝까지 본 것과 같도록 완료 처리는 실행한다.
         public void Skip()
         {
             Action skippedCompletion = _pendingCompletion;
@@ -81,12 +77,6 @@ namespace MIssionOfMercenary
             {
                 DialogueStopped?.Invoke();
             }
-
-            //_playRoutine = null;
-
-            //DialogueCompleted?.Invoke();
-
-            //LineEnded?.Invoke();
         }
 
         IEnumerator PlayRoutine(IReadOnlyList<DialogueLine> lines)
@@ -109,7 +99,6 @@ namespace MIssionOfMercenary
                     duration = Mathf.Max(duration, line.VoiceClip.length);
                 }
 
-                Debug.Log($"{line.Speaker} : {line.Message}", this);
                 LineStarted?.Invoke(line);
 
                 yield return new WaitForSeconds(duration);
@@ -121,7 +110,6 @@ namespace MIssionOfMercenary
                 }
 
                 LineEnded?.Invoke(line);
-                //LineEded?.
 
                 if(line.DelayAfter > 0f)
                 {

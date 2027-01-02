@@ -9,7 +9,6 @@ namespace MIssionOfMercenary
     {
         public override void OnInspectorGUI()
         {
-            //base.OnInspectorGUI(); 
             DrawDefaultInspector();
 
             EditorGUILayout.Space();
@@ -28,13 +27,12 @@ namespace MIssionOfMercenary
 
             if (!TryCalculateLocalBounds(weaponRoot, renderers, out Bounds bounds))
             {
-                Debug.LogWarning("ÃÑ±â ÇÏÀ§¿¡¼­ Å©±â¸¦ °è»êÇÒ Renderer¸¦ Ã£Áö ¸øÇÏ¿´½À´Ï´Ù.", setting);
+                Debug.LogWarning("ì´ê¸° í•˜ìœ„ì—ì„œ í¬ê¸°ë¥¼ ê³„ì‚°í•  Rendererë¥¼ ì°¾ì§€ ëª»í•˜ì˜€ìŠµë‹ˆë‹¤.", setting);
                 return;
             }
 
             Transform triggerTransform = weaponRoot.Find(setting.TriggerObjectName);
 
-            //************************************º¹ºÙ ÇÏ¿´À½, ´Ù½Ã ºÁ¾ßÇÔ**********************************************
             if (triggerTransform == null)
             {
                 GameObject triggerObject =
@@ -54,7 +52,6 @@ namespace MIssionOfMercenary
                 "Reset Pickup Trigger Transform"
             );
 
-            // *** Match the pickup layer used by the player detection mask.
             int pickupLayer = LayerMask.NameToLayer("Weapons");
             if (pickupLayer >= 0)
             {
@@ -100,7 +97,7 @@ namespace MIssionOfMercenary
             EditorUtility.SetDirty(setting);
 
             Debug.Log(
-                $"Pickup Collider »ı¼º ¿Ï·á: {weaponRoot.name}",
+                $"Pickup Collider ìƒì„± ì™„ë£Œ: {weaponRoot.name}",
                 setting
             );
         }
@@ -118,7 +115,6 @@ namespace MIssionOfMercenary
                 Vector3 min = rendererBounds.min;
                 Vector3 max = rendererBounds.max;
 
-                //¹İº¹¹®ÀÌ 4ÁßÃ¸ÀÌ¿ä, ÀÛ¾Æ¼­ ±¦Âú³ª.... »ó¼öÄÚµù º¯¼ö¸¦ Const·Î ¸¸µé¾î¼­ ¾²µµ·Ï ¹Ù²Ù±â
                 for (int x = 0;x < 2;x++)
                 {
                     for (int y = 0; y < 2; y++)

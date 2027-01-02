@@ -39,15 +39,7 @@ namespace MIssionOfMercenary
                 return State.Running;
             }
 
-            //if (_agent.pathPending)
-            //{
-            //    return State.Running;
-            //}
-
             return State.Failure;
-
-
-            //return _agent.remainingDistance > _enemyAttack.AttackRange ? State.Running : State.Success;
         }
     }
 }

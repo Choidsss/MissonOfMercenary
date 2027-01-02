@@ -8,22 +8,11 @@ namespace MIssionOfMercenary
 {
     public class LanguageTest : MonoBehaviour
     {
-        //[SerializeField] GameObject _settingsPanel;
-
         Coroutine _changeLanguageRoutine;
-        //LanguageTest _languageTest;
-
-        //Slider _sensitivitySlider;
-        //Slider _volumeSlider;
 
         const string LanguageKey = "Settings.Language";
         string _selectedLanguageCode;
         string _previousLanguageCode;
-
-        //private void Awake()
-        //{
-        //    _languageTest = GetComponent<LanguageTest>();
-        //}
 
         void Start()
         {
@@ -61,7 +50,7 @@ namespace MIssionOfMercenary
 
             if (locale == null)
             {
-                Debug.LogWarning($"µî·ÏµÇÁö ¾ÊÀº ¾ğ¾îÀÔ´Ï´Ù : {localeCode}", this);
+                Debug.LogWarning($"ë“±ë¡ë˜ì§€ ì•Šì€ ì–¸ì–´ì…ë‹ˆë‹¤ : {localeCode}", this);
                 _changeLanguageRoutine = null;
                 yield break;
             }
@@ -95,31 +84,5 @@ namespace MIssionOfMercenary
 
             ChangeLanguage(_previousLanguageCode);
         }
-
-        //public void ApplySettings()
-        //{
-        //    _languageTest?.ApplyLanguage();
-
-        //    GameSettings.SetMouseSensitivity(_sensitivitySlider.value);
-        //    GameSettings.SetMasterVolume(_volumeSlider.value);
-        //    _settingsPanel.SetActive(false);
-        //}
-        //public void OpenSettings()
-        //{
-        //    _languageTest?.BeginSettings();
-
-        //    _sensitivitySlider.SetValueWithoutNotify(GameSettings.MouseSensitivity);
-        //    _volumeSlider.SetValueWithoutNotify(GameSettings.MasterVolume);
-        //    _settingsPanel.SetActive(true);
-        //}
-
-
-        //public void CancelSettings()
-        //{
-        //    _languageTest?.Cancel();
-
-        //    AudioListener.volume = GameSettings.MasterVolume;
-        //    _settingsPanel.SetActive(false);
-        //}
     }
 }

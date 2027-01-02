@@ -5,9 +5,6 @@ namespace MIssionOfMercenary
     [CreateAssetMenu(menuName = "Weapons/WeaponEffectDefinition")]
     public class WeaponEffectDefinition : ScriptableObject
     {
-        //[Header("Muzzle Transform")]
-        //[SerializeField] Transform _muzzle;
-
         [Header("Muzzle Flash")]
         [SerializeField] GameObject _muzzleFlash;
 
@@ -20,7 +17,6 @@ namespace MIssionOfMercenary
         [Header("Bullet Trail")]
         [SerializeField] GameObject _trail;
 
-        //public Transform Muzzle => _muzzle;
         public GameObject MuzzleFlash => _muzzleFlash;
         public GameObject Mark => _mark;
         public GameObject Bullet => _bullet;

@@ -2,12 +2,10 @@ using UnityEngine;
 
 namespace MIssionOfMercenary
 {
-    // Settings 창에서 버튼을 눌러 여는 하위 창. Undo는 바꾼 내용을 취소하고 Apply는 저장한다.
     public abstract class SettingsSubWindow : MonoBehaviour
     {
         [SerializeField] GameObject _mainView;
 
-        // 키 입력을 기다리는 중에는 Esc로 창이 닫히지 않게 한다.
         public virtual bool IsBusy => false;
 
         public void Open()

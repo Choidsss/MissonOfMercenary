@@ -22,14 +22,13 @@ namespace MIssionOfMercenary
 
         public override State Evaluate()
         {
-            if (_findArea != null && !_findArea.IsDetectedPlayer) { Debug.Log("Can't Find A PlayerPosition!"); return State.Failure; }
+            if (_findArea != null && !_findArea.IsDetectedPlayer) { return State.Failure; }
 
             float attackRange = _enemyAttack.AttackRange;
             float distanceToPlayer = Vector3.Distance(_enemyAttack.transform.position, _findArea.DetectedTarget);
 
             if(distanceToPlayer <= attackRange)
             {
-                // 추가: 사격 중 이동 경로를 중단.
                 _route?.Stop();
                 _nav.isStopped = true;
                 _nav.updateRotation = true;

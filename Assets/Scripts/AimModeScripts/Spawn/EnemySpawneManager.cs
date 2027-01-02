@@ -29,7 +29,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // *** 회차마다 결과를 초기화하고 첫 표적 한 명만 생성한다.
         public void SpawnInitialEnemies()
         {
             ClearSpawnedEnemies();
@@ -100,7 +99,6 @@ namespace MIssionOfMercenary
             _currentEnemyBodyPart.HitRegistered += HandleHit;
         }
 
-        // *** 살아 있는 현재 표적의 부위별 명중만 집계한다.
         private void HandleHit(BodyPart part)
         {
             if (!_roundActive || _currentEnemyHealth == null || _currentEnemyHealth.IsDeath)
@@ -136,7 +134,6 @@ namespace MIssionOfMercenary
             GameObject enemy = enemyHealth.gameObject;
             UnsubscribeFromEnemy();
             _enemySpawn.RemoveSpawnedEnemy(enemy);
-            // *** 사망 처리가 끝난 다음 프레임에 다음 표적을 생성한다.
             StartCoroutine(SpawnNextFrame());
         }
 

@@ -34,7 +34,7 @@ namespace MIssionOfMercenary
 
         void InitializeMuzzleFlash()
         {
-            if(_weaponEffectDef == null || _weaponEffectDef.MuzzleFlash == null || _weaponEffectDef.MuzzleFlash == null) { Debug.LogWarning("¸ÓÁñ ÇÃ·¡½Ã ¼³Á¤À» È®ÀÎÇØÁÖ¼¼¿ä.", this); return; }
+            if(_weaponEffectDef == null || _weaponEffectDef.MuzzleFlash == null || _weaponEffectDef.MuzzleFlash == null) { Debug.LogWarning("ë¨¸ì¦ í”Œë˜ì‹œ ì„¤ì •ì„ í™•ì¸í•´ì£¼ì„¸ìš”.", this); return; }
 
             _instance = Instantiate(_weaponEffectDef.MuzzleFlash, _muzzle);
             _instance.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);

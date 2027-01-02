@@ -4,19 +4,19 @@ using UnityEngine;
 
 namespace MIssionOfMercenary
 {
-    [DefaultExecutionOrder(10000)] // Animator와 IK 처리 뒤에 반동 Transform을 적용합니다. By Codex
+    [DefaultExecutionOrder(10000)]
     public class WeaponRecoil : MonoBehaviour, IPlayerWeaponBindable
     {
         [Header("References")]
-        [SerializeField] Transform _weaponPivot; // 무기 가져오기
+        [SerializeField] Transform _weaponPivot;
 
         [Header("Options")]
-        [SerializeField] float _recoilKickBack; // 앞/뒤 반동
-        [SerializeField] float _recoilUpDown; // 위/아래 반동
-        [SerializeField] float _recoilVibration; // 총 흔들림
+        [SerializeField] float _recoilKickBack;
+        [SerializeField] float _recoilUpDown;
+        [SerializeField] float _recoilVibration;
 
-        [SerializeField] float _snapSpeed; // 반동 속도
-        [SerializeField] float _recoverySpeed; // 반동 회복 속도
+        [SerializeField] float _snapSpeed;
+        [SerializeField] float _recoverySpeed;
 
         Vector3 _currentRecoilPos;
         Vector3 _currentRecoilRotation;
@@ -40,8 +40,6 @@ namespace MIssionOfMercenary
             {
                 InitializeRecoil();
             }
-
-            //InitializeRecoil();
         }
 
         public void InitializeRecoil()
@@ -57,10 +55,8 @@ namespace MIssionOfMercenary
             _targetRecoilPos = Vector3.zero;
             _targetRecoilRotation = Vector3.zero;
             _isRecoilActive = false;
-            
         }
 
-        // Update is called once per frame
         void LateUpdate()
         {
             if (_weaponPivot == null) { return; }
@@ -71,11 +67,9 @@ namespace MIssionOfMercenary
         {
             if (!_isRecoilActive) { return; }
 
-            //총의 반동 회복
             _targetRecoilPos = Vector3.Lerp(_targetRecoilPos, Vector3.zero, _recoverySpeed * Time.deltaTime);
             _targetRecoilRotation = Vector3.Lerp(_targetRecoilRotation, Vector3.zero, _recoverySpeed * Time.deltaTime);
 
-            //총의 반동
             _currentRecoilPos = Vector3.Lerp(_currentRecoilPos, _targetRecoilPos, _snapSpeed * Time.deltaTime);
             _currentRecoilRotation = Vector3.Lerp(_currentRecoilRotation, _targetRecoilRotation, _snapSpeed * Time.deltaTime);
 
@@ -125,7 +119,6 @@ namespace MIssionOfMercenary
         {
             if(weaponContext == null || weaponContext.WeaponPivot == null)
             {
-                Debug.Log("Player의 WeaponPivot이 없습니다.");
                 return false;
             }
 

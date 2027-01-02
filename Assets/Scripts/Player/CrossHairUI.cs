@@ -16,7 +16,6 @@ namespace MIssionOfMercenary
 
         [Header("Movement Spread")]
         [SerializeField] MissionOfMercenary.PlayerMove _playerMove;
-        // *** 추가: 실제 조준 상태를 확인해 크로스헤어 표시를 관리한다.
         [SerializeField] PlayerAimController _playerAimController;
         [SerializeField, Min(0f)] float _walkSpread = 12f;
         [SerializeField, Min(0f)] float _moveSpreadSpeed = 40f;
@@ -34,7 +33,6 @@ namespace MIssionOfMercenary
 
         void Awake()
         {
-            // *** 추가: UI 자체는 활성 상태로 두어 조준 해제도 계속 감지한다.
             _visibilityGroup = GetComponent<CanvasGroup>();
             if (_visibilityGroup == null)
             {
@@ -69,18 +67,15 @@ namespace MIssionOfMercenary
 
         void Update()
         {
-            // *** 추가: 무기 교체 등으로 조준이 해제된 경우도 함께 반영한다.
             bool isAiming = _playerAimController != null &&
                 _playerAimController.isActiveAndEnabled && _playerAimController.IsAiming;
             _visibilityGroup.alpha = isAiming || _isSettingsOpen ? 0f : _originalAlpha;
 
-            // 추가: 기존 이동 상태를 연결한 경우 걷기/정지를 자동 반영.
             if (_playerMove != null)
             {
                 SetMoving(_playerMove.isActiveAndEnabled && _playerMove.walkSpeed > 0.1f);
             }
 
-            // 추가: 이동 퍼짐은 초당 일정 속도로 변화하고 사격 퍼짐은 별도로 복귀.
             float targetSpread = _isMoving ? _walkSpread : 0f;
             _movementSpread = Mathf.MoveTowards(
                 _movementSpread, targetSpread, _moveSpreadSpeed * Time.deltaTime);
@@ -88,7 +83,6 @@ namespace MIssionOfMercenary
             ApplySpread();
         }
 
-        // *** 설정창이 열리면 조준 상태와 관계없이 크로스헤어를 숨긴다.
         public void SetSettingsOpen(bool isOpen)
         {
             _isSettingsOpen = isOpen;
@@ -112,7 +106,6 @@ namespace MIssionOfMercenary
             ApplySpread();
         }
 
-        // 추가: 이동 중 반복 호출해도 누적되지 않는 걷기 상태 설정 함수.
         public void SetMoving(bool isMoving)
         {
             _isMoving = isMoving;

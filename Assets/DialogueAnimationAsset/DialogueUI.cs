@@ -11,8 +11,6 @@ namespace MIssionOfMercenary
 
         [Header("Dialogue UI")]
         [SerializeField] GameObject _dialoguePanel;
-        //[SerializeField] TextMeshProUGUI _speakerText;
-        //[SerializeField] TextMeshProUGUI _messageText;
         [SerializeField] RectTransform _dialogueContent;
         [SerializeField] DialogueEntryUI _entryPrefab;
 
@@ -38,7 +36,6 @@ namespace MIssionOfMercenary
 
             _dialoguePlayer.LineStarted += HandleLineStared;
             _dialoguePlayer.DialogueStopped += HandleDialogueStopped;
-            //_dialoguePlayer.LineEnded += HandleLineEnded;
             _dialoguePlayer.DialogueCompleted += HandleDialogueCompleted;
         }
 
@@ -51,11 +48,9 @@ namespace MIssionOfMercenary
 
             _dialoguePlayer.LineStarted -= HandleLineStared;
             _dialoguePlayer.DialogueStopped -= HandleDialogueStopped;
-            //_dialoguePlayer.LineEnded -= HandleLineEnded;
             _dialoguePlayer.DialogueCompleted -= HandleDialogueCompleted;
         }
 
-        // *** Remove all old entries immediately when a dialogue is interrupted.
         void HandleDialogueStopped()
         {
             if (_hideRoutine != null)
@@ -81,7 +76,7 @@ namespace MIssionOfMercenary
         {
             if (line == null || _entryPrefab == null || _dialogueContent == null || _dialoguePanel == null)
             {
-                Debug.LogWarning("DialogueUI¿« º≥¡§¿ª »Æ¿Œ«œººø‰.");
+                Debug.LogWarning("DialogueUIÏùò ÏÑ§Ï†ïÏùÑ ÌôïÏù∏ÌïòÏÑ∏Ïöî.");
                 return;
             }
 
@@ -102,11 +97,8 @@ namespace MIssionOfMercenary
             _currentEntry.Initialize(line, _fadeInDuration);
         }
 
-
         void HandleDialogueCompleted()
         {
-            //HideDialogue();
-
             if(_currentEntry != null)
             {
                 _currentEntry.MoveUpAndFadeOut(_moveDistance, _fadeOutDuration);

@@ -27,7 +27,6 @@ namespace MIssionOfMercenary
             if (_weaponManager == null || !_weaponManager.isActiveAndEnabled)
                 return;
 
-            // 장착 중에는 총과 칼 모두 공격하지 않는다. By Codex
             if (_weaponManager.IsEquipping)
                 return;
 
@@ -42,7 +41,6 @@ namespace MIssionOfMercenary
             _weaponManager.Weapon?.TriggeredPressed();
         }
 
-        //마우스 떼면 연사 중지
         void HandleRelease()
         {
             if (_weaponManager == null || !_weaponManager.isActiveAndEnabled) return;
@@ -55,7 +53,6 @@ namespace MIssionOfMercenary
             if (_weaponManager == null || !_weaponManager.isActiveAndEnabled)
                 return;
 
-            // 장착 중에는 재장전을 시작하지 않는다. By Codex
             if (_weaponManager.IsEquipping)
                 return;
 

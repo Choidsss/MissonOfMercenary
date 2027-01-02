@@ -21,7 +21,6 @@ namespace MIssionOfMercenary
         public bool HasTriggered => _hasTriggered;
         public DialoguePlayer Player => _dialoguePlayer;
 
-        // ´ë»ç°¡ ½ÇÁ¦·Î ½ÃÀÛµÈ °æ¿ì¿¡¸¸ ¿¬ÃâÀ» ÇÔ²² ½ÃÀÛÇÏµµ·Ï ¾Ë¸°´Ù.
         public event System.Action DialogueStarted;
 
         public void PlayDialogue()
@@ -33,13 +32,13 @@ namespace MIssionOfMercenary
 
             if (_dialoguePlayer == null)
             {
-                Debug.LogWarning("DialoguePlayer°¡ ¿¬°áµÇÁö ¾Ê¾Ò½À´Ï´Ù");
+                Debug.LogWarning("DialoguePlayerê°€ ì—°ê²°ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤");
                 return;
             }
 
             if (_dialogueSequence == null)
             {
-                Debug.LogWarning("DialogueSequence°¡ ¿¬°áµÇÁö ¾Ê¾Ò½À´Ï´Ù");
+                Debug.LogWarning("DialogueSequenceê°€ ì—°ê²°ë˜ì§€ ì•Šì•˜ìŠµë‹ˆë‹¤");
                 return;
             }
 
@@ -61,7 +60,6 @@ namespace MIssionOfMercenary
             DialogueStarted?.Invoke();
         }
 
-        // ÀúÀå ÁöÁ¡¿¡¼­ ÀÌ¾î ÇÒ ¶§ ´ë»ç¿Í ¿¬ÃâÀ» ´Ù½Ã Àç»ıÇÑ´Ù.
         public void ReplayDialogue()
         {
             _hasTriggered = false;

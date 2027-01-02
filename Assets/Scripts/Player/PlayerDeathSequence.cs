@@ -35,7 +35,6 @@ namespace MIssionOfMercenary
             _checkpointLoadout = CaptureLoadout();
         }
 
-        // 다른 오브젝트의 초기화가 끝난 다음 프레임에 저장된 상태로 이어서 시작한다.
         private IEnumerator ResumeSavedProgress()
         {
             yield return null;
@@ -47,7 +46,6 @@ namespace MIssionOfMercenary
             return TryGetComponent(out WeaponManager weaponManager) ? weaponManager.CaptureLoadout() : null;
         }
 
-        // 체크포인트의 무기와 탄약, 바닥에 놓인 총을 되돌리고, 그 지점의 대사와 연출을 다시 시작한다.
         private void RestoreCheckpointState()
         {
             if (TryGetComponent(out WeaponManager weaponManager))
@@ -72,8 +70,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 체크포인트에서 바라보던 방향의 뒤쪽으로 조금 물러난 위치를 구한다.
-        // 뒤에 벽이 있으면 그 앞까지만 물러나고, 바닥이 없으면 원래 위치를 사용한다.
         private Pose GetRespawnPose()
         {
             if (_checkpointPoint == null || !TryGetComponent(out CapsuleCollider capsule))
@@ -85,7 +81,6 @@ namespace MIssionOfMercenary
             Vector3 back = Vector3.ProjectOnPlane(_checkpoint.rotation * Vector3.back, Vector3.up).normalized;
             float radius = capsule.radius * 0.9f;
             float halfLine = Mathf.Max(0f, capsule.height * 0.5f - capsule.radius);
-            // 바닥이나 완만한 경사를 벽으로 판단하지 않도록 조금 들어 올려 검사한다.
             Vector3 center = _checkpoint.position + capsule.center + Vector3.up * 0.3f;
 
             float distance = RESPAWN_BACK_DISTANCE;
@@ -114,7 +109,6 @@ namespace MIssionOfMercenary
             return isGround;
         }
 
-        // 부활한 플레이어에게 진행 중인 미션을 다시 보여준다.
         private void ShowProgressAgain()
         {
             MissionUI missionUI = FindFirstObjectByType<MissionUI>(FindObjectsInactive.Include);
@@ -154,7 +148,6 @@ namespace MIssionOfMercenary
             Transform pivot = look.ViewPivot;
             GetComponent<WeaponManager>()?.Weapon?.TriggeredReleased();
             Quaternion originalView = pivot.localRotation;
-            // *** Hide the player's first-person models before the death camera moves.
             foreach (Renderer model in GetComponentsInChildren<Renderer>(true))
             {
                 if (!model.forceRenderingOff)
@@ -198,7 +191,6 @@ namespace MIssionOfMercenary
 
         Image CreateDeathOverlay()
         {
-            // *** Draw the blackout above both gameplay cameras and the HUD.
             var overlay = new GameObject("Death Fade", typeof(RectTransform), typeof(Canvas));
             overlay.transform.SetParent(transform, false);
             Canvas canvas = overlay.GetComponent<Canvas>();
@@ -235,6 +227,10 @@ namespace MIssionOfMercenary
                 if (model != null) model.forceRenderingOff = false;
             }
             _hiddenModels.Clear();
+            if (TryGetComponent(out PlayerAimController aimController))
+            {
+                aimController.ResetAim();
+            }
             _health.RestoreFullHealth();
             foreach (Behaviour control in _pausedControls)
             {

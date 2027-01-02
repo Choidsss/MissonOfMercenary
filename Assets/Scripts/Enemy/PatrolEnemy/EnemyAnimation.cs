@@ -19,7 +19,6 @@ namespace MIssionOfMercenary
         bool _isFinish = false;
         bool _isHit = false;
 
-        //Terror_Enemy
         bool _terroristIsShot = false;
         bool _terroristIsRun = false;
         bool _terroristIsReload = false;
@@ -75,7 +74,6 @@ namespace MIssionOfMercenary
             _anim.SetBool("Aim", _aim);
         }
 
-        //Aim포즈까지 자세를 올렸을때 정지하도록 하는 함수
         public void StopRobotAnimation()
         {
             _anim.speed = 0.0f;
@@ -98,7 +96,6 @@ namespace MIssionOfMercenary
             _anim.SetBool("Chase", _isChase);
         }
 
-        //**************Terrorist_Enemy_Animation**************
         public void PlayTerroristIdleToShotAnimation()
         {
             _terroristIsReload = false;
@@ -161,17 +158,8 @@ namespace MIssionOfMercenary
 
         public void EnemyHitAnimation()
         {
-            //_isHit = true;
-
             _anim.SetFloat("Hit", HIT_SPEED);
             _anim.SetTrigger("IsHit");
         }
-
-        //public void EnemyHitCancelAnimation()
-        //{
-        //    _isHit = false;
-
-        //    _anim.SetTrigger("IsHit");
-        //}
     }
 }

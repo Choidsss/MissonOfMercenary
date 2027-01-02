@@ -5,8 +5,6 @@ using UnityEngine;
 
 namespace MIssionOfMercenary
 {
-    // 탈출 대사(Run1~Run5, End)와 공장 로봇이 필요한 때에만 켜지도록 씬을 연결한다.
-    // 이미 연결된 부분은 건너뛰므로 여러 번 실행해도 된다.
     public static class EscapeTriggerLinker
     {
         const string GROUP_NAME = "EscapeDialogues";
@@ -33,7 +31,6 @@ namespace MIssionOfMercenary
 
             GameObject robots = FindSceneObject(ROBOTS_NAME);
 
-            // 하나라도 없으면 아무것도 바꾸지 않는다.
             List<string> missingNames = new List<string>();
             foreach (string triggerName in ESCAPE_NAMES)
             {

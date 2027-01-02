@@ -5,8 +5,6 @@ using UnityEngine.Rendering.Universal;
 
 namespace MIssionOfMercenary
 {
-    // 연구소 경보음, 경광등, 사이렌 카메라 전환을 한 번에 만들고 연결한다.
-    // 이미 만든 것은 다시 만들지 않고 연결만 새로 하므로 여러 번 실행해도 된다.
     public static class LabAlarmCreator
     {
         const string TITLE = "Create Lab Alarm";
@@ -19,10 +17,8 @@ namespace MIssionOfMercenary
         const string SEQUENCE_PATH = "Assets/DialogueAnimationAsset/SO/Dialogue/LookAtRobots.asset";
         const string BEACON_FOLDER = "Assets/Prefabs/Objects/SirenBeacon";
 
-        // "(사이렌)" 대사가 있는 줄. 첫 줄이 1이다.
         const int START_LINE = 7;
 
-        // 평소에는 꺼 두어야 하는 연출용 카메라.
         static readonly string[] CUTSCENE_CAMERAS = { "Explosion", "CameraOverView", SIREN_CAMERA_NAME };
 
         [MenuItem("Tools/Create Lab Alarm")]
@@ -43,7 +39,6 @@ namespace MIssionOfMercenary
             AudioClip sound = AssetDatabase.LoadAssetAtPath<AudioClip>(SOUND_PATH);
             DialogueSequence sequence = AssetDatabase.LoadAssetAtPath<DialogueSequence>(SEQUENCE_PATH);
 
-            // 하나라도 없으면 아무것도 바꾸지 않는다.
             string missing = "";
             if (startTrigger == null) missing += $"\n- {START_NAME}";
             if (stopTrigger == null) missing += $"\n- {STOP_NAME}";
@@ -107,14 +102,12 @@ namespace MIssionOfMercenary
             source.priority = 32;
             source.dopplerLevel = 0f;
             source.spatialBlend = 1f;
-            // Run5에서 멈추는 것이 느껴지도록 그곳에서도 절반 정도 크기로 들리게 한다.
             source.rolloffMode = AudioRolloffMode.Linear;
             source.minDistance = 40f;
             source.maxDistance = 400f;
             return alarm.AddComponent<LabAlarm>();
         }
 
-        // UI와 플레이어 카메라는 순찰 로봇 연출에 연결된 것을 그대로 사용한다.
         private static void LinkView(DialogueTrigger startTrigger, PatrolOverView patrolView, Camera sirenCamera, LabAlarm alarm)
         {
             if (!startTrigger.TryGetComponent(out SirenView view))
@@ -132,7 +125,6 @@ namespace MIssionOfMercenary
             target.FindProperty("_alarm").objectReferenceValue = alarm;
             target.ApplyModifiedProperties();
 
-            // 경광등의 빛 번짐이 보이도록 후처리를 켠다.
             UniversalAdditionalCameraData cameraData = sirenCamera.GetUniversalAdditionalCameraData();
             Undo.RecordObject(cameraData, TITLE);
             cameraData.renderPostProcessing = true;
@@ -148,7 +140,6 @@ namespace MIssionOfMercenary
             GameObject prefab = GetBeaconPrefab();
             Physics.SyncTransforms();
 
-            // 하나는 사이렌 카메라가 바라보는 면에, 하나는 Siren 위치에서 가장 가까운 면에 붙인다.
             bool isOnView = Physics.Raycast(sirenCamera.position, sirenCamera.forward, out RaycastHit viewHit, 40f,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
             if (isOnView)
@@ -272,7 +263,6 @@ namespace MIssionOfMercenary
         {
             Light beam = new GameObject("Beam").AddComponent<Light>();
             beam.transform.SetParent(rotor, false);
-            // 붙어 있는 면에서 조금 떨어진 방향을 비춘다.
             beam.transform.localRotation = Quaternion.Euler(-10f, yaw, 0f);
             beam.type = LightType.Spot;
             beam.color = new Color(1f, 0.05f, 0.03f);
@@ -283,7 +273,6 @@ namespace MIssionOfMercenary
             beam.shadows = LightShadows.None;
         }
 
-        // 켜진 카메라는 화면에 보이지 않아도 씬 전체를 다시 그리므로 연출이 시작될 때까지 꺼 둔다.
         private static void DisableCutsceneCameras()
         {
             foreach (string cameraName in CUTSCENE_CAMERAS)
@@ -294,7 +283,6 @@ namespace MIssionOfMercenary
                 Undo.RecordObject(camera, TITLE);
                 camera.enabled = false;
 
-                // 소리는 항상 플레이어 위치에서 듣는다.
                 if (camera.TryGetComponent(out AudioListener listener))
                 {
                     Undo.RecordObject(listener, TITLE);

@@ -24,7 +24,6 @@ namespace MIssionOfMercenary
         [SerializeField, Min(0.1f)] float _repathInterval = 0.5f;
 
         AStarRouteFollower _routeFollower;
-        // *** 추가: 이번 프레임에 순찰 노드가 선택됐는지 구분한다.
         bool _isPatrolling;
 
         EnemyBT _enemyBT;
@@ -46,14 +45,11 @@ namespace MIssionOfMercenary
         [Header("WayPointManager")]
         [SerializeField] WayPointManager _wayPointManager;
 
-        // 변경: 씬에서 순찰 지점 Transform을 로봇마다 직접 연결.
         [Header("Patrol Points")]
         [SerializeField] private List<Transform> _patrolPoints = new List<Transform>();
 
         [Header("Enemy Turn Speed Amount")]
         [SerializeField] float _turnSpeed = 1.0f;
-        //[SerializeField] float _lookAngleOffset = 1.0f;
-        //[SerializeField] float _lookVerticalOffset = 1.0f; //양수면 아래, 음수면 위
 
         [Header("Nav Mesh Agent")]
         [SerializeField] NavMeshAgent _nav;
@@ -62,7 +58,6 @@ namespace MIssionOfMercenary
         [SerializeField] string _routeID;
         [SerializeField] float _patrolSpeed;
 
-        // *** 추가: 추적 속도를 순찰·조사 속도와 독립적으로 설정한다.
         [SerializeField, Min(0f)] float _chaseSpeed = 6f;
 
         [Header("MoveToSoundPosition Options")]
@@ -71,7 +66,6 @@ namespace MIssionOfMercenary
         Transform[] _wayPoint;
 
         public bool IsBlocked { get; set; } = false;
-
 
         void Awake()
         {
@@ -83,8 +77,7 @@ namespace MIssionOfMercenary
             _enemyAttack = GetComponent<EnemyAttack>();
 
             _sensor = GetComponent<SentrySensor>();
-            _sentryAttack = GetComponent<SentryEnemyAttack>(); // Sentry 전용 공격 컴포넌트를 현재 구조에서 가져옵니다. By Codex
-            // 추가: WarBot 순찰·조사·추적이 하나의 A* 경로 진행기를 공유.
+            _sentryAttack = GetComponent<SentryEnemyAttack>();
             if (_patrolGrid != null && _nav != null)
             {
                 _routeFollower = new AStarRouteFollower(_patrolGrid, _nav, _repathDistance, _repathInterval);
@@ -115,7 +108,6 @@ namespace MIssionOfMercenary
                 }
                 else
                 {
-                    // 직접 연결한 지점이 없는 기존 로봇은 기존 경로를 사용.
                     GetRouteFromDictionary();
                     if (_wayPoint == null || _wayPoint.Length == 0)
                     {
@@ -125,7 +117,6 @@ namespace MIssionOfMercenary
                 }
             }
 
-            //GetRouteFromDictionary();
             _root = SetupTree();
         }
 
@@ -144,7 +135,6 @@ namespace MIssionOfMercenary
             _isPatrolling = false;
             _root?.Evaluate();
 
-            // *** 추가: 행동을 결정한 뒤 실제 이동과 공격 상태에 맞춰 애니메이션을 통일한다.
             if (_behaviorType == EnemyBehaviorType.Patrol && _enemyAnimation != null &&
                 _nav != null && _nav.isActiveAndEnabled && _nav.isOnNavMesh)
             {
@@ -160,7 +150,6 @@ namespace MIssionOfMercenary
                 else
                 {
                     _enemyAnimation.StopRobotEnemyShotAnim();
-                    // *** 변경: 순찰은 Walk, 조사와 추적은 Run.
                     if (!_isPatrolling && !_nav.isStopped && _nav.velocity.sqrMagnitude > 0.01f)
                     {
                         _enemyAnimation.PlayRobotEnemyChaseAnimation();
@@ -196,21 +185,18 @@ namespace MIssionOfMercenary
             BehaviorSelector selectorTree = new BehaviorSelector();
 
             BehaviorSelector typeSelector = new BehaviorSelector();
-            //typeSelector.AddChild(new EnemySelectType())
 
-            //공격 시퀀스 => 공격범위 안쪽인지 확인하는 노드, 공격하는 노드
             Sequence attackSeq = new Sequence();
             attackSeq.AddChild(new IsPlayerInEnemyAttackRange(_enemyAttack, _enemyAnimation, _findArea, _nav, _routeFollower));
             attackSeq.AddChild(new EnemyFireNode(_enemyBT, _enemyHealth, _enemyAnimation, _enemyAttack, _findArea, _nav));
 
-            //셀렉터 생성
             BehaviorSelector combatSelector = new BehaviorSelector();
-            combatSelector.AddChild(attackSeq);//공격 시퀀스 실행
-            combatSelector.AddChild(new ChaseToPlayerNode(_enemyAttack, _enemyAnimation, _findArea, _nav, _routeFollower, _chaseSpeed));//위 시퀀스가 실패했을 경우 Player를 쫓음
+            combatSelector.AddChild(attackSeq);
+            combatSelector.AddChild(new ChaseToPlayerNode(_enemyAttack, _enemyAnimation, _findArea, _nav, _routeFollower, _chaseSpeed));
 
             Sequence combatSeq = new Sequence();
-            combatSeq.AddChild(new IsDetectedPlayerNode(_findArea)); //먼저 플레이어의 위치를 아는지 확인하는 노드
-            combatSeq.AddChild(combatSelector);//시퀀스 조립
+            combatSeq.AddChild(new IsDetectedPlayerNode(_findArea));
+            combatSeq.AddChild(combatSelector);
 
             Sequence moveToSoundPositionSeq = new Sequence();
             moveToSoundPositionSeq.AddChild(new HasSoundTargetNode(_enemyChase));
@@ -223,11 +209,6 @@ namespace MIssionOfMercenary
             return selectorTree;
         }
 
-        /*
-         * 고정형 적 BTTree 구조
-         * 방향은 전방 고정, 일정 범위 내로 들어오면 무조건 공격 -> 일단 쏘는건 계속 하되, 똑같이 30발 제한, 30발 다쏘면 일종의 일레이 시키고, 플레이어가 엄폐물에 숨으면 잠시 사격 정지,
-         */
-        // *** 추가: 순찰 노드가 이동을 처리할 때 호출한다.
         void MarkPatrolling()
         {
             _isPatrolling = true;
@@ -253,11 +234,7 @@ namespace MIssionOfMercenary
             attackSequence.AddChild(new IsPlayerInEnemyAttackRange(_enemyAttack, _enemyAnimation, _findArea, _nav));
             attackSequence.AddChild(new SentryEnemyAttackNode(_enemyBT, _sentryAttack, _sensor, _enemyAnimation));
 
-
             selectorTree.AddChild(attackSequence);
-
-            //SpawnAndChasePlayerNode()
-            //selectorTree.AddChild(new SpawnAndChasePlayerNode())
 
             return selectorTree;
         }
@@ -271,7 +248,6 @@ namespace MIssionOfMercenary
             }
 
             bool Right = _wayPointManager.TryGetRoutePoint(_routeID, out _wayPoint);
-            Debug.Log(_wayPoint);
         }
 
         public void LookAtPlayer()
@@ -280,7 +256,6 @@ namespace MIssionOfMercenary
             direction.y = 0;
 
             Quaternion targetRotation = Quaternion.LookRotation(direction);
-            //targetRotation = targetRotation * Quaternion.Euler(_lookVerticalOffset, _lookAngleOffset, 0);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, _turnSpeed * Time.deltaTime);
         }
 
@@ -299,7 +274,6 @@ namespace MIssionOfMercenary
 
 namespace MIssionOfMercenary
 {
-    // 추가: BT가 선택한 목적지의 A* 경유점을 NavMeshAgent로 순서대로 이동.
     public enum AStarRouteState
     {
         Moving,
@@ -340,7 +314,6 @@ namespace MIssionOfMercenary
             bool changed = _mode != mode;
             float distanceThreshold = mode == "chase" ? _repathDistance : 0.01f;
             bool moved = (goal - _goal).sqrMagnitude >= distanceThreshold * distanceThreshold;
-            // 추가: 순찰/조사 목표 변경은 즉시, 움직이는 추적 목표는 일정 간격으로 재탐색.
             bool needsPath = changed || (moved && (mode != "chase" || Time.time >= _nextRepathTime));
             if (needsPath)
             {
@@ -389,7 +362,6 @@ namespace MIssionOfMercenary
 
         public void Stop()
         {
-            // 추가: 재추적 시 새 경로를 계산하도록 목적지를 초기화.
             if (_mode == null)
             {
                 return;

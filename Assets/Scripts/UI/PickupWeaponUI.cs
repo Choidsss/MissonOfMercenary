@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace MIssionOfMercenary
 {
-    // 주울 수 있는 총기가 앞에 있으면 교체 안내를 보여준다.
     public class PickupWeaponUI : MonoBehaviour
     {
         [SerializeField] GameObject _pickupPanel;
@@ -31,7 +30,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 총기 UI에 나오는 이름과 같은 이름을 사용한다.
         static string GetWeaponName(DroppedWeapons weapon)
         {
             IFirearm firearm = weapon.GetComponent<IFirearm>();

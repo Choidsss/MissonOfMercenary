@@ -4,7 +4,6 @@ using UnityEngine.AI;
 
 namespace MIssionOfMercenary
 {
-    // *** 추가: 적마다 별도의 경로와 진행 위치를 보관한다.
     [RequireComponent(typeof(NavMeshAgent))]
     public class AStarEnemyMover : MonoBehaviour
     {
@@ -16,7 +15,6 @@ namespace MIssionOfMercenary
         bool _moving;
 
         public bool HasArrived { get; private set; }
-        // 추가: 이동 중 교전 정지를 실제 엄폐 도착과 구분.
         public bool IsPaused { get; private set; }
         public bool IsMoving => _moving && !IsPaused;
 
@@ -32,7 +30,6 @@ namespace MIssionOfMercenary
             IsPaused = false;
             _moving = false;
 
-            // 수정: 이동 시작 실패의 원인을 Grid, Agent 활성 상태, NavMesh 배치로 구분.
             if (grid == null)
             {
                 Debug.LogWarning("[Mover] 이동 실패: AStarGrid가 전달되지 않았습니다.", this);
@@ -55,12 +52,10 @@ namespace MIssionOfMercenary
             _path = grid.FindPath(_agent.transform.position, target);
             if (_path == null || _path.Count == 0)
             {
-                // 수정: 생성 좌표와 엄폐 좌표를 포함해 A* 경로 탐색 실패를 출력.
                 Debug.LogWarning($"[Mover] 이동 실패: A* 경로를 찾지 못했습니다. 출발: {transform.position}, 목표: {target}. 그리드 범위와 장애물 셀을 확인하세요.", this);
                 return false;
             }
 
-            // *** 추가: 실제 스폰 위치에서 출발 셀 중앙까지 먼저 이동한다.
             _index = 0;
             return SetNextDestination();
         }
@@ -89,7 +84,6 @@ namespace MIssionOfMercenary
                 StopMovement("이동 요청에 실패했습니다.");
             }
 
-            //이동 중 달리는 애니메이션
             if (_moving && _enemyAnimation != null)
                 _enemyAnimation.PlayTerroristRunAnimation();
 
@@ -116,10 +110,8 @@ namespace MIssionOfMercenary
 
             _index++;
 
-            //지정 엄폐물 위치 도착
             if (_index >= _path.Count)
             {
-
                 HasArrived = true;
                 StopMovement();
                 return;
@@ -127,7 +119,6 @@ namespace MIssionOfMercenary
             SetNextDestination();
         }
 
-        // 추가: 경로/인덱스/엄폐 예약을 유지하며 멈추고 회전 제어를 Combat에 넘김.
         public bool PauseMovement()
         {
             if (!_moving || _agent == null || !_agent.isActiveAndEnabled || !_agent.isOnNavMesh)
@@ -144,7 +135,6 @@ namespace MIssionOfMercenary
         {
             _moving = false;
             IsPaused = false;
-            // 수정: 도착뿐 아니라 실패/비활성화 시에도 달리기 해제.
             if (_enemyAnimation != null)
                 _enemyAnimation.PlayTerroristStopRunAnimation();
 

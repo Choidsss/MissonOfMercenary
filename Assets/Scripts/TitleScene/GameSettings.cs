@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace MIssionOfMercenary
 {
-    // *** 씬이 바뀌거나 게임을 다시 실행해도 사용자 설정을 유지한다.
     public static class GameSettings
     {
         const string SensitivityKey = "Settings.MouseSensitivity";

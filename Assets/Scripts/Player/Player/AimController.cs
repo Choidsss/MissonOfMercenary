@@ -46,16 +46,10 @@ namespace MIssionOfMercenary
 
         public bool IsAiming { get; private set; } = false;
 
-        /*
-         * An Issue where the head_bob effect is interrupted at the start due to a confict with the main camera's localposiiton retrieval.
-         * For now, resolving it by simply turning it off and on again whithin the 'Start' function;
-         * This will be need to refactoring later.
-         */
         void Start()
         {
             _headBob = GetComponent<HeadBob>();
 
-            //Head_bob Issue : This code will be repaired, after.
             _headBob.enabled = false;
             _headBob.enabled = true;
 
@@ -73,10 +67,8 @@ namespace MIssionOfMercenary
             UpdateFov();
             Aiming();
 
-            //Gun Recoil Recovery To Vector.zero (총 반동 원래상태로 돌리는 코드) 
             _targetRecoilPos = Vector3.Lerp(_targetRecoilPos, Vector3.zero, _recoverySpeed * Time.deltaTime);
 
-            //프레임마다 총 반동 계산한걸 카메라의 포지션에 할당
             _cam.transform.localPosition = _cameraOriginPos + _targetRecoilPos;
         }
 
@@ -95,7 +87,7 @@ namespace MIssionOfMercenary
             float targetFov = IsAiming ? _aimFov : _normalFov;
 
             _mainCamera.fieldOfView = Mathf.Lerp(_mainCamera.fieldOfView, targetFov, _aimSpeed * Time.deltaTime);
-            _weaponCamera.fieldOfView = _mainCamera.fieldOfView; // 동기화
+            _weaponCamera.fieldOfView = _mainCamera.fieldOfView;
         }
 
         void AimHandle()
@@ -117,7 +109,6 @@ namespace MIssionOfMercenary
                 _crossHair.SetActive(false);
                 _gunPosition.localPosition = Vector3.Lerp(_gunPosition.localPosition, _aimPosition.localPosition, _tiltSpeed * Time.deltaTime);
                 _gunPosition.localRotation = Quaternion.Lerp(_gunPosition.localRotation, _aimPosition.localRotation, _tiltSpeed * Time.deltaTime);
-
             }
             else
             {

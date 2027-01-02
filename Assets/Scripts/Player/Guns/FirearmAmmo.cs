@@ -28,7 +28,6 @@ namespace MIssionOfMercenary
             Loaded = Mathf.Max(0, Loaded - 1);
         }
 
-        // *** Transfer rounds only after the reload animation finishes.
         public void FinishReload()
         {
             int rounds = Mathf.Min(_capacity - Loaded, Reserve);

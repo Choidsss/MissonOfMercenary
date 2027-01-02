@@ -8,7 +8,6 @@ namespace MIssionOfMercenary
         [Header("Needed Asset")]
         [SerializeField] PlayerAssasinEnemy _assasinToEnemy;
 
-        // 문구는 패널 안의 KeyPromptText가 표시한다.
         [Header("Show Text")]
         [SerializeField] GameObject _assasinUIPanel;
 

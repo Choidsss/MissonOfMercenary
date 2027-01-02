@@ -23,9 +23,7 @@ namespace MIssionOfMercenary
         [SerializeField] int _bonusDamageLegs = 5;
         [SerializeField] int _bonusDamageHead = 20;
 
-        //int _bonusDamageBody = 0;
         int _totalDamage;
-
 
         private void Start()
         {
@@ -76,19 +74,14 @@ namespace MIssionOfMercenary
 
         public void ReceiveHit(RaycastHit hit, int damage)
         {
-            if (hit.collider.gameObject.layer != 10) { Debug.Log("Does Not Equal Layer Enemy"); }// 일단 조건 이렇게 해놓음
-
             if (hit.collider.gameObject.layer == 10)
             {
                 BodyPart hitPart = _part.GiveHitPart(hit);
 
-                // *** Spawn the assigned effect at the bullet impact, facing away from the surface.
                 if (_bloodEffectPrefab != null)
                 {
                     Instantiate(_bloodEffectPrefab, hit.point, Quaternion.LookRotation(hit.normal));
                 }
-
-                Debug.Log($"맞은 부위 : {hitPart}");
 
                 switch (hitPart)
                 {
@@ -106,11 +99,10 @@ namespace MIssionOfMercenary
                         break;
                 }
 
-                Debug.Log($"준 데미지 : {_totalDamage}");
                 _health.TakeDamege(_totalDamage);
                 _enemyAnimation.EnemyHitAnimation();
 
-                _pelivisRb.constraints = RigidbodyConstraints.FreezeRotationY;//Y만 체크(시선은 고정이되, 팔다리는 움직임)
+                _pelivisRb.constraints = RigidbodyConstraints.FreezeRotationY;
             }
         }
     }

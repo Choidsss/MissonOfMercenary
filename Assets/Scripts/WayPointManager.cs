@@ -3,13 +3,10 @@ using System.Collections.Generic;
 
 namespace MIssionOfMercenary
 {
-
-
     public class WayPointManager : MonoBehaviour
     {
         readonly Dictionary<string, Transform[]> _dicWayPoint = new Dictionary<string, Transform[]>();
 
-        // Start is called once before the first execution of Update after the MonoBehaviour is created
         void Awake()
         {
             SaveWayPoints();
@@ -23,7 +20,6 @@ namespace MIssionOfMercenary
 
                 if (_dicWayPoint.ContainsKey(routeID))
                 {
-                    Debug.Log("중복된 ID입니다.!!! 다시한번 확인하십시오!!!");
                     return;
                 }
 

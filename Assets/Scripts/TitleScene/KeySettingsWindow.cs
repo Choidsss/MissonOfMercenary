@@ -16,7 +16,6 @@ namespace MIssionOfMercenary
         private class KeyRow
         {
             [SerializeField] string _actionName;
-            // WASD처럼 여러 키가 묶인 동작에서 이 줄이 맡은 방향. 묶이지 않은 동작은 비워 둔다.
             [SerializeField] string _partName;
             [SerializeField] Button _button;
             [SerializeField] TMP_Text _keyText;
@@ -59,7 +58,6 @@ namespace MIssionOfMercenary
 
         [SerializeField] InputActionAsset _actions;
         [SerializeField] KeyRow[] _rows;
-        // 키를 기다리는 동안 다른 버튼이 눌리지 않게 화면을 덮는다.
         [SerializeField] GameObject _captureCover;
         [SerializeField] GameObject _usedWarning;
 
@@ -78,7 +76,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 키를 고르는 동안 총을 쏘거나 물건을 줍지 않도록 입력을 멈춘다.
         private void OnEnable()
         {
             _captureCover.SetActive(false);
@@ -139,7 +136,6 @@ namespace MIssionOfMercenary
         {
             _usedWarning.SetActive(false);
             _captureCover.SetActive(true);
-            // 선택된 버튼이 Enter 입력으로 다시 눌리지 않게 한다.
             if (EventSystem.current != null)
             {
                 EventSystem.current.SetSelectedGameObject(null);
@@ -162,7 +158,6 @@ namespace MIssionOfMercenary
                 Assign(row, path);
             }
 
-            // 고른 마우스 버튼이 화면의 다른 버튼까지 누르지 않도록 손을 뗄 때까지 덮어 둔다.
             while (IsMousePressed())
             {
                 yield return null;
@@ -175,7 +170,6 @@ namespace MIssionOfMercenary
 
         private void Assign(KeyRow selectedRow, string path)
         {
-            // 이 창의 다른 동작이 쓰는 키면 서로 맞바꾼다.
             foreach (KeyRow row in _rows)
             {
                 if (IsSamePath(row.Path, path))
@@ -187,7 +181,6 @@ namespace MIssionOfMercenary
                 }
             }
 
-            // 재장전처럼 이 창에서 바꿀 수 없는 동작이 쓰는 키는 고를 수 없다.
             foreach (InputBinding binding in _actions.bindings)
             {
                 if (!binding.isComposite && IsSamePath(binding.effectivePath, path))

@@ -6,8 +6,6 @@ namespace MIssionOfMercenary
 {
     public class EnemyChase : MonoBehaviour
     {
-        //Enemy Detected Player Make A Sound.
-
         bool _hasSoundTarget = false;
         Vector3 _sondTargetPosition = Vector3.zero; 
 
@@ -25,12 +23,10 @@ namespace MIssionOfMercenary
             if (!HasSoundTarget)
             {
                 DoFind = false;
-                //IsEnemyHeardSound = false;
             }
             else
             {
                 DoFind = true;
-                //IsEnemyHeardSound = true;
             }
         }
 
@@ -38,14 +34,12 @@ namespace MIssionOfMercenary
         {
             _sondTargetPosition = position;
             _hasSoundTarget = true;
-            Debug.Log($"HasSoundTarget Value = {HasSoundTarget}");
         }
 
         public void ClearSoundTarget()
         {
             _sondTargetPosition = Vector3.zero;
             _hasSoundTarget = false;
-            Debug.Log($"HasSoundTarget Value = {HasSoundTarget}");
         }
     }
 }

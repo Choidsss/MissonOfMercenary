@@ -15,14 +15,11 @@ namespace MIssionOfMercenary
 
             public string SpeakerName { get { return _speakerName; } } 
             public Color Color { get { return _color; } }
-            
         }
 
         [SerializeField] Color _defaultColor = Color.white;
         [SerializeField] List<SpeakerColor> _speakers = new List<SpeakerColor>();
 
-        // *** 화자 이름을 비교하고, 등록되지 않은 경우 기본 색상을 반환한다.
-        // 앞뒤 공백과 영문 대소문자는 무시한다.
         public Color GetColor(string speakerName)
         {
             if (string.IsNullOrWhiteSpace(speakerName) || _speakers == null)

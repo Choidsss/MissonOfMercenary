@@ -8,8 +8,6 @@ using UnityEngine.UI;
 
 namespace MIssionOfMercenary
 {
-    // 타이틀 메뉴와 설정창, 도움말 창에 Neon Tactical 에셋의 모양을 입힌다.
-    // 버튼에 연결된 기능은 바꾸지 않으며, 여러 번 실행해도 결과가 같다.
     public static class NeonStyleApplier
     {
         const string TITLE = "Apply Neon Style";
@@ -24,7 +22,6 @@ namespace MIssionOfMercenary
         const string DIMMER = "NeonDimmer";
         const string KEY_ICON = "KeyIcon";
 
-        // 에셋의 NT_Cyan 테마 색.
         static readonly Color ACCENT = new Color(0.1765f, 0.8863f, 0.902f);
         static readonly Color DANGER = new Color(1f, 0.1647f, 0.4275f);
         static readonly Color TEXT = new Color(0.902f, 0.9647f, 1f);
@@ -40,7 +37,6 @@ namespace MIssionOfMercenary
             EditorApplication.delayCall += AskOnce;
         }
 
-        // 아직 적용하지 않았으면 에디터를 켠 동안 한 번만 물어본다.
         private static void AskOnce()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || SessionState.GetBool(ASKED_KEY, false)
@@ -163,7 +159,6 @@ namespace MIssionOfMercenary
             if (button == null) return;
 
             SetRect(button.transform, 0f, 0f, 1f, 1f);
-            // 글자 뒤에 따로 깔려 있던 이미지는 버튼 배경과 겹치므로 끈다.
             Transform oldFill = button.transform.Find("Fill");
             if (oldFill != null && oldFill.TryGetComponent(out Image oldImage)) oldImage.enabled = false;
 
@@ -178,7 +173,6 @@ namespace MIssionOfMercenary
 
         private static void StylePanel(Transform panel)
         {
-            // 창이 열리면 뒤 화면을 어둡게 하고 뒤에 있는 버튼이 눌리지 않게 한다.
             RectTransform dimmer = AddImage(panel, DIMMER, "UI/fill_square", new Color(0f, 0f, 0f, 0.88f), false);
             dimmer.GetComponent<Image>().raycastTarget = true;
             dimmer.anchorMin = dimmer.anchorMax = new Vector2(0.5f, 0.5f);
@@ -323,7 +317,6 @@ namespace MIssionOfMercenary
             SetRect(icon, 0.15f, bottom, 0.24f, top);
         }
 
-        // 이미 만든 장식이 있으면 다시 사용한다.
         private static RectTransform AddImage(Transform parent, string imageName, string spriteName, Color color, bool isSliced, float pixelMultiplier = 1f)
         {
             Transform found = parent.Find(imageName);
@@ -338,7 +331,6 @@ namespace MIssionOfMercenary
             Image image = found.GetComponent<Image>();
             SetSprite(image, spriteName, color, isSliced, pixelMultiplier);
             image.raycastTarget = false;
-            // 글자를 가리지 않도록 가장 뒤에 놓는다.
             found.SetAsFirstSibling();
             return (RectTransform)found;
         }

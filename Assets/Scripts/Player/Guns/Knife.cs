@@ -36,7 +36,6 @@ namespace MIssionOfMercenary
 
         public WeaponType WeaponType { get { return _firearmDef.GunWeaponType; } }
 
-        // *** Expose weapon data for the HUD.
         public FirearmDefinition Definition => _firearmDef;
 
         private void OnDisable()
@@ -49,7 +48,6 @@ namespace MIssionOfMercenary
             KnifeMovement();
         }
 
-        //공격 실행
         public void ExecuteAttack()
         {
             if (!isActiveAndEnabled || _isAttacking) { return; }
@@ -62,7 +60,6 @@ namespace MIssionOfMercenary
             _isAttacking = true;
         }
 
-        //칼의 움직임
         void KnifeMovement()
         {
             if (!_isAttacking) { return; }

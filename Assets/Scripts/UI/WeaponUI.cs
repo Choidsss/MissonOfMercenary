@@ -6,11 +6,7 @@ namespace MIssionOfMercenary
 {
     public class WeaponUI : MonoBehaviour
     {
-        //[SerializeField] IWeapons _currentWeapon;
-        //[SerializeField] TextMeshProUGUI _tmp;
-
         [SerializeField] Image _weaponImage;
-        // *** Display the equipped weapon name.
         [SerializeField] Text _weaponName;
         [SerializeField] TextMeshProUGUI _ammo;
         [SerializeField] TextMeshProUGUI _weaponType;
@@ -18,11 +14,11 @@ namespace MIssionOfMercenary
         [SerializeField] TextMeshProUGUI _reserveAmmo;
         Text _legacyReserve;
         int _shownReserve = int.MinValue;
+        int _shownAmmo = int.MinValue;
         IWeapons _currentWeapon;
 
         private void Awake()
         {
-            // *** The main scene adds ReserveAmmo alongside AmmoTMP on the shared HUD.
             Transform panel = _ammo.transform.parent;
             if (_reserveAmmo == null)
             {
@@ -53,6 +49,17 @@ namespace MIssionOfMercenary
             }
         }
 
+        private void ShowLoadedAmmo(int rounds)
+        {
+            if (rounds == _shownAmmo)
+            {
+                return;
+            }
+
+            _shownAmmo = rounds;
+            _ammo.text = rounds.ToString();
+        }
+
         void Update()
         {
             ShowAmmoAndType();
@@ -65,7 +72,6 @@ namespace MIssionOfMercenary
             ShowAmmoAndType();
         }
 
-        // *** Read the name and icon from the equipped weapon definition.
         void UpdateWeaponInfo()
         {
             FirearmDefinition definition = null;
@@ -76,6 +82,11 @@ namespace MIssionOfMercenary
             else if (_currentWeapon is Knife knife)
             {
                 definition = knife.Definition;
+            }
+
+            if (_currentWeapon != null)
+            {
+                _weaponType.text = _currentWeapon.WeaponType.ToString();
             }
 
             if (_weaponName != null)
@@ -95,19 +106,21 @@ namespace MIssionOfMercenary
             if (_currentWeapon == null)
             {
                 ShowReserve(-1);
+                _shownAmmo = int.MinValue;
                 _ammo.text = "--";
                 _weaponType.text = "None";
                 return;
-            }
-            _weaponType.text = _currentWeapon.WeaponType.ToString();
+            }
+
             if(_currentWeapon is IFirearm firearm)
             {
                 ShowReserve(firearm.Ammo.Reserve);
-                _ammo.text = firearm.CurrentAmmo.ToString();
+                ShowLoadedAmmo(firearm.CurrentAmmo);
             }
             else
             {
                 ShowReserve(-1);
+                _shownAmmo = int.MinValue;
                 _ammo.text = "-- / --";
             }
         }

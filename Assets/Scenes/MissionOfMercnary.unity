@@ -31910,6 +31910,10 @@ PrefabInstance:
       propertyPath: '_patrolPoints.Array.data[2]'
       value: 
       objectReference: {fileID: 487248043}
+    - target: {fileID: 1767810977815242391, guid: e3c484cb3358b494b846fc3189dfd34c, type: 3}
+      propertyPath: _hitMask.m_Bits
+      value: 16777203
+      objectReference: {fileID: 0}
     - target: {fileID: 2921699445961997115, guid: e3c484cb3358b494b846fc3189dfd34c, type: 3}
       propertyPath: _player
       value: 

@@ -42,7 +42,7 @@ namespace MIssionOfMercenary
 
             GameObject mark = _prefabBulletMark.Dequeue();
 
-            mark.transform.SetParent(null); //이렇게 해야 안따라옴
+            mark.transform.SetParent(null);
             mark.transform.SetPositionAndRotation(position, rotation);
             mark.SetActive(true);
             mark.GetComponent<BulletMarkPool>().BeginLifeTime();
@@ -50,7 +50,6 @@ namespace MIssionOfMercenary
 
         public void ReturnBulletMark(GameObject bulletMark)
         {
-            // 이미 큐에 반환된 오브젝트가 중복으로 들어가는 것을 막는다.
             if (!bulletMark.activeSelf)
             {
                 return;

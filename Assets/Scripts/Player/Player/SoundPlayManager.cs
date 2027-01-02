@@ -3,10 +3,8 @@ using System.Collections;
 
 namespace MIssionOfMercenary
 {
-    // *** 현재 장착 중인 무기의 사운드를 플레이어에서 재생한다.
     public class SoundPlayManager : MonoBehaviour
     {
-        // *** 각 단계의 대기 시간은 바로 이전 소리에서 지난 시간이다.
         [System.Serializable]
         private class ReloadSoundStep
         {
@@ -52,7 +50,6 @@ namespace MIssionOfMercenary
                 _weaponManager = GetComponent<WeaponManager>();
             }
 
-            // *** 연결된 AudioSource가 없으면 플레이어용 2D 소스를 만든다.
             if (_audioSource == null)
             {
                 _audioSource = gameObject.AddComponent<AudioSource>();
@@ -69,7 +66,6 @@ namespace MIssionOfMercenary
             PlayBackgroundSound();
         }
 
-        // 지면 위에서 실제로 걸은 거리마다 한 번 재생한다. By_Codex
         private void FixedUpdate()
         {
             if (_body == null || _playerMove == null || _footStepClip == null)
@@ -115,7 +111,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 피해 적용 후 남은 체력으로 이번 피격음의 크기를 정한다. By_Codex
         public void PlayHitSound(int currentHealth, int maxHealth)
         {
             if (!isActiveAndEnabled || _hitClip == null || maxHealth <= 0)
@@ -136,16 +131,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 플레이어의 효과음 소스로 재생해 거리 감쇠를 피한다. By_Codex
-        // public void PlayNearMiss(AudioClip clip, float volume)
-        // {
-        // if (isActiveAndEnabled && clip != null)
-        // {
-        // _audioSource.PlayOneShot(clip, volume);
-        // }
-        // }
-
-        // 무기 효과음과 독립적으로 배경음을 반복 재생한다. By_Codex
         public void PlayBackgroundSound()
         {
             if (_backgroundClip == null || !isActiveAndEnabled)
@@ -169,7 +154,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 설정창이나 인스펙터에서 음량을 바꾸면 바로 반영한다.
         private void Update()
         {
             ApplyBackgroundVolume();
@@ -183,7 +167,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // *** 공격이 실제로 성공한 시점에 호출한다.
         public void PlayFireSound()
         {
             if (_weaponManager == null || _weaponManager.Weapon == null)
@@ -200,7 +183,6 @@ namespace MIssionOfMercenary
             _audioSource.PlayOneShot(definition.FireSound, SoundSettings.GetVolume(SoundCategory.Gun));
         }
 
-        // *** 재장전 시작 시 해당 무기에 맞는 함수를 한 번 호출한다.
         public void PlayARReloadSound()
         {
             StartReloadSound(_arReloadSounds, WeaponType.AR);
@@ -211,7 +193,6 @@ namespace MIssionOfMercenary
             StartReloadSound(_handgunReloadSounds, WeaponType.HG);
         }
 
-        // *** 재장전이 취소되는 곳에서 호출하면 남은 단계가 재생되지 않는다.
         public void StopReloadSound()
         {
             if (_reloadSoundRoutine != null)

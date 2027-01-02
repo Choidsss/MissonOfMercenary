@@ -7,7 +7,6 @@ using UnityEngine.SceneManagement;
 
 namespace MIssionOfMercenary
 {
-    // 무기가 모인 곳과 탄약 보급 상자마다 SupplyMarker를 하나씩 만든다. 이미 있는 씬은 건드리지 않는다.
     public static class SupplyMarkerCreator
     {
         const string TITLE = "Create Supply Markers";
@@ -18,7 +17,6 @@ namespace MIssionOfMercenary
         const string AMMO_MARKER = "AmmoMarker";
         const string ASKED_KEY = "SupplyMarkerCreator.Asked";
 
-        // 이 거리 안에 있는 무기는 한 묶음으로 보고 아이콘을 하나만 띄운다.
         const float GROUP_DISTANCE = 8f;
         const float ICON_HEIGHT = 1.6f;
 
@@ -30,7 +28,6 @@ namespace MIssionOfMercenary
             EditorApplication.delayCall += AskOnce;
         }
 
-        // 아직 만들지 않았으면 에디터를 켠 동안 한 번만 물어본다.
         private static void AskOnce()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || SessionState.GetBool(ASKED_KEY, false)) return;
@@ -121,7 +118,6 @@ namespace MIssionOfMercenary
             List<Bounds> groups = new List<Bounds>();
             foreach (DroppedWeapons weapon in FindAll<DroppedWeapons>(scene))
             {
-                // 플레이어가 들고 있는 무기는 제외한다.
                 if (weapon.GetComponentInParent<MissionOfMercenary.PlayerMove>(true) == null)
                 {
                     AddToGroup(groups, weapon.transform.position);
@@ -169,7 +165,6 @@ namespace MIssionOfMercenary
             icon.SetParent(marker.transform, false);
             icon.localPosition = Vector3.up * ICON_HEIGHT;
 
-            // 밝은 곳에서도 보이도록 어두운 판 위에 아이콘을 놓는다.
             SpriteRenderer[] renderers =
             {
                 CreateRenderer(icon, "Plate", "UI/slot_bg", new Color(1f, 1f, 1f, 0.85f), 1f, 0),
@@ -197,7 +192,6 @@ namespace MIssionOfMercenary
             renderer.sprite = LoadSprite(spriteName);
             renderer.color = color;
             renderer.sortingOrder = order;
-            // 그림의 원래 크기와 상관없이 가로를 1로 맞춘다.
             created.transform.localScale = Vector3.one * (size / renderer.sprite.bounds.size.x);
             return renderer;
         }

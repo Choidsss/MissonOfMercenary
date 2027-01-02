@@ -49,7 +49,6 @@ namespace MIssionOfMercenary
         {
             Transform leftSource = GetLeftHandSource();
 
-            // Keep the arm posed for one-handed weapons instead of releasing it to Animator. By Codex
             if (_leftIKConstraint != null)
                 _leftIKConstraint.weight = leftSource != null ? 1f : 0f;
 
@@ -60,17 +59,6 @@ namespace MIssionOfMercenary
 
             CopyPose(_leftHandTarget, leftSource);
         }
-
-        //Transform GetLeftHandSource()
-        //{
-        //    if (_currentData == null)
-        //        return null;
-
-        //    // Two-handed weapons follow their grip; a free hand follows the independent rest pose. By Codex
-        //    return _currentData.UseLeftHandIK
-        //        ? _currentData.LeftGripPoint
-        //        : _leftHandRestTarget;
-        //}
 
         public void SetLeftHandOverride(Transform target)
         {

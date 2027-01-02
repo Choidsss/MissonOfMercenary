@@ -54,7 +54,6 @@ namespace MIssionOfMercenary
             Write(data);
         }
 
-        // 이어 할 때 끝낸 전투가 다시 시작되지 않도록 완료한 미션을 저장한다.
         public static void CompleteMission(GameObject mission)
         {
             if (mission.scene.name != SceneName) return;
@@ -98,7 +97,6 @@ namespace MIssionOfMercenary
             if (data == null) return false;
             pose = new Pose(data._position, data._rotation);
             loadout = data._loadout;
-            // 방문 순서대로 저장되므로 마지막 항목이 현재 체크포인트다.
             string lastVisitedName = data._visited.Count > 0 ? data._visited[data._visited.Count - 1] : null;
             foreach (GameObject root in player.gameObject.scene.GetRootGameObjects())
             {

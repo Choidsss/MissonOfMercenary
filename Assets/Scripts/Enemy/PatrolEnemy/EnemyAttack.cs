@@ -74,7 +74,6 @@ namespace MIssionOfMercenary
                     continue;
                 }
 
-                // *** Apply damage only when an exposed player collider is the first obstruction.
                 PlayerHealth playerHealth = hit.collider.GetComponentInParent<PlayerHealth>();
                 if (playerHealth != null)
                 {
@@ -84,7 +83,6 @@ namespace MIssionOfMercenary
                 break;
             }
 
-            // *** Align the projectile with its actual direction and pass this enemy's damage.
             GameObject ammo = _enemyBulletPooling.GetBullet(_muzzle.transform.position, Quaternion.LookRotation(direction));
             if (ammo == null)
             {
@@ -99,19 +97,16 @@ namespace MIssionOfMercenary
 
             if(ammoRb == null)
             {
-                Debug.Log("RigidBody does not exist! Please Check the Component");
                 _enemyBulletPooling.ReturnBullet(ammo);
                 return;
             }
 
             ammoRb.useGravity = false;
             ammoRb.linearVelocity = direction * _bulletSpeed;
-            // *** 실제로 탄환이 발사된 프레임에 총구에서 효과음을 재생한다.
             if (_gunshotSource != null && _gunshotSource.clip != null)
             {
                 _gunshotSource.PlayOneShot(_gunshotSource.clip, SoundSettings.GetVolume(SoundCategory.Gun));
             }
-            Debug.Log("PatrolEnemy Fire!");
         }
     }
 }

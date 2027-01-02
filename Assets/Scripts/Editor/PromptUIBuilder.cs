@@ -18,7 +18,6 @@ using Object = UnityEngine.Object;
 
 namespace MIssionOfMercenary
 {
-    // 게임 중 안내 문구를 번역 테이블과 연결하고, 타이틀에 초기화 확인 창을 만든다. 여러 번 실행해도 결과가 같다.
     public static class PromptUIBuilder
     {
         const string TITLE = "Build Prompt UI";
@@ -53,7 +52,6 @@ namespace MIssionOfMercenary
             EditorApplication.delayCall += AskOnce;
         }
 
-        // 아직 적용하지 않았으면 에디터를 켠 동안 한 번만 물어본다.
         private static void AskOnce()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || SessionState.GetBool(ASKED_KEY, false)
@@ -88,7 +86,6 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            // 프리팹이 바뀌면 열려 있는 씬에도 영향을 주므로 먼저 모두 저장한다.
             for (int i = 0; i < SceneManager.sceneCount; i++)
             {
                 Scene scene = SceneManager.GetSceneAt(i);
@@ -138,7 +135,6 @@ namespace MIssionOfMercenary
             }
 
             SetPrompt(found["ChargeAmmo"].GetComponent<TMP_Text>(), "prompt_supply_ammo", "Interaction");
-            // 보급 상자 가까이에서만 켜지도록 처음에는 꺼 둔다.
             found["ChargeAmmo"].gameObject.SetActive(false);
 
             SetPrompt(found["EnableAssasinShowToPlayer"].GetComponent<TMP_Text>(), "prompt_assassinate", "Assasin");
@@ -154,7 +150,6 @@ namespace MIssionOfMercenary
             return null;
         }
 
-        // 에임 모드의 보급 상자는 씬에 따로 둔 문구를 사용한다.
         private static string EditAimMode(Scene scene)
         {
             foreach (GameObject root in scene.GetRootGameObjects())
@@ -194,7 +189,6 @@ namespace MIssionOfMercenary
                 if (startPanel.Find(path) == null) return $"{path}을 찾지 못했습니다.";
             }
 
-            // 도움말 창을 복제해 같은 디자인을 사용한다.
             GameObject panel = Object.Instantiate(startPanel.Find("HelpPanel").gameObject, startPanel);
             panel.name = CONFIRM_PANEL;
             panel.SetActive(false);
@@ -224,7 +218,6 @@ namespace MIssionOfMercenary
             SetText(confirm.GetComponentInChildren<TMP_Text>(true), "reset_confirm");
             UnityEventTools.AddPersistentListener(confirm.onClick, manager.RestartMission);
 
-            // 초기화 버튼은 바로 초기화하지 않고 확인 창만 연다.
             Button reset = startPanel.Find("Reset").GetComponent<Button>();
             reset.onClick = new Button.ButtonClickedEvent();
             UnityEventTools.AddBoolPersistentListener(reset.onClick, panel.SetActive, true);
@@ -248,7 +241,6 @@ namespace MIssionOfMercenary
             bool wasOpen = scene.isLoaded;
             if (!wasOpen) scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
 
-            // 문제가 있으면 이유를, 적용했으면 null을 돌려받는다.
             string result = edit(scene);
             if (result == null)
             {
@@ -294,7 +286,6 @@ namespace MIssionOfMercenary
             EditorUtility.SetDirty(localize);
         }
 
-        // 코드로 만드는 건너뛰기 문구처럼 기본 글꼴을 쓰는 글자도 한글이 나오게 한다.
         private static void AddFallbackFont()
         {
             SerializedObject settings = new SerializedObject(TMP_Settings.instance);
@@ -322,7 +313,6 @@ namespace MIssionOfMercenary
                 SharedTableData.SharedTableEntry entry = collection.SharedData.GetEntry(textKey) ?? collection.SharedData.AddKey(textKey);
                 _textIds[textKey] = entry.Id;
 
-                // 이미 있는 번역은 직접 고쳤을 수 있으므로 그대로 둔다.
                 foreach (StringTable table in collection.StringTables)
                 {
                     if (table.GetEntry(entry.Id) != null) continue;

@@ -17,7 +17,6 @@ using Object = UnityEngine.Object;
 
 namespace MIssionOfMercenary
 {
-    // 타이틀의 도움말 버튼과 창, 에임 모드의 기본 키 안내를 만든다. 이미 만든 것은 건드리지 않는다.
     public static class HelpUIBuilder
     {
         const string TITLE = "Build Help UI";
@@ -65,7 +64,6 @@ namespace MIssionOfMercenary
             EditorApplication.delayCall += AskOnce;
         }
 
-        // 아직 만들지 않았으면 에디터를 켠 동안 한 번만 물어본다.
         private static void AskOnce()
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || SessionState.GetBool(ASKED_KEY, false))
@@ -108,7 +106,6 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            // 편집 중인 씬은 먼저 저장해야 한다.
             foreach (string path in new[] { TITLE_SCENE_PATH, AIM_SCENE_PATH })
             {
                 Scene scene = SceneManager.GetSceneByPath(path);
@@ -137,7 +134,6 @@ namespace MIssionOfMercenary
                 scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
             }
 
-            // 문제가 있으면 이유를, 만들었으면 null을 돌려받는다.
             string problem = build(scene);
             bool isSaved = true;
             if (problem == null)
@@ -195,7 +191,6 @@ namespace MIssionOfMercenary
             return null;
         }
 
-        // 설정창을 복제한 뒤 제목과 Undo 버튼만 남기고 본문을 넣는다.
         private static GameObject CreateHelpPanel(Transform startPanel)
         {
             GameObject panel = Object.Instantiate(startPanel.Find("SettingsPanel").gameObject, startPanel);
@@ -205,7 +200,6 @@ namespace MIssionOfMercenary
             Transform background = panel.transform.Find("BackGround");
             RemoveChildren(background, "UndoButton", "Settings", "MouseSensitivity");
 
-            // 뒤에 있는 메뉴 글자와 겹쳐 보이지 않도록 배경을 진하게 한다.
             background.GetComponent<Image>().color = new Color(0.03f, 0.05f, 0.08f, 0.96f);
 
             Transform title = background.Find("Settings");
@@ -237,7 +231,6 @@ namespace MIssionOfMercenary
             Transform end = startPanel.Find("EndBG");
             GameObject help = Object.Instantiate(end.gameObject, startPanel);
             help.name = "HelpBG";
-            // 설정창이 열렸을 때 이 버튼이 창 위로 올라오지 않게 한다.
             help.transform.SetSiblingIndex(end.GetSiblingIndex() + 1);
 
             Button button = help.GetComponentInChildren<Button>(true);
@@ -248,7 +241,6 @@ namespace MIssionOfMercenary
             ArrangeButtons(startPanel);
         }
 
-        // 종료 버튼 아래에 자리가 없어 첫 버튼은 그대로 두고 화면 안에 같은 간격으로 놓는다.
         private static void ArrangeButtons(Transform startPanel)
         {
             const float HEIGHT = 86f;
@@ -265,7 +257,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 시작 표적의 자식으로 만들어 표적을 쏘면 함께 사라지게 한다.
         private static string BuildKeyGuide(Scene scene)
         {
             if (FindInScene(scene, KEY_GUIDE) != null) return "이미 있어서 그대로 두었습니다.";
@@ -294,7 +285,6 @@ namespace MIssionOfMercenary
             return null;
         }
 
-        // 선택한 언어의 글자가 나오도록 번역 테이블과 연결한다.
         private static void SetText(TMP_Text text, string textKey)
         {
             text.font = _font;
@@ -374,7 +364,6 @@ namespace MIssionOfMercenary
                 SharedTableData.SharedTableEntry entry = collection.SharedData.GetEntry(textKey) ?? collection.SharedData.AddKey(textKey);
                 _textIds[textKey] = entry.Id;
 
-                // 이미 있는 번역은 직접 고쳤을 수 있으므로 그대로 둔다.
                 foreach (StringTable table in collection.StringTables)
                 {
                     if (table.GetEntry(entry.Id) == null)

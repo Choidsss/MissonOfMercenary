@@ -9,7 +9,6 @@ namespace MIssionOfMercenary
         [SerializeField] GameObject _weaponPrefab;
         [SerializeField] Sprite _weaponIcon;
 
-        // *** 총기별 발사 소리를 인스펙터에서 설정한다.
         [Header("Weapon Sound")]
         [SerializeField] AudioClip _fireSound;
 
@@ -26,7 +25,6 @@ namespace MIssionOfMercenary
         [Header("Magazine Capacity")]
         [SerializeField] int _magazineCapacity;
 
-        // *** Starting total includes the rounds loaded in the magazine.
         [SerializeField, Min(0)] int _totalAmmo = 210;
         public int TotalAmmo => Mathf.Max(0, _totalAmmo);
 
@@ -52,6 +50,5 @@ namespace MIssionOfMercenary
         public float AimSpreadAngle => _aimSpreadAngle;
         public int Damage => _damage;
         public int MagazineCapacity => _magazineCapacity;
-
     }
 }

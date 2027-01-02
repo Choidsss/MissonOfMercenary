@@ -47,7 +47,6 @@ namespace MIssionOfMercenary
             }
         }
 
-
         public void PlayTrail(Vector3 position, Vector3 direction, float distance, float speed)
         {
             if (_trailPool.Count == 0) { return; }
@@ -55,8 +54,8 @@ namespace MIssionOfMercenary
 
             GameObject trailObject = _trailPool.Dequeue();
 
-            trailObject.transform.SetParent(null, true);//자식오브젝트가 아닌 좌표를 월드기준으로 놓아 독립
-            trailObject.transform.SetPositionAndRotation(position, Quaternion.LookRotation(direction));//부모의 자식으로 생성하기에, 이동의 영향을 받는다
+            trailObject.transform.SetParent(null, true);
+            trailObject.transform.SetPositionAndRotation(position, Quaternion.LookRotation(direction));
 
             _activeTrail.Add(trailObject);
 

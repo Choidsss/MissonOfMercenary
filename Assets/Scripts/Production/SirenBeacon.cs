@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace MIssionOfMercenary
 {
-    // 연구소 경보가 울리는 동안 불을 켜고 돌린다. 프리팹을 씬에 더 놓기만 해도 함께 동작한다.
     public class SirenBeacon : MonoBehaviour
     {
         [SerializeField] Transform _rotor;

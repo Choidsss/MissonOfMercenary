@@ -22,7 +22,6 @@ namespace MIssionOfMercenary
                 direction.Normalize();
             }
 
-            //return _mainCamera.ViewportPointToRay(_centerPoint);
             return new Ray(_mainCamera.transform.position, direction);
         }
     }

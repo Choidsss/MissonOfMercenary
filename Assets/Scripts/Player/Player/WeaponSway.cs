@@ -25,11 +25,9 @@ namespace MIssionOfMercenary
             _inputReader.OnLookEvent -= WeaponSwayHandle;
         }
 
-        
-
         void Start()
         {
-            _originPos = transform.localPosition; // 원래 위치 저장
+            _originPos = transform.localPosition;
         }
 
         private void LateUpdate()
@@ -37,10 +35,9 @@ namespace MIssionOfMercenary
             _swayTarget = Vector3.Lerp(_swayTarget, Vector3.zero, _swaySpeed * Time.deltaTime);
             _swayOffset = Vector3.Lerp(_swayOffset, _swayTarget, _swaySpeed * Time.deltaTime);
 
-            transform.localPosition = _originPos + _swayOffset; // 원래 위치 + 오프셋
+            transform.localPosition = _originPos + _swayOffset;
         }
 
-        //This Function is accept input value By InputActionAsset
         void WeaponSwayHandle(Vector2 value)
         {
             float mouseX = -value.x;

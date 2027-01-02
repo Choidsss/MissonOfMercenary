@@ -7,9 +7,6 @@ namespace MIssionOfMercenary
     {
         const float ShakeDelay = 28f / 60f;
 
-        //[Header("Container Production")]
-        //[SerializeField] GameObject _production;
- 
         [Header("Explosion Variable")]
         [SerializeField] Camera _explosionCam;
         [SerializeField] CameraShakerEditor _cameraShakerEditor;

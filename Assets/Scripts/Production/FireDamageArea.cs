@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace MIssionOfMercenary
 {
-    // 자식으로 있는 불에 플레이어가 가까이 가면 일정 간격으로 피해를 준다.
     public class FireDamageArea : MonoBehaviour
     {
         const int CIRCLE_SEGMENT_COUNT = 32;
@@ -12,7 +11,6 @@ namespace MIssionOfMercenary
         [SerializeField, Min(0)] int _damage = 10;
         [SerializeField, Min(0.1f)] float _interval = 2f;
 
-        // 불 오브젝트의 이름에 있는 크기(Big, Medium, Small)에 따라 정해진다.
         [Header("Radius")]
         [SerializeField, Min(0f)] float _bigRadius = 2.5f;
         [SerializeField, Min(0f)] float _mediumRadius = 1.8f;
@@ -20,23 +18,25 @@ namespace MIssionOfMercenary
         [SerializeField, Min(0f)] float _heightRange = 3f;
 
         readonly List<Transform> _fires = new List<Transform>();
+        readonly List<float> _fireRadii = new List<float>();
         PlayerHealth _playerHealth;
         float _nextDamageTime;
 
         private void Start()
         {
-            // 불타는 소리는 설정창의 효과음 크기를 따른다.
             gameObject.AddComponent<SoundCategoryGroup>();
             _playerHealth = FindFirstObjectByType<PlayerHealth>();
             foreach (Transform fire in transform)
             {
-                if (IsFire(fire)) _fires.Add(fire);
+                if (!IsFire(fire)) continue;
+
+                _fires.Add(fire);
+                _fireRadii.Add(GetRadius(fire));
             }
         }
 
         private void Update()
         {
-            // 불이 겹친 곳에서도 간격마다 한 번만 피해를 준다.
             if (_playerHealth == null || _playerHealth.CurrentHealth <= 0 || Time.time < _nextDamageTime)
             {
                 return;
@@ -51,8 +51,9 @@ namespace MIssionOfMercenary
 
         private bool IsNearFire(Vector3 playerPosition)
         {
-            foreach (Transform fire in _fires)
+            for (int i = 0; i < _fires.Count; i++)
             {
+                Transform fire = _fires[i];
                 if (fire == null || !fire.gameObject.activeInHierarchy)
                 {
                     continue;
@@ -65,7 +66,7 @@ namespace MIssionOfMercenary
                 }
 
                 offset.y = 0f;
-                float radius = GetRadius(fire);
+                float radius = _fireRadii[i];
                 if (offset.sqrMagnitude <= radius * radius)
                 {
                     return true;

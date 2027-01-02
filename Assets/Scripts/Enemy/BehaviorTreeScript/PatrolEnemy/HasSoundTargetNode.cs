@@ -14,7 +14,7 @@ namespace MIssionOfMercenary
 
         public override State Evaluate()
         {
-            if(_enemy == null) { Debug.Log("Can't Find a EnemyChase Component"); return State.Failure; }
+            if(_enemy == null) { return State.Failure; }
 
             if (_enemy.HasSoundTarget)
             {

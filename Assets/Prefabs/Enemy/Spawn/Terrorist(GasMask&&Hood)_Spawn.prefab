@@ -150,6 +150,11 @@ MonoBehaviour:
   _ammo: {fileID: 8792954647265824588, guid: afad03405a8b4914c97c78e992bed72e, type: 3}
   _muzzle: {fileID: 500895172636616455}
   _muzzleFire: {fileID: 2427809236954824062}
+  _hitMask:
+    serializedVersion: 2
+    m_Bits: 16777203
+  _targetHeight: 1.2
+  _gunshotSource: {fileID: 0}
 --- !u!114 &8706465741761599208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175,6 +180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _pelivisRb: {fileID: 5227528638472433865}
+  _bloodEffectPrefab: {fileID: 0}
   _bonusDamageArms: 5
   _bonusDamageLegs: 5
   _bonusDamageHead: 20
@@ -250,6 +256,7 @@ MonoBehaviour:
   _attackRange: 10
   _maxAmmo: 30
   _bulletPool: {fileID: 6270025430313074516}
+  _gunshotSource: {fileID: 0}
   _muzzle: {fileID: 3343194251288615274}
   _muzzleFlash: {fileID: 2427809236954824062}
   _muzzleFlashDuration: 0.05

@@ -6,10 +6,10 @@ namespace MIssionOfMercenary
     {
         [Header("Pickup Collider Settings")]
 
-        [Tooltip("ÀÚµ¿ »ý¼ºµÉ ÀÚ½Ä ¿ÀºêÁ§Æ® ÀÌ¸§")]
+        [Tooltip("ìžë™ ìƒì„±ë  ìžì‹ ì˜¤ë¸Œì íŠ¸ ì´ë¦„")]
         [SerializeField] private string _triggerObjectName = "PickupTrigger";
 
-        [Tooltip("ÃÑ±â ¸ðµ¨º¸´Ù Ãß°¡·Î ³ÐÈú ¿©¹é")]
+        [Tooltip("ì´ê¸° ëª¨ë¸ë³´ë‹¤ ì¶”ê°€ë¡œ ë„“íž ì—¬ë°±")]
         [SerializeField] private float _padding = 0.1f;
 
         public string TriggerObjectName => _triggerObjectName;

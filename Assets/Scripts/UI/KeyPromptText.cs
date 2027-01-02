@@ -5,7 +5,6 @@ using UnityEngine.Localization;
 
 namespace MIssionOfMercenary
 {
-    // 키 안내 문구를 선택한 언어로 보여준다. {0}에는 지금 설정된 키, {1}에는 추가 내용이 들어간다.
     public class KeyPromptText : MonoBehaviour
     {
         const string TABLE_NAME = "UI";

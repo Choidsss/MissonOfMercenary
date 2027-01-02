@@ -4,12 +4,10 @@ using UnityEngine.InputSystem;
 
 namespace MIssionOfMercenary
 {
-    // 사용자가 바꾼 키를 저장하고 불러온다.
     public static class KeyBindings
     {
         const string SAVE_KEY = "Settings.KeyBindings";
 
-        // 화면의 안내 문구가 바뀐 키 이름을 다시 표시하도록 알린다.
         public static event Action Changed;
 
         public static void Load(InputActionAsset actions)
@@ -24,7 +22,6 @@ namespace MIssionOfMercenary
             Changed?.Invoke();
         }
 
-        // 동작에 지금 연결된 키의 이름을 돌려준다.
         public static string GetKeyName(InputActionAsset actions, string actionName)
         {
             InputAction action = actions.FindAction(actionName);
@@ -47,7 +44,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 저장된 내용이 없으면 기본 키로 되돌린다.
         static void Apply(InputActionAsset actions, string json)
         {
             actions.RemoveAllBindingOverrides();

@@ -12,13 +12,11 @@ namespace MIssionOfMercenary
         [SerializeField] float _radius;
         [SerializeField] LayerMask _enemyLayer;
 
-        // 수정: 실제 발사가 성공했을 때 무기가 소리 전파를 호출한다.
         public void NotifyShot()
         {
             Collider[] cols = Physics.OverlapSphere(transform.position, _radius, _enemyLayer, QueryTriggerInteraction.Ignore);
             HashSet<EnemyChase> foundEnemies = new HashSet<EnemyChase>();
             HashSet<Collider> enemyColliders = new HashSet<Collider>();
-
 
             foreach (Collider col in cols)
             {
@@ -41,7 +39,6 @@ namespace MIssionOfMercenary
             Gizmos.color = Color.black;
 
             Gizmos.DrawWireSphere(transform.position, _radius);
-
         }
     }
 }

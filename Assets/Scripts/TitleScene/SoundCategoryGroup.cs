@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace MIssionOfMercenary
 {
-    // 자식으로 있는 모든 AudioSource에 소리 종류별 음량을 적용한다.
     public class SoundCategoryGroup : MonoBehaviour
     {
         [SerializeField] SoundCategory _category = SoundCategory.Effect;

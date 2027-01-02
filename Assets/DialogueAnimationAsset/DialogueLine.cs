@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.Localization;
 
-
 namespace MIssionOfMercenary
 {
     [System.Serializable]
@@ -11,7 +10,6 @@ namespace MIssionOfMercenary
 
         [SerializeField, TextArea(2, 5)] string _message;
 
-        //[Header("Set")]
         [SerializeField] AudioClip _voiceClip;
         [SerializeField, Min(0.1f)] float _displayDuration = 3f;
         [SerializeField, Min(0f)] float _delayAfter;

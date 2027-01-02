@@ -6,7 +6,6 @@ using UnityEngine.InputSystem;
 
 namespace MissionOfMercenary
 {
-    //메뉴에 Scriptable Object를 만들 수 있도록 띄워줌
     [CreateAssetMenu(fileName = "InputReader", menuName = "Input/InputReader")]
 
     public class InputReader : ScriptableObject
@@ -44,10 +43,8 @@ namespace MissionOfMercenary
 
         private void OnEnable()
         {
-            // 사용자가 바꾼 키를 적용한다.
             MIssionOfMercenary.KeyBindings.Load(_inputActionAsset);
 
-            //캐싱
             _moveAction = _inputActionAsset.FindAction("Move");
             _shotAction = _inputActionAsset.FindAction("Shot");
             _lookAction = _inputActionAsset.FindAction("Look");
@@ -76,7 +73,6 @@ namespace MissionOfMercenary
             _pickUpAction.Enable();
             _interactionAction.Enable();
 
-            // 이벤트 콜백 등록
             _moveAction.performed += MoveEventCallback;
             _moveAction.canceled += MoveEventCallback;
 
@@ -112,7 +108,6 @@ namespace MissionOfMercenary
 
             _switchFireAction.Disable();
 
-
             _reloadAction.Disable();
 
             _zoomInAction.Disable();
@@ -126,7 +121,6 @@ namespace MissionOfMercenary
             _pickUpAction.Disable();
             _interactionAction.Disable();
 
-            //이벤트 콜백 해제
             _moveAction.performed -= MoveEventCallback;
             _moveAction.canceled -= MoveEventCallback;
 
@@ -153,36 +147,29 @@ namespace MissionOfMercenary
             _interactionAction.performed -= HandleInteraction;
         }
 
-        //*************이벤트 처리 함수들*******************
-
-        //Unity에서 Move함수를 Invoke 시키는 함수
         void MoveEventCallback(InputAction.CallbackContext context)
         {
             Vector2 value = context.ReadValue<Vector2>();
             OnMoveEvent?.Invoke(value);
         }
 
-        //Unity에서 Move함수를 Invoke 시키는 함수
         void ShotEventCallback(InputAction.CallbackContext context)
         {
             float value = context.ReadValue<float>();
             OnshotEvent?.Invoke(value);
         }
 
-        //연발일때 멈추게 하는 이벤트를 Invoke 시키는 함수
         void ShotCancledCallBack(InputAction.CallbackContext context)
         {
             OnShotCancled?.Invoke();
         }
 
-        //Unity에서 Look함수를 Invoke 시키는 함수
         void LookEventCallback(InputAction.CallbackContext context)
         {
             Vector2 value = context.ReadValue<Vector2>();
             OnLookEvent?.Invoke(value);
         }
 
-        //Unity에서 조정간 단/연발 교체 함수를 Invoke 시키는 함수
         void AttackTypeToggleEventCallBack(InputAction.CallbackContext context)
         {
             OnAttackTypeToggleEvent?.Invoke();
@@ -206,7 +193,6 @@ namespace MissionOfMercenary
 
         void AssasinActionCallBack(InputAction.CallbackContext context)
         {
-            //bool value = context.ReadValue<bool>();
             OnAssasinAction?.Invoke();
         }
 

@@ -8,7 +8,6 @@ namespace MIssionOfMercenary
     public class AttackTypeToggleUI : MonoBehaviour
     {
         [SerializeField] AssultRifle _assultRifle;
-        // *** 총 교체 후에도 현재 장착한 소총의 조정간을 사용한다.
         [SerializeField] WeaponManager _weaponManager;
 
         [SerializeField] GameObject _singleTMP;
@@ -18,7 +17,6 @@ namespace MIssionOfMercenary
 
         private void OnEnable()
         {
-            // *** 기존 씬에서 연결한 소총을 통해 Player의 무기 관리자를 찾는다.
             if (_weaponManager == null && _assultRifle != null)
             {
                 _weaponManager = _assultRifle.GetComponentInParent<WeaponManager>();
@@ -28,7 +26,6 @@ namespace MIssionOfMercenary
             {
                 _weaponManager = FindFirstObjectByType<WeaponManager>();
             }
-            // *** 발사 방식은 무기 관리자에서 바꾸고 UI는 결과만 표시한다.
             if (_weaponManager != null)
             {
                 _weaponManager.OnFireModeChanged += ShowFireMode;
@@ -45,7 +42,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // *** 전환 결과에 맞는 안내만 잠시 보여준다.
         void ShowFireMode(AssultRifle.SingleOrAuto fireMode)
         {
             StopAllCoroutines();

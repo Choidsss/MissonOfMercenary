@@ -15,7 +15,6 @@ namespace MIssionOfMercenary
 
         readonly List<Transform> _spawnedEnemies = new List<Transform>();
 
-        // *** 영역과 바닥을 이용해 서로 겹치지 않는 적을 한 명 생성한다.
         public GameObject Spawn(GameObject enemyPrefab)
         {
             if (enemyPrefab == null || _spawnArea == null || _ground == null || !_ground.enabled)
@@ -41,12 +40,10 @@ namespace MIssionOfMercenary
                 }
             }
 
-            // *** 비활성 부모 아래에서 AI를 먼저 끈 뒤 활성화한다.
             GameObject staging = new GameObject("Aim Mode Spawn Setup");
             staging.SetActive(false);
             GameObject enemy = Instantiate(enemyPrefab, position, rotation, staging.transform);
 
-            // *** 에임 모드 표적은 한 발에 처치되도록 체력을 1로 설정한다.
             EnemyBodyPart bodyParts = enemy.GetComponent<EnemyBodyPart>();
             if (bodyParts != null)
             {
@@ -59,7 +56,6 @@ namespace MIssionOfMercenary
                 enemyHealth.SetStartingHealth(1);
             }
 
-            // *** 공격 스크립트의 Start가 실행되지 않으므로 생성 직후 화염을 끈다.
             foreach (SentryEnemyAttack attack in enemy.GetComponentsInChildren<SentryEnemyAttack>(true))
             {
                 attack.HideMuzzleFlash();
@@ -81,8 +77,6 @@ namespace MIssionOfMercenary
                 agent.enabled = false;
             }
 
-            // *** 기존 테러리스트 Animator의 기본 상태는 Idle이다.
-            // 루트 모션을 끄고 기존 애니메이션 컨트롤러와 피격 처리는 유지한다.
             foreach (Animator animator in enemy.GetComponentsInChildren<Animator>(true))
             {
                 animator.applyRootMotion = false;
@@ -98,7 +92,6 @@ namespace MIssionOfMercenary
             return enemy;
         }
 
-        // *** 살아남은 적과 보관 중인 스폰 위치를 다음 회차 전에 비운다.
         public void ClearSpawnedEnemies()
         {
             foreach (Transform enemy in _spawnedEnemies)
@@ -112,7 +105,6 @@ namespace MIssionOfMercenary
             _spawnedEnemies.Clear();
         }
 
-        // *** 처치된 표적은 다음 위치 검사에서 제외하고 정리한다.
         public void RemoveSpawnedEnemy(GameObject enemy)
         {
             if (enemy == null)

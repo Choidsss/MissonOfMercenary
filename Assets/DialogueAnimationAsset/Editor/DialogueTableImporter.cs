@@ -9,7 +9,7 @@ namespace MIssionOfMercenary
 {
     public static class DialogueTableImporter
     {
-        [MenuItem("Tools/Dialogue/´ë»ç Å×ÀÌºí ¿¬°á")]
+        [MenuItem("Tools/Dialogue/ëŒ€ì‚¬ í…Œì´ë¸” ì—°ê²°")]
         public static void ImportDialogue()
         {
             var collection = LocalizationEditorSettings.GetStringTableCollection("Dialogue");
@@ -17,7 +17,7 @@ namespace MIssionOfMercenary
 
             if (koreanTable == null)
             {
-                Debug.LogError("Dialogue Å×ÀÌºíÀÇ ko-KRÇ×¸ñÀ» Ã£À» ¼ö ¾ø½À´Ï´Ù");
+                Debug.LogError("Dialogue í…Œì´ë¸”ì˜ ko-KRí•­ëª©ì„ ì°¾ì„ ìˆ˜ ì—†ìŠµë‹ˆë‹¤");
                 return;
             }
 
@@ -57,7 +57,7 @@ namespace MIssionOfMercenary
                     }
                     else if (entry.Value != line.Message)
                     {
-                        Debug.LogWarning($"{key}ÀÇ ±âÁ¸ ÇÑ±Û°ú ¿ø¹®ÀÌ ´Ş¶ó ¿¬°áÀº °Ç³Ê¶İ´Ï´Ù");
+                        Debug.LogWarning($"{key}ì˜ ê¸°ì¡´ í•œê¸€ê³¼ ì›ë¬¸ì´ ë‹¬ë¼ ì—°ê²°ì€ ê±´ë„ˆëœë‹ˆë‹¤");
                         continue;
                     }
 
@@ -70,7 +70,7 @@ namespace MIssionOfMercenary
                 EditorUtility.SetDirty(collection.SharedData);
                 AssetDatabase.SaveAssets();
 
-                Debug.Log($"´ë»ç Å×ÀÌºí µî·Ï ¿Ï·á. »õ ÇÑ±Û Ç×¸ñ {addedCount}°³, ´ë»ç ¿¬°á {linkedCount}°³");
+                Debug.Log($"ëŒ€ì‚¬ í…Œì´ë¸” ë“±ë¡ ì™„ë£Œ. ìƒˆ í•œê¸€ í•­ëª© {addedCount}ê°œ, ëŒ€ì‚¬ ì—°ê²° {linkedCount}ê°œ");
             }
         }
 

@@ -42,7 +42,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 입력 액션에서 호출할 탄약 보급 함수. By_Codex
         public void Interact()
         {
             if (!CanInteract())

@@ -431,6 +431,10 @@ MonoBehaviour:
   _ammo: {fileID: 8792954647265824588, guid: afad03405a8b4914c97c78e992bed72e, type: 3}
   _muzzle: {fileID: 5602695520439483302}
   _muzzleFire: {fileID: 100000, guid: 52fb49b52a6ebba4297b09fded839a72, type: 3}
+  _hitMask:
+    serializedVersion: 2
+    m_Bits: 16777203
+  _targetHeight: 1.2
   _gunshotSource: {fileID: 8663524817227246563}
 --- !u!114 &3763856386168468896
 MonoBehaviour:

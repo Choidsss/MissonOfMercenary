@@ -29,7 +29,6 @@ namespace MIssionOfMercenary
 
         bool _isAiming = false;
         bool _canAim;
-        // *** 기본 재장전 중에는 조준 위치 보정이 내려가는 모션을 덮어쓰지 않는다.
         bool _isReloadMotionActive;
 
         public bool IsAiming { get { return _isAiming; } private set { _isAiming = value; } }
@@ -57,7 +56,6 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            //AimingWeapon();
             if (_isAiming)
             {
                 MoveToAimPose();
@@ -72,15 +70,12 @@ namespace MIssionOfMercenary
 
         void AimingInitialize()
         {
-            //Debug.Log("AimingInitialize Called");
             if (_aimingWeapon == null || _cameraAimPoint == null || _weaponAimPoint == null || _mainCamera == null)
             {
-                Debug.Log("Aim Reference가 없습니다");
                 enabled = false;
                 return;
             }
 
-            // 조준 해제 시 각 카메라의 원래 FOV로 복귀하도록 저장한다.
             _normalMainFieldOfView = _mainCamera.fieldOfView;
             _normalWeaponFieldOfView = _weaponCamera != null ? _weaponCamera.fieldOfView: _normalMainFieldOfView;
 
@@ -93,18 +88,13 @@ namespace MIssionOfMercenary
 
         void MoveToAimPose()
         {
-            //Debug.Log("AimingWeapon Called");
             Quaternion targetRotation = _cameraAimPoint.rotation * Quaternion.Inverse(_weaponAimLocalRotation);
-            // *** 현재 무기와 부모의 크기를 조준점 오프셋에 반영한다.
             Vector3 scaledAimOffset = Quaternion.Inverse(_aimingWeapon.rotation) * _aimingWeapon.TransformVector(_weaponAimLocalPosition);
             Vector3 targetPosition = _cameraAimPoint.position - targetRotation * scaledAimOffset;
 
             float blend = 1f - Mathf.Exp(-_aimSpeed * Time.deltaTime);
 
             _aimingWeapon.SetPositionAndRotation(Vector3.Lerp(_aimingWeapon.position, targetPosition, blend), Quaternion.Slerp(_aimingWeapon.rotation, targetRotation, blend));
-
-            //_aimingWeapon.transform.localPosition = Vector3.Lerp(_aimingWeapon.localPosition, targetPosition, blend);
-            //_aimingWeapon.transform.localRotation = Quaternion.Slerp(_aimingWeapon.localRotation, targetRotation, blend);
         }
 
         void ReturnToNormalPose()
@@ -145,10 +135,15 @@ namespace MIssionOfMercenary
             _isAiming = !_isAiming;
         }
 
-        // *** 기본 재장전이 끝나면 기존 조준 상태의 위치 보정을 재개한다.
         public void SetReloadMotionActive(bool isActive)
         {
             _isReloadMotionActive = isActive;
+        }
+
+        public void ResetAim()
+        {
+            _isAiming = false;
+            RestoreOutgoingWeaponPose(null);
         }
 
         void RestoreOutgoingWeaponPose(Transform nextWeapon)

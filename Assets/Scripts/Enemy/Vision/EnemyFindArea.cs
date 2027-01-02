@@ -8,10 +8,10 @@ namespace MIssionOfMercenary
         [SerializeField] GameObject _player;
 
         [Header("Enemy Field Of Vision Options")]
-        [SerializeField] float _degree; //전방 시야 +-각도 제한(한쪽으로 70도, 140도)
-        [SerializeField] float _eyeSightDistance; //전방 시야 거리 제한
-        [SerializeField] float _backsideDegree; //후방 시야 +-각도 제한(암살기능 추가예정 45,45 도)
-        [SerializeField] float _backsideDistance; //후방 시야 거리 제한
+        [SerializeField] float _degree;
+        [SerializeField] float _eyeSightDistance;
+        [SerializeField] float _backsideDegree;
+        [SerializeField] float _backsideDistance;
         
         [Header("Eye Offset")]
         [SerializeField] Vector3 _eyeHeight;
@@ -28,14 +28,21 @@ namespace MIssionOfMercenary
         Vector3 _playerPosition;
         bool _isDetected = false;
         bool _canAssasin = false;
+        EnemyAttack _enemyAttack;
+        EnemyChase _enemyChase;
 
         public bool CanAssasin => _canAssasin;
         public bool IsDetectedPlayer => _isDetected;
         public Vector3 DetectedTarget => _playerPosition;
 
+        void Awake()
+        {
+            _enemyAttack = GetComponent<EnemyAttack>();
+            _enemyChase = GetComponent<EnemyChase>();
+        }
+
         void Update()
         {
-            // 수정: 플레이어 참조가 없는 경우 감지와 암살 판정을 중단.
             if (_player == null)
             {
                 _isDetected = false;
@@ -48,8 +55,6 @@ namespace MIssionOfMercenary
 
         void DetectPlayer()
         {
-            //Player가 이미 한번 발견 된 상태라면 계속해서 위치 갱신
-            // 수정: 매번 시야를 확인하고 놓치면 마지막으로 본 위치를 조사한다.
             bool wasDetected = _isDetected;
             Vector3 playerPosition = _player.transform.position;
             Vector3 direction = playerPosition - transform.position;
@@ -57,32 +62,22 @@ namespace MIssionOfMercenary
 
             float fov = Vector3.Angle(transform.forward, direction);
 
-            //시야각 안에 있는지
             bool isInSight = fov <= _degree && direction.sqrMagnitude <= _eyeSightDistance * _eyeSightDistance ? true : false;
-            //벽에 막혔는지
-            // *** Keep a target lock inside weapon range even when cover blocks direct vision.
-            bool isInsideWeaponRange = Vector3.Distance(transform.position, playerPosition) <= GetComponent<EnemyAttack>().AttackRange;
-            bool isBlocked = IsBlockedByObtacles(playerPosition);
+            bool isInsideWeaponRange = Vector3.Distance(transform.position, playerPosition) <= _enemyAttack.AttackRange;
 
-            // 처음 발견할 때는 전방 시야각 안이어야 하고, 이미 발견한 상태라면 사거리 안에서 계속 추적한다.
             bool isWeaponRangeDetected = isInsideWeaponRange && (wasDetected || fov <= _degree);
 
-            if (isWeaponRangeDetected || isInSight && !isBlocked)
+            if (isWeaponRangeDetected || isInSight && !IsBlockedByObtacles(playerPosition))
             {
-                Debug.Log($"InSight");
                 _isDetected = true;
                 _playerPosition = playerPosition;
                 return;
             }
 
             _isDetected = false;
-            if (wasDetected)
+            if (wasDetected && _enemyChase != null)
             {
-                EnemyChase chase = GetComponent<EnemyChase>();
-                if (chase != null)
-                {
-                    chase.SetSoundTarget(_playerPosition);
-                }
+                _enemyChase.SetSoundTarget(_playerPosition);
             }
             return;
         }
@@ -101,8 +96,6 @@ namespace MIssionOfMercenary
 
         void AssasinBackside()
         {
-            //방향을 구할 때 바로 정규화하는중이지만, 이러면 거리정보가 신뢰가 가지 않음
-            //그래서 실제 거리 차이를 계산 후, 각도를 판단해야함
             Vector3 directionToPlayer = _player.transform.position - transform.position;
 
             float sqrDistance = directionToPlayer.sqrMagnitude;
@@ -123,7 +116,6 @@ namespace MIssionOfMercenary
             Gizmos.color = Color.blue;
             Gizmos.DrawWireSphere(transform.position, _eyeSightDistance);
 
-            // By Codex - Draws the forward field of view used by DetectPlayer.
             Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
 
             if (forward != Vector3.zero && _eyeSightDistance > 0f)

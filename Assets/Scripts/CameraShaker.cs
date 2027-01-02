@@ -43,7 +43,6 @@ namespace MIssionOfMercenary
             StartShake(null, 1f);
         }
 
-        // 다른 흔들림 SO와 세기로 흔든다. SO가 없으면 기본 SO를 사용한다.
         public void StartShake(CameraShakerEditor profile, float strength)
         {
             CameraShakerEditor nextProfile = profile != null ? profile : _profile;
@@ -72,7 +71,6 @@ namespace MIssionOfMercenary
 
             Vector3 offset = new Vector3(random.x * _activeProfile.HorizontalVibration, random.y * _activeProfile.VerticalVibration, 0f);
 
-            // 걷기 흔들림 위에 더한다. 지난 프레임의 흔들림이 남아 있으면 먼저 뺀다.
             Vector3 basePosition = _shakePivot.localPosition;
             if (basePosition == _appliedPosition)
             {

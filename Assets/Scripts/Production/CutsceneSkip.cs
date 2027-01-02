@@ -7,7 +7,6 @@ using UnityEngine.UI;
 
 namespace MIssionOfMercenary
 {
-    // 한 번 끝까지 본 연출을 ESC를 길게 눌러 건너뛰게 한다.
     public class CutsceneSkip : MonoBehaviour
     {
         const string SEEN_KEY_PREFIX = "Cutscene.Seen.";
@@ -20,7 +19,6 @@ namespace MIssionOfMercenary
         bool _isActive;
         bool _isHolding;
 
-        // 설정창이 ESC를 짧게 누른 것과 길게 누른 것을 구분할 때 사용한다.
         public static bool IsSkippable { get; private set; }
         public static int LastTapFrame { get; private set; } = -1;
 
@@ -77,14 +75,12 @@ namespace MIssionOfMercenary
                 return;
             }
 
-            // 설정창이 열려 있는 동안의 ESC는 설정창을 닫는 입력이다.
             if (Time.timeScale == 0f)
             {
                 ResetHold();
                 return;
             }
 
-            // 연출 전부터 누르고 있던 ESC는 무시하고, 새로 누른 입력만 센다.
             if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 _isHolding = true;
@@ -137,10 +133,8 @@ namespace MIssionOfMercenary
             _hint.SetActive(true);
         }
 
-        // 화면 오른쪽 아래에 안내 문구와 누른 시간을 보여주는 게이지를 만든다.
         private void CreateHint()
         {
-            // 트리거 오브젝트의 크기 값이 UI에 영향을 주지 않도록 부모 없이 만든다.
             _hint = new GameObject("Cutscene Skip Hint", typeof(Canvas), typeof(CanvasScaler));
             Canvas canvas = _hint.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;

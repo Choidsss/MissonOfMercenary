@@ -5,7 +5,6 @@ using MissionOfMercenary;
 
 namespace MIssionOfMercenary
 {
-    
     public class AssultRifle : MonoBehaviour, IFirearm, IPlayerWeaponBindable
     {
         readonly HitscanResolver _hitscanResolver = new HitscanResolver();
@@ -42,7 +41,6 @@ namespace MIssionOfMercenary
 
         public int CurrentAmmo { get { return Ammo.Loaded; } }
 
-        // *** 픽업 시 씬 인스턴스가 아닌 원본 프리팹을 찾는 데 사용한다.
         public FirearmDefinition Definition => _firearmDefinition;
 
         [SerializeField] ReloadHandMotion _reloadHandMotion;
@@ -70,7 +68,6 @@ namespace MIssionOfMercenary
         [Header("Muzzle")]
         [SerializeField] Transform _muzzle;
 
-
         float _nextFireTime;
 
         private void Awake()
@@ -92,7 +89,6 @@ namespace MIssionOfMercenary
         void OnDisable()
         {
             TriggeredReleased();
-            
 
             if (_reloadRoutine != null)
             {
@@ -115,12 +111,6 @@ namespace MIssionOfMercenary
 
             _weaponMuzzleFlashEffect?.PlayMuzzleFlash();
 
-            // Trail is visual only; hitscan still resolves the shot.
-            // if(shot.Distance >= 0.01f)
-            // {
-            // _bulletTrailPooling.PlayTrail(shot.Origin, shot.Direction, shot.Distance, _trailRendererSpeed);
-            // }
-
             PlayerWeaponContext context = this.GetComponentInParent<PlayerWeaponContext>();
             context?.OpenUpCrossHair?.OnShot();
 
@@ -135,7 +125,6 @@ namespace MIssionOfMercenary
 
                 if(hit.collider.GetComponentInParent<EnemyHealth>() != null)
                 {
-                    //PlayerWeaponContext context = this.GetComponentInParent<PlayerWeaponContext>();
                     context?.ShowHitMarker?.ShowHit();
                 }
             }
@@ -163,11 +152,10 @@ namespace MIssionOfMercenary
             if (_isReloading || CurrentAmmo <= 0) { return false; }
             if (_muzzle == null || _getAimRay == null) { return false; }
             if (!isActiveAndEnabled) { return false; }
-            if (Time.time < _nextFireTime) { return false; } //시간이 지나야만 다음 입력을 받음
+            if (Time.time < _nextFireTime) { return false; }
 
             _nextFireTime = Time.time + _firearmDefinition.FireInterval;
 
-            // Notify nearby enemies when a shot succeeds.
             SoundPositionGiveToEnemy sound = GetComponentInParent<SoundPositionGiveToEnemy>();
             if (sound != null)
             {
@@ -220,8 +208,7 @@ namespace MIssionOfMercenary
             if (!CanReload) { return; }
 
             _isReloading = true;
-            //Debug.Log("Reloading");
-            TriggeredReleased();//재장전중엔 무기공격 캔슬
+            TriggeredReleased();
 
             _soundPlayManager?.PlayARReloadSound();
             _reloadRoutine = StartCoroutine(ReloadDelayRoutine());
@@ -253,13 +240,11 @@ namespace MIssionOfMercenary
         {
             if (weaponContext == null || weaponContext.AimHit == null || weaponContext.BulletMarkPooling == null || weaponContext.PlayerAimController == null)
             {
-                Debug.Log("Player의 사격 참조가 부족합니다.");
                 return false;
             }
 
             if (_firearmDefinition == null || _muzzle == null)
             {
-                Debug.Log("무기 설정 또는 총구가 없습니다.");
                 return false;
             }
 
@@ -267,7 +252,6 @@ namespace MIssionOfMercenary
             _bulletTrailPooling = weaponContext.BulletTrailPooling;
             _bulletMarkPooling = weaponContext.BulletMarkPooling;
             _playerAimController = weaponContext.PlayerAimController;
-            // *** 새로 장착한 무기도 현재 Player의 사운드 매니저를 사용한다.
             _soundPlayManager = weaponContext.GetComponent<SoundPlayManager>();
 
             return true;

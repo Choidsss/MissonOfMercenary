@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace MIssionOfMercenary
 {
-    // FA_N26 비행기 프리팹의 Box Collider를 빼고 실제 모양대로 Mesh Collider를 붙인다.
     public static class AircraftColliderFixer
     {
         const string PREFAB_PATH = "Assets/Maps/RTS_Modern_Combat_Vehicle_Pack_Free/FA_N26/0_Prefabs/FA_N26_Color_0_Prefab.prefab";
@@ -32,7 +31,6 @@ namespace MIssionOfMercenary
                     }
                 }
 
-                // 붙일 메시가 없으면 기존 콜라이더를 그대로 둔다.
                 if (targets.Count == 0)
                 {
                     Debug.LogError("비행기 메시를 찾지 못해 바꾸지 않았습니다.");
@@ -74,7 +72,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // 멀리서만 보이는 간략한 메시는 겹치므로 제외한다.
         private static HashSet<Renderer> GetLowerLodRenderers(GameObject root)
         {
             HashSet<Renderer> renderers = new HashSet<Renderer>();

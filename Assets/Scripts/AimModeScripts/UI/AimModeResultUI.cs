@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 
 namespace MIssionOfMercenary
 {
-    // *** 결과 패널 바깥 오브젝트에 붙이고 각 UI를 인스펙터에서 연결한다.
     public class AimModeResultUI : MonoBehaviour
     {
         [SerializeField] TimeManager _timeManager;
@@ -21,7 +20,6 @@ namespace MIssionOfMercenary
         bool _previousCursorVisible;
         bool _playerLookWasEnabled;
         bool _isShowing;
-        // *** 결과창과 설정창이 같은 Esc 입력을 동시에 처리하지 않는다.
         public bool IsShowing => _isShowing;
         public int LastClosedFrame { get; private set; } = -1;
 
@@ -46,7 +44,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // *** 닫기 버튼을 배치하기 전에도 결과창에서 돌아갈 수 있다.
         private void Update()
         {
             if (_isShowing && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -94,7 +91,6 @@ namespace MIssionOfMercenary
             }
         }
 
-        // *** 결과창 닫기 버튼의 OnClick에 연결한다.
         public void CloseResults()
         {
             if (!_isShowing)
